@@ -33,12 +33,12 @@ function checkLinks(file, content) {
     .replace(/```[\s\S]*?```/g, '')
     .replace(/`[^`\r\n]*`/g, '');
   const links = [
-    ...withoutCode.matchAll(/\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g),
-    ...withoutCode.matchAll(/href=["']([^"']+)["']/g),
+    ...Array.from(withoutCode.matchAll(/\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g), match => match[1]),
+    ...Array.from(withoutCode.matchAll(/(?<![:\w-])href=(?:"([^"]+)"|'([^']+)')/g), match => match[1] ?? match[2]),
+    ...Array.from(withoutCode.matchAll(/:href=(?:"withBase\('([^']+)'\)"|'withBase\("([^"]+)"\)')/g), match => match[1] ?? match[2]),
   ];
 
-  for (const match of links) {
-    const rawLink = match[1];
+  for (const rawLink of links) {
     if (/^(https?:|mailto:|#)/.test(rawLink)) continue;
     if (rawLink.startsWith('file:')) {
       errors.push(`${relative(file)} 使用了不可移植链接: ${rawLink}`);

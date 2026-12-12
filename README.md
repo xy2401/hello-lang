@@ -2,7 +2,7 @@
 
 > **常用编程语言概念、基础语法与版本演进手册 (Multi-Language Concept Explorer & Version Evolution Matrix)**
 > 
-> `hello-lang` 是面向开发者的编程语言学习与横向对比项目。属于 `hello-*` 系列开源学习矩阵（已落地 `hello-lang`、`hello-sql`、`hello-mq`，`hello-shell`）。
+> `hello-lang` 是面向开发者的编程语言学习与横向对比项目，属于 `hello-*` 七站开源学习矩阵（涵盖 `hello-shell`、`hello-sql`、`hello-lang`、`hello-mq`、`hello-wasm`、`hello-docker`、`hello-office`）。
 
 ---
 
