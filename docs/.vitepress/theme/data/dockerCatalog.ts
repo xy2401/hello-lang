@@ -25,7 +25,7 @@ export interface DockerCatalogEntry {
 const builderRuntime = (id: string, name: string, builder: string, runtime: string, tools: string[], buildCommand: string, runCommand: string, toolRoots = ['/usr/local/bin', '/usr/bin']) => ({
   id, name, mode: 'container' as const, status: 'documented' as const,
   images: [
-    { role: 'builder' as const, tag: builder, source: 'official' as const },
+    { role: 'builder' as const, tag: builder, digestKey: builder.split(' ')[0].replace(/[^a-z0-9]+/gi, '_').toUpperCase() + '_IMAGE', source: 'official' as const },
     { role: 'runtime' as const, tag: runtime, source: 'official' as const },
   ], toolRoots, keyTools: tools, buildCommand, runCommand,
 })
@@ -35,7 +35,7 @@ export const dockerCatalog: DockerCatalogEntry[] = [
   builderRuntime('cpp', 'C & C++', 'gcc:14', 'debian:bookworm-slim', ['gcc', 'g++', 'cpp', 'gcov', 'gprof', 'ld'], 'gcc hello.c -o hello-c && g++ hello.cpp -o hello-cpp', '/app/hello-c && /app/hello-cpp'),
   builderRuntime('go', 'Go', 'golang:1.22-alpine', 'debian:bookworm-slim', ['go', 'gofmt'], 'CGO_ENABLED=0 go build -o /out/app main.go', '/app/app'),
   builderRuntime('rust', 'Rust', 'rust:1.75-alpine', 'debian:bookworm-slim', ['rustc', 'cargo', 'rustdoc', 'rustfmt', 'clippy-driver'], 'rustc -O main.rs -o /out/app', '/app/app'),
-  builderRuntime('csharp', 'C#', 'mcr.microsoft.com/dotnet/sdk:8.0', 'mcr.microsoft.com/dotnet/runtime:8.0', ['dotnet'], 'dotnet publish -c Release -o /out', 'dotnet /app/Demo.dll'),
+  builderRuntime('csharp', 'C#', 'mcr.microsoft.com/dotnet/sdk:8.0-alpine', 'mcr.microsoft.com/dotnet/runtime:8.0-alpine', ['dotnet'], 'dotnet publish -c Release -o /out', 'dotnet /app/Demo.dll'),
   { id: 'kotlin', name: 'Kotlin', mode: 'custom-image', status: 'documented', images: [
     { role: 'builder', tag: 'hello-lang-kotlin:2.0.10', digestKey: 'KOTLIN_BUILDER_IMAGE', source: 'custom-official-base' },
     { role: 'runtime', tag: 'eclipse-temurin:21-jre', digestKey: 'ECLIPSE_TEMURIN_21_JRE_IMAGE', source: 'official' },
@@ -67,8 +67,8 @@ export const dockerCatalog: DockerCatalogEntry[] = [
     { role: 'builder', tag: 'gcc:14', digestKey: 'GCC_14_IMAGE', source: 'official' },
     { role: 'runtime', tag: 'hello-lang-lua:5.5.1', source: 'custom-official-base' },
   ], toolRoots: ['/opt/lua/bin', '/usr/local/bin', '/usr/bin'], keyTools: ['lua', 'luac'], buildCommand: 'make && make INSTALL_TOP=/opt/lua install', runCommand: 'lua main.lua', note: 'Lua 5.5.1 从 lua.org 官方源码和固定 SHA-256 构建，不依赖第三方成品镜像。' },
-  { id: 'html', name: 'HTML', mode: 'custom-image', status: 'documented', images: [{ role: 'builder', tag: 'node:24-bookworm-slim + pug@3.0.4 + html-validate@11.10.0', source: 'custom-official-base' }, { role: 'runtime', tag: 'nginx:1.28-alpine', digestKey: 'NGINX_1_28_ALPINE_IMAGE', source: 'official' }], toolRoots: ['/usr/local/bin', '/usr/bin'], keyTools: ['node', 'npm', 'pug-build', 'html-validate', 'nginx'], buildCommand: 'pug-build index.pug dist/index.html && html-validate dist/index.html', runCommand: 'nginx -g "daemon off;" + HTTP GET /' },
-  { id: 'css', name: 'CSS', mode: 'custom-image', status: 'documented', images: [{ role: 'builder', tag: 'node:24-bookworm-slim + sass@1.103.1 + postcss@8.5.26 + stylelint@17.14.1', source: 'custom-official-base' }, { role: 'runtime', tag: 'nginx:1.28-alpine', digestKey: 'NGINX_1_28_ALPINE_IMAGE', source: 'official' }], toolRoots: ['/usr/local/bin', '/usr/bin'], keyTools: ['node', 'npm', 'sass', 'postcss', 'autoprefixer', 'stylelint', 'nginx'], buildCommand: 'sass style.scss style.css && postcss style.css --use autoprefixer -o dist/style.css && stylelint dist/style.css', runCommand: 'nginx -g "daemon off;" + HTTP GET /dist/style.css' },
+  { id: 'html', name: 'HTML', mode: 'custom-image', status: 'documented', images: [{ role: 'builder', digestKey: 'NODE_22_BOOKWORM_SLIM_IMAGE', tag: 'node:22-bookworm-slim + pug@3.0.4 + html-validate@11.10.0', source: 'custom-official-base' }, { role: 'runtime', tag: 'nginx:1.28-alpine', digestKey: 'NGINX_1_28_ALPINE_IMAGE', source: 'official' }], toolRoots: ['/usr/local/bin', '/usr/bin'], keyTools: ['node', 'npm', 'pug-build', 'html-validate', 'nginx'], buildCommand: 'pug-build index.pug dist/index.html && html-validate dist/index.html', runCommand: 'nginx -g "daemon off;" + HTTP GET /' },
+  { id: 'css', name: 'CSS', mode: 'custom-image', status: 'documented', images: [{ role: 'builder', digestKey: 'NODE_22_BOOKWORM_SLIM_IMAGE', tag: 'node:22-bookworm-slim + sass@1.103.1 + postcss@8.5.26 + stylelint@17.14.1', source: 'custom-official-base' }, { role: 'runtime', tag: 'nginx:1.28-alpine', digestKey: 'NGINX_1_28_ALPINE_IMAGE', source: 'official' }], toolRoots: ['/usr/local/bin', '/usr/bin'], keyTools: ['node', 'npm', 'sass', 'postcss', 'autoprefixer', 'stylelint', 'nginx'], buildCommand: 'sass style.scss style.css && postcss style.css --use autoprefixer -o dist/style.css && stylelint dist/style.css', runCommand: 'nginx -g "daemon off;" + HTTP GET /dist/style.css' },
 ]
 
 export const dockerCatalogById = Object.fromEntries(dockerCatalog.map((entry) => [entry.id, entry])) as Record<string, DockerCatalogEntry>

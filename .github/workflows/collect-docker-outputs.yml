@@ -43,7 +43,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- .env.versions ':(glob)demos/**/docker/*.out.txt'
+          git add -- .env.versions ':(glob)demos/**/*.out.txt'
           if git diff --cached --quiet; then
             echo "Docker evidence is unchanged."
             exit 0
@@ -52,12 +52,11 @@ jobs:
           git push origin HEAD:main
 
       - name: 📦 上传镜像锁与证据快照备份
-        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: hello-lang-docker-evidence-${{ github.run_id }}
           path: |
             .env.versions
-            demos/**/docker/*.out.txt
+            demos/**/*.out.txt
           include-hidden-files: true
           if-no-files-found: error

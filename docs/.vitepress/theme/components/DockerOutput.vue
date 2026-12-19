@@ -3,28 +3,25 @@
     <!-- Compact Minimalist Metadata Bar -->
     <div class="hw-console-header">
       <div class="header-left">
-        <span
-          :class="['hw-tag-docker', `status-${parsedData.status}`]"
-          @click="copyDockerCmd"
-          :title="copied ? '已复制 Docker 命令！' : '点击复制本地一键复现 Docker 命令'"
-        >
-          <span>{{ statusLabel }}</span>
-          <span class="icon-holder">{{ copied ? '✓' : '📋' }}</span>
-        </span>
-        <span class="image-tag">
-          <code>{{ image }}</code>
-        </span>
+        <span :class="['status-badge', statusBadgeClass]">{{ statusLabel }}</span>
+        <span class="image-tag">复现镜像 <code>{{ image }}</code></span>
       </div>
       <div class="header-right">
-        <span class="exec-time" v-if="parsedData.timeMs">⏱️ {{ parsedData.timeMs }}ms</span>
-        <span :class="['status-badge', statusBadgeClass]">
-          {{ exitCodeLabel }}
-        </span>
+        <span v-if="parsedData.timeMs !== undefined">耗时 {{ parsedData.timeMs }} ms</span>
+        <span v-if="parsedData.exitCode !== undefined">退出码 {{ parsedData.exitCode }}</span>
+        <button v-if="copyableDockerCmd" type="button" class="hw-tag-docker" @click="copyDockerCmd">
+          {{ copied ? '✓ 已复制' : '复制 Docker 命令' }}
+        </button>
       </div>
     </div>
 
-    <!-- Terminal Stdout Console -->
-    <div class="console-output">
+    <p class="evidence-note" v-if="parsedData.message">{{ parsedData.message }}</p>
+    <details v-if="parsedData.runtime" class="evidence-note">
+      <summary>采集信息</summary>
+      <div>采集时间 {{ parsedData.capturedAt }}</div>
+      <div>{{ parsedData.status === 'docker' ? '镜像 ID' : '运行环境' }} <code>{{ parsedData.runtime }}</code></div>
+    </details>
+    <div class="console-output" v-if="parsedData.output">
       <pre><code>{{ parsedData.output }}</code></pre>
     </div>
   </div>
@@ -32,7 +29,7 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue';
-import { parseOutFile } from '../data/outputsHelper';
+import { data } from '../data/demoOutputs.data';
 import { demoCommand, demosBySource } from '../../../../scripts/docker-demo-configs.js';
 
 const props = defineProps<{
@@ -42,24 +39,20 @@ const props = defineProps<{
 
 const copied = ref(false);
 
-const parsedData = computed(() => parseOutFile(props.sourceFile));
-
-const statusLabel = computed(() => {
-  if (parsedData.value.status === 'verified') return '🐳 Docker Verified';
-  if (parsedData.value.status === 'error') return '❌ Docker Failed';
-  if (parsedData.value.status === 'missing') return '⚠️ Missing Output';
-  return '📸 Unverified Snapshot';
-});
+const parsedData = computed(() => data[props.sourceFile]);
+const statusLabel = computed(() => ({
+  docker: 'Docker 实测通过',
+  local: '本机实测通过',
+  snapshot: '历史快照',
+  unverified: '来源待核验',
+  placeholder: '未采集 · 占位记录',
+  missing: '待采集',
+  error: '执行或核验失败',
+})[parsedData.value.status]);
 
 const statusBadgeClass = computed(() => {
-  if (parsedData.value.status !== 'verified') return 'neutral';
-  return parsedData.value.exitCode === 0 ? 'success' : 'error';
-});
-
-const exitCodeLabel = computed(() => {
-  return parsedData.value.status === 'verified'
-    ? `Exit Code: ${parsedData.value.exitCode}`
-    : 'Not verified';
+  if (parsedData.value.status === 'error') return 'error';
+  return ['docker', 'local'].includes(parsedData.value.status) ? 'success' : 'neutral';
 });
 
 const copyableDockerCmd = computed(() => {
@@ -105,6 +98,7 @@ async function copyDockerCmd() {
 
 .header-left {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }
@@ -131,32 +125,6 @@ async function copyDockerCmd() {
   transform: translateY(-1px);
 }
 
-.hw-tag-docker.status-snapshot,
-.hw-tag-docker.status-missing {
-  color: #fbbf24;
-  border-color: rgba(251, 191, 36, 0.35);
-  background: rgba(251, 191, 36, 0.12);
-}
-
-.hw-tag-docker.status-error {
-  color: #f87171;
-  border-color: rgba(248, 113, 113, 0.35);
-  background: rgba(248, 113, 113, 0.12);
-}
-
-.icon-holder {
-  display: inline-block;
-  width: 1.4em;
-  text-align: center;
-  font-size: 0.85rem;
-  opacity: 0.85;
-  transition: opacity 0.2s ease;
-}
-
-.hw-tag-docker:hover .icon-holder {
-  opacity: 1;
-}
-
 .image-tag code {
   color: #a7f3d0;
   background: rgba(16, 185, 129, 0.12);
@@ -167,13 +135,22 @@ async function copyDockerCmd() {
 
 .header-right {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
 }
 
-.exec-time {
-  color: #9ca3af;
-  font-family: 'Fira Code', monospace;
+.header-right, .image-tag, .evidence-note {
+  color: #cbd5e1;
+  overflow-wrap: anywhere;
+}
+
+.hw-console .evidence-note {
+  font-size: 0.85rem;
+  margin: 0.5rem 0 0;
+  background: transparent;
+  padding: 0;
+  border: 0;
 }
 
 .status-badge {

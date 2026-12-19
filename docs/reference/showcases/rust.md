@@ -17,7 +17,7 @@ Rust 是一门无 GC 垃圾回收、保证 100% 内存安全与并发无数据�
 
 ---
 
-## 🐳 Docker 运行快照 (Rust 1.75)
+## 示例输出与复现环境（Rust 1.75）
 
 <DockerOutput
   image="rust:1.75-alpine"

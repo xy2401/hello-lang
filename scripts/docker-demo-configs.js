@@ -1,6 +1,6 @@
 // 采集器与文档校验共用的示例清单，导入时不执行 Docker 命令。
 export const demoConfigs = [
-  // Docker-verified runtime language basics (browser-native HTML/CSS/JS use Live previews)
+  // Container demo definitions. Verification requires a matching capture.
   { lang: 'java', image: 'eclipse-temurin:21-jdk-alpine', file: 'java/BasicDemo.java' },
   { lang: 'python', image: 'python:3.12-slim', file: 'python/basic_demo.py' },
   { lang: 'cpp', image: 'gcc:13', file: 'cpp/basic_demo.cpp' },

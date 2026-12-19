@@ -43,7 +43,7 @@ Python 是一种高层级、动态强类型、表达力极强且拥有庞大数�
 
 ---
 
-## 🐳 Docker 运行快照 (Python 3.12)
+## 示例输出与复现环境（Python 3.12）
 
 <DockerOutput
   image="python:3.12-slim"

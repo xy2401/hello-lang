@@ -13,8 +13,8 @@
   - 深度 Matrix 选择代表语言横向比较；Lisp 四方言、Lua 与其他语言在各自产品分卷保留原生模型、工具链和版本结构。
 
 - 🧱 **逐语言数据结构与算法专题**
-  - 每个产品分卷提供 `data-structures` 与 `algorithms` 两篇核心教程，突出标准库惯用法、复杂度与语言独有特性。
-  - 教程直接引用 `demos/` 中的真实源码；运行时语言配套输出快照，HTML/CSS 提供浏览器 Live 预览。
+  - 15 个分卷提供 `data-structures` 与 `algorithms` 两篇核心教程，突出标准库惯用法、复杂度与语言独有特性。Clojure、Groovy 和 Scala 尚未提供这两篇专题。
+  - 教程直接引用 `demos/` 中的源码。示例输出标注来源和核验状态，固定成功文案只显示待采集提示。HTML/CSS 提供浏览器 Live 预览。
 
 - **[⚖️ 对比矩阵](docs/matrix/index.md)**
   - **[📌 基础语法跨语言对照](docs/matrix/basic-syntax.md)**: 既有横向矩阵范围内的原生代码块与适用边界对比。
@@ -25,7 +25,7 @@
   - **[🛡️ 错误处理与控制流](docs/matrix/error-handling.md)**: `Result<T,E>` vs `(val, err)` vs Exception 冒泡。
 
 - 🐳 **[Docker 验证说明](docs/reference/docker-validation.md)**
-  - Java、Python、C++、Rust、Go 等运行时语言使用固定版本容器镜像隔离编译与运行。
+  - Java、Python、C++、Rust、Go 等示例提供容器复现命令。只有采集来源、镜像 ID、源码和输出均可核对的成功记录才显示 Docker 实测通过。
   - HTML、CSS 与浏览器 JavaScript 使用“高亮源码 / Live 效果”直接预览；HTML Validator、Stylelint 与 JS 语法检查在本地/CI 静态执行，不经过 Docker。
 
 - ⚡ **高亮源码 / Live 效果浏览器交互沙箱**
@@ -65,6 +65,7 @@ hello-lang/
 │   └── .vitepress/           # 主题组件 (DockerOutput, CodeRunner, VersionDiff)
 ├── scripts/
 │   ├── docker-demo-configs.js # 示例与采集器共用的镜像和复现命令
+│   ├── demo-evidence.js      # 示例来源、内容哈希与展示状态判定
 │   └── run-docker-demos.js   # Docker 编译运行与日志采集脚本
 ├── package.json              # 项目依赖与脚本配置
 └── README.md                 # 项目说明文档
@@ -82,10 +83,14 @@ hello-lang/
 npm install
 ```
 
-### 3. 执行 Docker 自动化编译与运行日志收集
+### 3. 离线检查示例与采集记录
+
 ```bash
-npm run collect:docker
+npm run check:project
+npm run test:evidence
 ```
+
+文档开发和以上检查都不会启动 Docker。真实采集使用手动工作流 `collect-docker-outputs`，其中的 `npm run collect:docker` 会拉取镜像并执行示例。采集成功后保存镜像锁、示例与工具快照。示例执行失败时保留失败日志，停止提交本批快照。
 
 ### 4. 启动 VitePress 开发服务器
 ```bash

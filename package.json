@@ -21,7 +21,8 @@
     "check:project": "node scripts/check-project.js",
     "test:runner": "node --experimental-strip-types --test scripts/test-code-runner.mjs",
     "test:keyboard": "node --experimental-strip-types --test scripts/test-editor-keyboard.mjs",
-    "test": "npm run test:runner && npm run test:keyboard",
+    "test:evidence": "node --test scripts/test-demo-evidence.mjs",
+    "test": "npm run test:runner && npm run test:keyboard && npm run test:evidence",
     "check": "npm run check:versions && npm run check:installs && npm run check:cli && npm run check:packages && npm run check:c2w && npm run check:project && npm run check:docker-catalog && npm run check:web && npm test && npm run docs:build",
     "docker:plan": "node scripts/docker-pilot.mjs plan",
     "docker:check": "node scripts/docker-pilot.mjs check-manifest"

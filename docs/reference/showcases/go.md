@@ -17,7 +17,7 @@ Go 是由 Google 设计的简洁、强并发（Goroutine/CSP Channel）且快速
 
 ---
 
-## 🐳 Docker 运行快照 (Golang 1.22 Alpine)
+## 示例输出与复现环境（Go 1.22 Alpine）
 
 <DockerOutput
   image="golang:1.22-alpine"

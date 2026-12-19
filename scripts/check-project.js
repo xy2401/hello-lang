@@ -3,6 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { execFileSync } from 'child_process';
 import { demoCommand, demosBySource } from './docker-demo-configs.js';
+import { readDemoEvidence } from './demo-evidence.js';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(scriptDir, '..');
@@ -154,13 +155,18 @@ const generatedFiles = walk(path.join(rootDir, 'demos'), (file) => {
 });
 for (const file of generatedFiles) errors.push(`不应提交编译产物: ${relative(file)}`);
 
-const snapshotFiles = walk(path.join(rootDir, 'demos'), (file) => file.endsWith('.out.txt'));
-for (const file of snapshotFiles) {
-  const content = fs.readFileSync(file, 'utf8');
-  if (!/^---\r?\n[\s\S]*?^status:\s*(verified|snapshot|documented|partial|unsupported|error|missing)\s*$/m.test(content)) {
-    errors.push(`输出快照缺少可信状态: ${relative(file)}`);
+// Product inventory/session/assert records have their own check:docker-catalog.
+const counts = {};
+for (const [source, demo] of demosBySource) {
+  if (!demo.cmd && !fs.existsSync(path.join(rootDir, source))) {
+    errors.push(`已登记示例缺少源码：${source}`);
+    continue;
   }
+  const result = readDemoEvidence(rootDir, source);
+  counts[result.status] = (counts[result.status] ?? 0) + 1;
+  if (result.status === 'error') errors.push(`${source}：${result.message}`);
 }
+console.log('注册示例的实际状态', counts);
 
 try {
   execFileSync(process.execPath, ['--check', path.join(scriptDir, 'run-docker-demos.js')], { stdio: 'pipe' });

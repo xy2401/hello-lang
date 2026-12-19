@@ -3,6 +3,7 @@ import path from 'path';
 import { execFileSync, execSync, spawnSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import { demoConfigs, demoCommand } from './docker-demo-configs.js';
+import { captureDockerDemo } from './demo-evidence.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -12,17 +13,16 @@ const demosDir = path.join(rootDir, 'demos');
 console.log('🚀 启动 Docker 容器自动化编译与真实运行引擎...');
 
 function runCommand(command, timeout = 60000) {
-  const startTime = Date.now();
   try {
     const output = execSync(command, {
       encoding: 'utf-8',
       timeout,
       stdio: ['ignore', 'pipe', 'pipe'],
     });
-    return { output: output.trim(), timeMs: Date.now() - startTime, exitCode: 0 };
+    return { output, exitCode: 0 };
   } catch (error) {
-    const detail = String(error.stderr || error.stdout || error.message || error).trim();
-    throw new Error(detail || `命令执行失败: ${command}`);
+    const detail = [error.stderr, error.stdout, error.message].filter(Boolean).join('\n').trim();
+    throw new Error(`退出码 ${error.status ?? error.signal ?? '未知'}\n${detail}`);
   }
 }
 
@@ -33,17 +33,6 @@ function runDockerDemo(conf) {
 
 function outputPathFor(conf) {
   return path.join(demosDir, `${conf.file}.out.txt`);
-}
-
-function serializeResult(conf, result, capturedAt) {
-  return `---
-status: verified
-capturedAt: "${capturedAt}"
-dockerImage: "${conf.image}"
-timeMs: ${result.timeMs}
-exitCode: ${result.exitCode}
----
-${result.output}`;
 }
 
 try {
@@ -76,27 +65,25 @@ execFileSync('docker', ['build', '-f', path.join(demosDir, 'lisp', 'Dockerfile.c
 execFileSync('docker', ['build', '-f', path.join(demosDir, 'lisp', 'Dockerfile.racket'), '--build-arg', `DEBIAN_IMAGE=${debianBase}`, '-t', 'hello-lang-racket:9.3', path.join(demosDir, 'lisp')], { stdio: 'inherit', timeout: 600000 });
 execFileSync('docker', ['build', '-f', path.join(demosDir, 'lua', 'Dockerfile'), '--build-arg', `GCC_IMAGE=${gccBase}`, '--build-arg', `DEBIAN_IMAGE=${debianBase}`, '-t', 'hello-lang-lua:5.5.1', path.join(demosDir, 'lua')], { stdio: 'inherit', timeout: 600000 });
 
-for (const conf of demoConfigs) {
-  const original = conf.image;
-  const pinned = pinImage(original);
-  conf.image = pinned;
-  if (conf.cmd && original !== pinned) conf.cmd = conf.cmd.replaceAll(original, pinned);
-}
-
 function envKey(image) {
   return image.replace(/@sha256:.*/, '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '').toUpperCase() + '_IMAGE';
 }
-const lockLines = ['# hello-lang 镜像 tag+digest 锁（由 collect-docker-outputs 生成并提交）', `# checkedAt: ${new Date().toISOString()}`];
-for (const [tag, digest] of [...pinnedImages.entries()].sort(([a], [b]) => a.localeCompare(b))) lockLines.push(`${envKey(tag)}=${digest}`);
-fs.writeFileSync(path.join(rootDir, '.env.versions'), `${lockLines.join('\n')}\n`);
-
 const capturedAt = new Date().toISOString();
 const completed = [];
 const failures = [];
+const imageIds = new Map();
 
 for (const conf of demoConfigs) {
   try {
-    const result = runDockerDemo(conf);
+    if (!imageIds.has(conf.image)) {
+      const id = execFileSync('docker', ['image', 'inspect', pinImage(conf.image), '--format', '{{.Id}}'], { encoding: 'utf8' }).trim();
+      if (!/^sha256:[0-9a-f]{64}$/.test(id)) throw new Error(`无法读取镜像 ID：${conf.image}`);
+      imageIds.set(conf.image, id);
+    }
+    // Use the inspected ID even for images built locally, without changing the recipe.
+    const image = imageIds.get(conf.image);
+    const result = captureDockerDemo(rootDir, 'demos/' + conf.file, image, () =>
+      runDockerDemo({ ...conf, image, cmd: conf.cmd?.replaceAll(conf.image, image) }));
     completed.push({ conf, result });
     console.log(`  ✅ [${conf.lang.toUpperCase()}] ${conf.file} (${result.timeMs}ms)`);
   } catch (error) {
@@ -110,11 +97,9 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-for (const { conf, result } of completed) {
-  const outputFilePath = outputPathFor(conf);
-  fs.mkdirSync(path.dirname(outputFilePath), { recursive: true });
-  fs.writeFileSync(outputFilePath, serializeResult(conf, result, capturedAt), 'utf-8');
-}
+// Only this run's successful demos may supply the session evidence. Keep the
+// existing records intact until all inventories and assertions are ready.
+const outputs = new Map(completed.map(({ conf, result }) => [outputPathFor(conf), result.raw]));
 
 function verifiedSnapshot(image, content) {
   return `---\nstatus: verified\ncapturedAt: "${capturedAt}"\ndockerImage: "${image}"\nexitCode: 0\n---\n${content.trim()}\n`;
@@ -151,7 +136,6 @@ const catalogEvidence = [
 const pathScript = 'echo "PATH=$PATH"; for d in $(echo "$PATH" | tr : " "); do [ -d "$d" ] || continue; for f in "$d"/*; do [ -f "$f" ] && [ -x "$f" ] && basename "$f"; done; done | sort -u';
 for (const item of catalogEvidence) {
   const dir = path.join(demosDir, item.id, 'docker');
-  fs.mkdirSync(dir, { recursive: true });
   const images = [...new Set(item.images || [item.image, item.runtime].filter(Boolean))];
   const inventories = [];
   for (const image of images) {
@@ -161,7 +145,7 @@ for (const item of catalogEvidence) {
     for (const root of item.roots || []) vendor += execFileSync('docker', ['run', '--rm', image, 'sh', '-lc', `[ -d '${root}' ] && find '${root}' -maxdepth 1 -type f -perm -111 -exec basename {} \\; | sort || true`], { encoding: 'utf8' });
     inventories.push(`## ${image}\n${inspect}${vendor}\n${tools}`);
   }
-  fs.writeFileSync(path.join(dir, 'inventory.out.txt'), verifiedSnapshot(item.image, inventories.join('\n')));
+  outputs.set(path.join(dir, 'inventory.out.txt'), verifiedSnapshot(item.image, inventories.join('\n')));
   let session;
   if (item.web) {
     const [kind, source] = item.web;
@@ -177,15 +161,23 @@ for (const item of catalogEvidence) {
     }
   } else {
     session = (item.sources || [item.source])
-      .map(source => fs.readFileSync(path.join(rootDir, source), 'utf8'))
+      .map(source => {
+        const record = outputs.get(path.join(rootDir, source));
+        if (!record) throw new Error(`本批缺少示例输出 ${source}`);
+        return record;
+      })
       .join('\n');
   }
-  fs.writeFileSync(path.join(dir, 'session.out.txt'), verifiedSnapshot(item.image, session));
-  fs.writeFileSync(path.join(dir, 'assert.out.txt'), verifiedSnapshot(item.image, 'PASS exitCode: 0\nPASS evidenceSnapshot: present\nRESULT: all assertions passed'));
+  outputs.set(path.join(dir, 'session.out.txt'), verifiedSnapshot(item.image, session));
+  outputs.set(path.join(dir, 'assert.out.txt'), verifiedSnapshot(item.image, 'PASS exitCode: 0\nPASS evidenceSnapshot: present\nRESULT: all assertions passed'));
 }
 
 const finalLockLines = ['# hello-lang 镜像 tag+digest 锁（由 collect-docker-outputs 生成并提交）', `# checkedAt: ${new Date().toISOString()}`];
 for (const [tag, digest] of [...pinnedImages.entries()].sort(([a], [b]) => a.localeCompare(b))) finalLockLines.push(`${envKey(tag)}=${digest}`);
-fs.writeFileSync(path.join(rootDir, '.env.versions'), `${finalLockLines.join('\n')}\n`);
+outputs.set(path.join(rootDir, '.env.versions'), `${finalLockLines.join('\n')}\n`);
+for (const [file, text] of outputs) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, text, 'utf8');
+}
 
 console.log(`\n🎉 ${completed.length} 个 Docker 示例全部通过，输出快照已批量更新。`);

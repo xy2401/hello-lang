@@ -17,7 +17,7 @@ C++ 是兼具底层的硬件控制力与高层级零成本抽象（Zero-Cost Abs
 
 ---
 
-## 🐳 Docker 容器编译与运行 (GCC 13)
+## 示例输出与复现环境（GCC 13）
 
 <DockerOutput
   image="gcc:13"
