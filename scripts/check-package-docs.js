@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { reviewDate } from './review-date.mjs'
 
 const products = ['clojure', 'cpp', 'csharp', 'css', 'go', 'groovy', 'html', 'java', 'javascript', 'kotlin', 'php', 'python', 'ruby', 'rust', 'scala', 'typescript']
 const officialHosts = {
@@ -63,7 +64,7 @@ for (const product of products) {
 
   requireMatch(text.length >= 1800, `${relative}: 内容过短，疑似占位页`)
   requireMatch(title.test(text), `${relative}: 标题与产品类型不符`)
-  requireMatch(text.includes('资料核对日期：2026-08-28。'), `${relative}: 核对日期不正确`)
+  requireMatch(reviewDate(text), `${relative}: 资料核对日期缺失、无效或晚于今天`)
   requireMatch(/```(?:bash|powershell|json|xml|toml|kotlin|cmake|html)\n/.test(text), `${relative}: 缺少可复制代码块`)
   requireMatch(/优点|优势/.test(text) && /缺点|限制/.test(text), `${relative}: 缺少工具优缺点`)
   requireMatch(/选择|建议|适合场景|推荐用途/.test(text), `${relative}: 缺少选型结论`)

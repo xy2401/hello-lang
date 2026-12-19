@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { reviewDate } from './review-date.mjs'
 
 const products = ['clojure', 'cpp', 'csharp', 'css', 'go', 'groovy', 'html', 'java', 'javascript', 'kotlin', 'php', 'python', 'ruby', 'rust', 'scala', 'typescript']
 const officialHosts = {
@@ -48,7 +49,7 @@ for (const product of products) {
     requireMatch(text.includes(`https://${host}`), `${relative}: 缺少官方来源 ${host}`)
   }
   requireMatch(/```(?:bash|powershell|java|typescript|javascript|python|c|cpp|go|rust|csharp|kotlin|php|ruby)\n/.test(text), `${relative}: 缺少可复制代码块`)
-  requireMatch(text.includes('资料核对日期：2026-08-28。'), `${relative}: 核对日期不正确`)
+  requireMatch(reviewDate(text), `${relative}: 资料核对日期缺失、无效或晚于今天`)
   requireMatch(!/(TODO|TBD|待补充|下一步|实验台)/i.test(text), `${relative}: 存在占位或无关引导`)
   requireMatch(!/^<script\b|^<[A-Z][A-Za-z]+\b/m.test(text), `${relative}: 不应嵌入动态组件`)
 
