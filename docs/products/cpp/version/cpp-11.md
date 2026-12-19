@@ -1,9 +1,5 @@
 # C++11：类型推导、移动语义与 Lambda
 
-<script setup>
-import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelper';
-</script>
-
 > **参考官方标准**: [ISO/IEC 14882:2011 C++11 Standard](https://en.cppreference.com/w/cpp/11)  
 > C++11 是现代 C++ (Modern C++) 的奠基之作，引入了 **`auto` 自动类型推导**、**Lambda 表达式**、**移动语义与右值引用 (`std::move`)** 以及 **智能指针 (`std::unique_ptr`, `std::shared_ptr`)**。
 
@@ -11,11 +7,11 @@ import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelp
 
 ## 🐳 容器运行环境 (Runtime Environment)
 
-在标准 Docker 镜像 `gcc:13` 中执行控制台诊断指令 `g++ --version`：
+在标准 Docker 镜像 `gcc:13` 中执行控制台诊断指令 `gcc --version`：
 
 <DockerOutput
   image="gcc:13"
-  sourceFile="demos/cpp/gcc13_env.out"
+  sourceFile="demos/cpp/gcc13_env"
 />
 
 ---

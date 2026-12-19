@@ -1,9 +1,5 @@
 # Node.js 16 LTS
 
-<script setup>
-import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelper';
-</script>
-
 > **参考官方文档**: [Node.js 16 LTS (Gallium) Official Release Notes](https://nodejs.org/en/blog/release/v16.0.0)  
 > Node.js 16 是开启 Apple Silicon 架构原生支持与 V8 9.0 引擎的经典 LTS 长期支持版本。
 
@@ -15,7 +11,7 @@ import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelp
 
 <DockerOutput
   image="node:16-alpine"
-  sourceFile="demos/js/node16_env.out"
+  sourceFile="demos/js/node16_env"
 />
 
 ---

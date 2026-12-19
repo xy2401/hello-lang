@@ -4,7 +4,6 @@
 export interface LanguageItem {
   id: string;
   name: string;
-  link?: string;
   priority: number; // 1-5 为典型产品，6+ 为更多下拉
   category?: 'command' | 'declarative'; // command: 命令式，declarative: 声明式
 }

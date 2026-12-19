@@ -2,7 +2,6 @@
 
 <script setup>
 import { cppVersions } from '../../.vitepress/theme/data/versionData';
-import { getOutput, getTimeMs } from '../../.vitepress/theme/data/outputsHelper';
 </script>
 
 C++ 是兼具底层的硬件控制力与高层级零成本抽象（Zero-Cost Abstractions）的现代系统级编程语言。
@@ -22,7 +21,5 @@ C++ 是兼具底层的硬件控制力与高层级零成本抽象（Zero-Cost Abs
 
 <DockerOutput
   image="gcc:13"
-  :output="getOutput('cpp-20-concepts')"
-  :timeMs="getTimeMs('cpp-20-concepts')"
-  :exitCode="0"
+  sourceFile="demos/cpp/cpp20_demo.cpp"
 />

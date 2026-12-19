@@ -21,8 +21,8 @@ Hello Docker：Ubuntu 26.04 + 更新 + 通用采集工具
 下面命令在 WSL 中执行，三个路径都显式指定。`HELLO_DOCKER_HOME` 可以是本地共享工具检出，也可以是固定提交检出的 `.hello-docker`，脚本不猜测相邻仓库路径。
 
 ```bash
-export HELLO_DOCKER_HOME=/mnt/d/xy2401/codePublic/hello-world/hello-docker
-export LANG_HOME=/mnt/d/xy2401/codePublic/hello-world/hello-lang
+export HELLO_DOCKER_HOME="$HOME/src/hello-docker"
+export LANG_HOME="$HOME/src/hello-lang"
 export EVIDENCE_DIR="$HOME/hello-captures/java/25.0.3-tem/$(date -u +%Y%m%dT%H%M%SZ)"
 export ENGINE=podman
 export PODMAN_COMPOSE_PROVIDER=podman-compose

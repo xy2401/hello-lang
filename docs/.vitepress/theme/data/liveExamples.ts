@@ -188,15 +188,3 @@ document.querySelector('#tasks').innerHTML = ranked
   .join('');
 document.querySelector('#summary').textContent = \`\${userName} · 共 \${ranked.length} 项\`;
 console.log('Modern JavaScript result:', ranked);`;
-
-export const homeJsLiveMarkup = `<main>
-  <h2>Live 语言清单</h2>
-  <ul id="language-output"><li>点击运行生成内容</li></ul>
-</main>`;
-
-export const homeJsLiveCode = `const languages = ['JavaScript', 'Python', 'Java', 'Rust', 'Go', 'PHP', 'C#', 'Ruby', 'Kotlin', 'HTML', 'CSS'];
-const formatted = languages.map(language => \`🚀 Hello \${language}!\`);
-document.querySelector('#language-output').innerHTML = formatted
-  .map(item => \`<li>\${item}</li>\`)
-  .join('');
-console.log('Rendered languages:', formatted.length);`;

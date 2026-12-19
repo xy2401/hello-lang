@@ -1,9 +1,5 @@
 # PHP 8.3
 
-<script setup>
-import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelper';
-</script>
-
 > **参考官方文档**: [PHP 8.3 Official Release Notes](https://www.php.net/releases/8.3/en.php)  
 > PHP 8.x 引入了 **JIT 编译器**、**Typed Class Constants（类型化常量）**、**`readonly` 类与属性**、**`enum` 枚举** 和 **`match` 表达式**。
 
@@ -15,7 +11,7 @@ import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelp
 
 <DockerOutput
   image="php:8.3-alpine"
-  sourceFile="demos/php/env.out"
+  sourceFile="demos/php/env"
 />
 
 ---

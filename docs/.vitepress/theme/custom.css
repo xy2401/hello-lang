@@ -248,17 +248,6 @@
   color: #ffffff;
 }
 
-.hw-badge-new {
-  background: var(--doc-action-bg);
-  color: #ffffff;
-}
-
-.hw-badge-legacy {
-  background: rgba(156, 163, 175, 0.2);
-  color: var(--vp-c-text-2);
-  border: 1px solid rgba(156, 163, 175, 0.3);
-}
-
 /* Code runner & console styling */
 .hw-console {
   font-family: 'Fira Code', 'Cascadia Code', Consolas, Monaco, monospace;

@@ -6,11 +6,11 @@
 | :--- | :--- | :--- | :--- | :--- |
 | Java | Temurin JDK 25 | Temurin JRE 25 | `javac`、`jar`、`jcmd`、`jfr`、`jlink`、`jshell`、`jstack` | `javac` → class → `java` |
 | C & C++ | GCC 14 | Debian slim | `gcc`、`g++`、`gcov`、`gprof`、`ld` | 编译 C/C++ → 复制二进制 → 运行 |
-| Go | Go 1.24 | Debian slim | `go`、`gofmt` | 静态构建 → 最小镜像运行 |
-| Rust | Rust 1.89 | Debian slim | `rustc`、`cargo`、`rustdoc`、`rustfmt` | release 构建 → 最小镜像运行 |
+| Go | Go 1.22 | Debian slim | `go`、`gofmt` | 静态构建 → 最小镜像运行 |
+| Rust | Rust 1.75 | Debian slim | `rustc`、`cargo`、`rustdoc`、`rustfmt` | release 构建 → 最小镜像运行 |
 | C# | .NET SDK 8 | .NET Runtime 8 | `dotnet` | publish → runtime 执行 DLL |
 | Kotlin | Temurin JDK + 固定 Kotlin | Temurin JRE | `kotlinc`、`kotlin`、JDK 工具 | jar 构建 → JRE 运行 |
-| TypeScript | Node 22 + TypeScript 5.9.3 | Node 22 | `tsc`、`node`、`npm` | TS → JS → Node |
+| TypeScript | Node 20 + TypeScript 5.9.3 | Node 20 | `tsc`、`node`、`npm` | TS → JS → Node |
 | JavaScript | Node 22 | Node 22 | `node`、`npm`、`npx` | 语法检查 → 运行 |
 | Python / Ruby / PHP | 官方语言镜像 | 同一解释器环境 | 解释器、包管理器、文档/交互工具 | 语法检查 → 运行 |
 | HTML / CSS | Node 工具链 | Nginx | `html-validate` / `stylelint` / `nginx` | 校验 → 静态服务 → HTTP 断言 |

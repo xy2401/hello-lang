@@ -1,9 +1,5 @@
 # Ruby 3.3
 
-<script setup>
-import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelper';
-</script>
-
 > **参考官方文档**: [Ruby 3.3.0 Release Notes](https://www.ruby-lang.org/en/news/2023/12/25/ruby-3-3-0-released/)  
 > Ruby 3.3 代表了 Ruby 社区 "Ruby 3x3" (比 Ruby 2.0 快3倍) 目标的最高成就。它引进了全新的 **Prism 解析器**、默认启用的 **YJIT (Yet Another JIT)** 以及不可变数据结构 `Data.define`。
 
@@ -15,7 +11,7 @@ import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelp
 
 <DockerOutput
   image="ruby:3.3-alpine"
-  sourceFile="demos/ruby/env.out"
+  sourceFile="demos/ruby/env"
 />
 
 ---

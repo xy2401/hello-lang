@@ -108,14 +108,14 @@ export default defineConfig({
     nav: [
       ...featuredLanguages.map(language => ({
         text: language.name,
-        link: language.link ?? `/products/${language.id}/`,
+        link: `/products/${language.id}/`,
       })),
       {
         text: '📦 更多',
         items: [
           ...moreLanguages.map(language => ({
             text: language.name,
-            link: language.link ?? `/products/${language.id}/`,
+            link: `/products/${language.id}/`,
           })),
         ],
       },
@@ -604,6 +604,7 @@ export default defineConfig({
           text: '⚖️ 对比矩阵',
           items: [
             { text: '⚖️ 对比矩阵', link: '/matrix/' },
+            { text: '统一语法骨架', link: '/matrix/basic-syntax-concept' },
             { text: '📌 基础语法', link: '/matrix/basic-syntax' },
             { text: '🧩 面向对象', link: '/matrix/object-model' },
             { text: '⚡ 并发与异步', link: '/matrix/concurrency' },

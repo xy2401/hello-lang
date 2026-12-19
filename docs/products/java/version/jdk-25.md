@@ -1,9 +1,5 @@
 # JDK 25 LTS
 
-<script setup>
-import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelper';
-</script>
-
 > **参考官方文档**: [OpenJDK JDK 25 Official Features & Release Notes](https://openjdk.org/projects/jdk/25/)  
 > JDK 25 涵盖简化程序入口、AOT 优化、紧凑对象头、Scoped Values 和分代 Shenandoah 等变化。
 
@@ -15,7 +11,7 @@ import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelp
 
 <DockerOutput
   image="eclipse-temurin:25-jdk-alpine"
-  sourceFile="demos/java/jdk25/env.out"
+  sourceFile="demos/java/jdk25/env"
 />
 
 ---

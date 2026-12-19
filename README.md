@@ -16,7 +16,7 @@
   - 每个产品分卷提供 `data-structures` 与 `algorithms` 两篇核心教程，突出标准库惯用法、复杂度与语言独有特性。
   - 教程直接引用 `demos/` 中的真实源码；运行时语言配套输出快照，HTML/CSS 提供浏览器 Live 预览。
 
-- 🌐 **6 大横向概念对比大屏 (`docs/matrix/`)**
+- **[⚖️ 对比矩阵](docs/matrix/index.md)**
   - **[📌 基础语法跨语言对照](docs/matrix/basic-syntax.md)**: 既有横向矩阵范围内的原生代码块与适用边界对比。
   - **[⚡ 并发与异步模型](docs/matrix/concurrency.md)**: 虚拟线程 vs Goroutine vs Tokio vs Event Loop vs Task。
   - **[🧠 内存管理与 GC 回收](docs/matrix/memory.md)**: Rust 0-GC 所有权 vs Java ZGC 亚毫秒停顿 vs Go 三色标记。
@@ -24,7 +24,7 @@
   - **[🔀 类型系统与模式匹配](docs/matrix/type-system.md)**: 类型擦除 vs 编译期单态化 vs 具象化泛型。
   - **[🛡️ 错误处理与控制流](docs/matrix/error-handling.md)**: `Result<T,E>` vs `(val, err)` vs Exception 冒泡。
 
-- 🐳 **Live Docker 自动化真实运行验证引擎**
+- 🐳 **[Docker 验证说明](docs/reference/docker-validation.md)**
   - Java、Python、C++、Rust、Go 等运行时语言使用固定版本容器镜像隔离编译与运行。
   - HTML、CSS 与浏览器 JavaScript 使用“高亮源码 / Live 效果”直接预览；HTML Validator、Stylelint 与 JS 语法检查在本地/CI 静态执行，不经过 Docker。
 
@@ -40,6 +40,8 @@ hello-lang/
 ├── demos/                    # 18 个语言与 Web 技术产品的 Demo / Docker 证据目录
 │   ├── java/                 # BasicDemo.java, JDK 8~25 进阶特性代码
 │   ├── js/                   # basic_demo.js, ES6~ES2024, Node 14~22
+│   ├── javascript/           # JavaScript 数据结构、算法与 Docker 证据
+│   ├── typescript/           # TypeScript 数据结构、算法与 Docker 证据
 │   ├── html/                 # 语义化结构与现代 HTML 原生元素
 │   ├── css/                  # 层叠、布局、容器查询与现代 CSS
 │   ├── python/               # basic_demo.py, PEP 572, 634, 695
@@ -57,10 +59,13 @@ hello-lang/
 │   └── lua/                  # Lua 5.5.1 与 Table/Coroutine 示例
 ├── docs/                     # VitePress 文档源码
 │   ├── products/             # 18 个产品的独立手册
-│   ├── matrix/               # 6 大横向概念对比大屏目录
+│   ├── matrix/               # 对比矩阵
+│   ├── playground/           # 实验台
+│   ├── reference/            # 参考资料
 │   └── .vitepress/           # 主题组件 (DockerOutput, CodeRunner, VersionDiff)
 ├── scripts/
-│   └── run-docker-demos.js   # Live Docker 编译运行与日志抓取脚本
+│   ├── docker-demo-configs.js # 示例与采集器共用的镜像和复现命令
+│   └── run-docker-demos.js   # Docker 编译运行与日志采集脚本
 ├── package.json              # 项目依赖与脚本配置
 └── README.md                 # 项目说明文档
 ```
@@ -79,7 +84,7 @@ npm install
 
 ### 3. 执行 Docker 自动化编译与运行日志收集
 ```bash
-npm run collect-outputs
+npm run collect:docker
 ```
 
 ### 4. 启动 VitePress 开发服务器
@@ -107,9 +112,9 @@ npm run docs:build
 
 ## 容器命令与完整文件数据
 
-Java 新入口：[容器内命令](docs/products/java/docker-commands.md)、[命令示例与结果](docs/products/java/docker-command-ops.md)。新采集基线为 Ubuntu 26.04 / Temurin 25.0.3+9；旧 Docker 页面保留历史环境记录。
+Java 的[容器内命令](docs/products/java/docker-commands.md)和[命令示例与结果](docs/products/java/docker-command-ops.md)覆盖 Ubuntu 26.04 上的 Temurin 8、11、17、21、25。[历史 Docker 证据](docs/products/java/docker-tooling.md)单独保留原始镜像的采集记录。
 
-完整文件清单、安装锁和采集历史归 [Hello Docker](https://github.com/xy2401/hello-docker/blob/main/docs/support/software-capture.md) 管理。本站只保存导入并校验过的 `docs/public/docker-data/java/` 展示包，构建不读取相邻仓库。初始 `pending` 包只有计划命令及案例，不代表已经运行。
+本仓库维护 [Java 分层构建配方和安装锁](support/capture/java/README.md)，由 [Hello Docker](https://github.com/xy2401/hello-docker) 提供 Ubuntu 基线和通用采集工具。各版本的采集状态、批次和清单路径见[版本索引](docs/public/docker-data/java/versions.json)。站点构建只读取本仓库的展示包。
 
 ## 📜 许可证 (License)
 

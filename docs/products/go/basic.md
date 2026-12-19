@@ -1,9 +1,5 @@
 # Go 基础语法
 
-<script setup>
-import { getOutput, getTimeMs } from '../../.vitepress/theme/data/outputsHelper';
-</script>
-
 > 本页面按照统一标准拆解 Go 基础语法结构：变量声明、数据类型、条件分支、集合循环、函数定义与 Struct。
 
 ---

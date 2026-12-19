@@ -1,9 +1,5 @@
 # C++20：Concepts、Modules、Coroutines 与 Ranges
 
-<script setup>
-import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelper';
-</script>
-
 > **参考官方标准**: [ISO/IEC 14882:2020 C++20 Standard](https://en.cppreference.com/w/cpp/20)  
 > C++20 引入了 **Concepts（概念）**、**Ranges（范围库）**、**Coroutines（协程）** 与 **Modules（模块）**。
 
@@ -11,11 +7,11 @@ import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelp
 
 ## 🐳 容器运行环境 (Runtime Environment)
 
-在标准 Docker 镜像 `gcc:13` 中执行控制台诊断指令 `g++ --version`：
+在标准 Docker 镜像 `gcc:13` 中执行控制台诊断指令 `gcc --version`：
 
 <DockerOutput
   image="gcc:13"
-  sourceFile="demos/cpp/gcc13_env.out"
+  sourceFile="demos/cpp/gcc13_env"
 />
 
 ---

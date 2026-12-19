@@ -8,7 +8,7 @@ pageClass: docker-commands-page
 
 按案例查看实际命令、备注与执行记录；每个步骤分别保留 stdout、stderr 和退出码。 [容器内命令与文件清单](./docker-commands)。
 
-<DockerCommands data-url="/docker-data/java/manifest.json" mode="examples" />
+<DockerCommands product="java" mode="examples" />
 
 五组案例覆盖版本、编译运行、JAR 打包与列表、`javap` 和 `jdeps`，在独立的 JDK 容器执行。工作目录为 `/capture/work`，不会污染镜像文件清单。Java 8 使用兼容选项，版本之间的输出各自归档。
 

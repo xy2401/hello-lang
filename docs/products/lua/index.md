@@ -1,4 +1,4 @@
-# Lua 总览 {#lua}
+# Lua 总览
 
 Lua 是小型、可嵌入、动态类型语言。它用一种核心复合类型 Table 同时表达数组、字典、对象与模块；Metatable 改写运算语义，Closure 保留 Upvalue，Coroutine 提供协作式挂起与恢复。宿主程序可通过 C API 创建状态、注册函数并执行脚本。
 

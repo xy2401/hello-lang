@@ -1,9 +1,5 @@
 # C# 12 / .NET 8 LTS
 
-<script setup>
-import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelper';
-</script>
-
 > **参考官方文档**: [Microsoft .NET 8 LTS Official Release Notes](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-8)  
 > .NET 8 是微软全栈云原生与高性能微服务的长期支持版本（LTS）。它搭载了 C# 12，带来了 **Primary Constructors (主构造函数)**、**Collection Expressions (集合表达式 `[1, 2, 3]`)** 以及 **Native AOT 编译原生增强**。
 
@@ -15,7 +11,7 @@ import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelp
 
 <DockerOutput
   image="mcr.microsoft.com/dotnet/sdk:8.0-alpine"
-  sourceFile="demos/csharp/env.out"
+  sourceFile="demos/csharp/env"
 />
 
 ---

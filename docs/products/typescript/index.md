@@ -1,10 +1,6 @@
 # TypeScript 总览
 
 
-<script setup>
-import { getOutput, getTimeMs } from '../../.vitepress/theme/data/outputsHelper';
-</script>
-
 ---
 
 ## 1. 强类型系统与泛型约束 (`Generic Constraints`)

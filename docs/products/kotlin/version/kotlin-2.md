@@ -1,9 +1,5 @@
 # Kotlin 2.0
 
-<script setup>
-import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelper';
-</script>
-
 > **参考官方文档**: [Kotlin 2.0.0 Released](https://kotlinlang.org/docs/whatsnew20.html)  
 > Kotlin 2.0 默认使用 **K2 编译器**，并改进了智能类型转换与密封接口支持。
 
@@ -11,11 +7,11 @@ import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelp
 
 ## 🐳 容器运行环境 (Runtime Environment)
 
-在固定版本 Docker 镜像 `croquiscom/kotlin-base:2.0.10` 中执行 Kotlin 编译器诊断：
+当前采集器在 `hello-lang-kotlin:2.0.10` 镜像中执行 `kotlinc -version`。已保存的环境快照只记录了 JVM 信息。
 
 <DockerOutput
-  image="croquiscom/kotlin-base:2.0.10"
-  sourceFile="demos/kotlin/env.out"
+  image="hello-lang-kotlin:2.0.10"
+  sourceFile="demos/kotlin/env"
 />
 
 ---
@@ -37,7 +33,7 @@ val statusMsg = when (val s = user.status) {
 ```
 
 <DockerOutput
-  image="eclipse-temurin:21-jdk-alpine"
+  image="hello-lang-kotlin:2.0.10"
   sourceFile="demos/kotlin/kotlin2_demo.kt"
 />
 

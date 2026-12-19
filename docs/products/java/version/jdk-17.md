@@ -1,9 +1,5 @@
 # JDK 17 LTS
 
-<script setup>
-import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelper';
-</script>
-
 > **参考官方文档**: [OpenJDK JDK 17 Official Features & Release Notes](https://openjdk.org/projects/jdk/17/)  
 > JDK 17 包含密封类、Apple Silicon（macOS/AArch64）支持、JDK 内部 API 强封装和伪随机数生成器改进。本文按 OpenJDK 的 14 个 JEP 整理相关变化。
 
@@ -15,7 +11,7 @@ import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelp
 
 <DockerOutput
   image="eclipse-temurin:17-jdk-alpine"
-  sourceFile="demos/java/jdk17/env.out"
+  sourceFile="demos/java/jdk17/env"
 />
 
 ---

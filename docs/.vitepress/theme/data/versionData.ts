@@ -1,39 +1,3 @@
-export const javaVersions = [
-  {
-    version: 'JDK 8 LTS',
-    releaseYear: '2014',
-    isLts: true,
-    summary: '函数式编程革新：Lambda 表达式与 Stream API',
-    code: `List<String> list = Arrays.asList("java", "rust", "go");
-List<String> upper = list.stream()
-    .map(String::toUpperCase)
-    .collect(Collectors.toList());`,
-    notes: '引入了 Stream API、Lambda 接口与 Optional，开启 JVM 函数式编程时代。',
-  },
-  {
-    version: 'JDK 17 LTS',
-    releaseYear: '2021',
-    isLts: true,
-    summary: '数据传输对象革命：Record 类与 Sealed 密封类',
-    code: `public record User(long id, String name, String role) {}
-User user = new User(101, "Alice", "ADMIN");
-System.out.println(user.name());`,
-    notes: 'Record 自动生成 immutable 字段、equals、hashCode 与 toString，极大减少 boilerplate 代码。',
-  },
-  {
-    version: 'JDK 21 LTS',
-    releaseYear: '2023',
-    isLts: true,
-    summary: '高并发颠覆：Virtual Threads (虚拟线程 / Project Loom)',
-    code: `try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
-    IntStream.range(0, 10_000).forEach(i -> {
-        executor.submit(() -> { Thread.sleep(100); return i; });
-    });
-}`,
-    notes: '百万级轻量级虚拟线程，在操作系统线程之上多路复用，彻底解决传统 Thread-per-request 的 I/O 阻塞成本。',
-  },
-];
-
 export const pythonVersions = [
   {
     version: 'Python 3.8',

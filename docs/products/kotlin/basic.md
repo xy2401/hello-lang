@@ -1,9 +1,5 @@
 # Kotlin 基础语法
 
-<script setup>
-import { getOutput, getTimeMs } from '../../.vitepress/theme/data/outputsHelper';
-</script>
-
 > 本页面按照统一标准拆解 Kotlin 基础语法结构：变量声明、数据类型、条件分支、集合循环、函数定义与类结构。
 
 ---
@@ -51,6 +47,6 @@ fun main() {
 ```
 
 <DockerOutput
-  image="eclipse-temurin:21-jdk-alpine"
+  image="hello-lang-kotlin:2.0.10"
   sourceFile="demos/kotlin/basic_demo.kt"
 />

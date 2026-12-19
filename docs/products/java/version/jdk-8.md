@@ -1,9 +1,5 @@
 # JDK 8 LTS
 
-<script setup>
-import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelper';
-</script>
-
 > **参考官方文档**: [Oracle JDK 8 Official Release Notes](https://www.oracle.com/java/technologies/javase/8-relnotes.html)  
 > JDK 8 引入了 Lambda、Stream API、新的日期时间 API，并用 Metaspace 替代 PermGen。本文按相关 JEP 整理这些变化。
 
@@ -15,7 +11,7 @@ import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelp
 
 <DockerOutput
   image="eclipse-temurin:8-jdk-alpine"
-  sourceFile="demos/java/jdk8/env.out"
+  sourceFile="demos/java/jdk8/env"
 />
 
 ---

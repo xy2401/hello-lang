@@ -1,9 +1,5 @@
 # Node.js 18 LTS
 
-<script setup>
-import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelper';
-</script>
-
 > **参考官方文档**: [Node.js 18 LTS (Hydrogen) Official Release Notes](https://nodejs.org/en/blog/release/v18.0.0)  
 > Node.js 18 加入了全局 `fetch`、Web Streams、内置测试模块等 Web 平台 API。
 
@@ -15,7 +11,7 @@ import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelp
 
 <DockerOutput
   image="node:18-alpine"
-  sourceFile="demos/js/node18_env.out"
+  sourceFile="demos/js/node18_env"
 />
 
 ---

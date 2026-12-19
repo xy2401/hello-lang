@@ -1,9 +1,5 @@
 # Node.js 22 LTS
 
-<script setup>
-import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelper';
-</script>
-
 > **参考官方文档**: [Node.js 22 LTS (Jod) Official Release Notes](https://nodejs.org/en/blog/release/v22.0.0)  
 > Node.js 22 包含原生 WebSocket 客户端、Maglev 编译器，以及 `require()` 同步加载部分 ESM 模块等变化。
 
@@ -15,7 +11,7 @@ import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelp
 
 <DockerOutput
   image="node:22-alpine"
-  sourceFile="demos/js/node22_env.out"
+  sourceFile="demos/js/node22_env"
 />
 
 ---

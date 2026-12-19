@@ -1,9 +1,5 @@
 # JDK 21 LTS
 
-<script setup>
-import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelper';
-</script>
-
 > **参考官方文档**: [OpenJDK JDK 21 Official Features & Release Notes](https://openjdk.org/projects/jdk/21/)  
 > JDK 21 包含虚拟线程、FFM API、记录模式和有序集合等变化。本文按 OpenJDK 的 15 个 JEP 整理。
 
@@ -15,7 +11,7 @@ import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelp
 
 <DockerOutput
   image="eclipse-temurin:21-jdk-alpine"
-  sourceFile="demos/java/jdk21/env.out"
+  sourceFile="demos/java/jdk21/env"
 />
 
 ---

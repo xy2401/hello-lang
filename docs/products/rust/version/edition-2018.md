@@ -1,9 +1,5 @@
 # Rust Edition 2018
 
-<script setup>
-import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelper';
-</script>
-
 > **参考官方文档**: [The Rust Edition Guide 2018](https://doc.rust-lang.org/edition-guide/rust-2018/index.html)  
 > Rust Edition 2018 是 Rust 迈向现代化的关键版本，确立了 **`async/.await` 异步语法**、**NLL (Non-Lexical Lifetimes 非词法作用域生命周期)** 以及模块系统简化。
 
@@ -15,7 +11,7 @@ import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelp
 
 <DockerOutput
   image="rust:1.75-alpine"
-  sourceFile="demos/rust/rust175_env.out"
+  sourceFile="demos/rust/rust175_env"
 />
 
 ---

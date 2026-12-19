@@ -5,7 +5,7 @@ title: "Hello Lang"
 hero:
   name: "🚀 Hello Lang"
   text: "按统一维度理解常用编程语言。"
-  tagline: "18 个语言与 Web 技术产品 · 统一语法骨架 · 版本演进矩阵 · Docker 真实验证"
+  tagline: "18 个语言与 Web 技术产品 · 统一语法骨架 · 版本演进矩阵 · Docker 验证"
   image: /favicon.svg
   alt: Hello Lang - 编程语言学习平台
   actions:
@@ -27,8 +27,8 @@ features:
     title: 版本演进追踪
     details: 精确对比多版本 LTS 语法差异：Java 8→25, Python 3.8→3.14, Rust 2018→2024，理解技术演进脉络与设计哲学。
   - icon: 🐳
-    title: Docker 真实执行
-    details: 每个示例都在官方镜像容器中编译运行，确保输出可复现、行为可信赖、结论可验证。
+    title: Docker 验证
+    details: 查看示例的输出快照和验证状态，复制对应命令在容器中复现结果。
   - icon: 💻
     title: 浏览器即时体验
     details: HTML/CSS/JS 支持 Live Edit、源码高亮切换、实时预览，所见即所得的交互式学习体验。
@@ -73,14 +73,11 @@ features:
 
 <script setup>
 import { withBase } from "vitepress";
-import { javaVersions } from './.vitepress/theme/data/versionData';
-import { getOutput, getTimeMs } from './.vitepress/theme/data/outputsHelper';
-import { homeJsLiveCode, homeJsLiveMarkup } from './.vitepress/theme/data/liveExamples';
 </script>
 
-## 🧪 Docker 容器化真实验证
+## 🧪 Java 虚拟线程运行快照
 
-以下控制台日志由后台 `npm run collect-outputs` 在官方 **eclipse-temurin:21-jdk-alpine** 容器中编译执行并实时捕捉，确保输出可复现。
+以下是仓库保存的 JDK 21 虚拟线程示例快照。采集脚本使用 `eclipse-temurin:21-jdk-alpine` 镜像，验证状态见日志标签。
 
 <DockerOutput
   image="eclipse-temurin:21-jdk-alpine"
@@ -88,9 +85,6 @@ import { homeJsLiveCode, homeJsLiveMarkup } from './.vitepress/theme/data/liveEx
 />
 
 ---
-
-<a id="💡-学习方法"></a>
-<a id="📖-阅读指南"></a>
 
 ## 💡 学习方法建议
 
@@ -102,24 +96,18 @@ import { homeJsLiveCode, homeJsLiveMarkup } from './.vitepress/theme/data/liveEx
 
 ---
 
-<a id="hello-lang-基础概念"></a>
-<a id="核心内容"></a>
-<a id="_1-统一语法骨架"></a>
-
 ## 🧠 核心概念速览 {#core-concepts}
 
 掌握编程语言的**统一语义骨架**，再深入具体语言细节。
 
 | 概念维度 | 核心要点 | 深入学习 |
 |---------|---------|---------|
-| **变量声明** | `var`/`let`/`const` vs `$var` vs `int x` | [见 unified-syntax](/matrix/basic-syntax-concept) |
-| **函数定义** | `function f()` vs `=>` vs `def` | [见 unified-syntax](/matrix/basic-syntax-concept) |
-| **控制流** | `if/else`、`for/while`、`switch` 通用模式 | [见 unified-syntax](/matrix/basic-syntax-concept) |
-| **面向对象** | 类/继承/多态实现差异 | [见 object-model](/matrix/object-model) |
-| **内存管理** | 手动/引用计数/GC 回收/所有权 | [见 memory](/matrix/memory) |
-| **并发范式** | 线程/Goroutine/Event Loop/async-await | [见 concurrency](/matrix/concurrency) |
-
-<a id="延伸概念"></a>
+| **变量声明** | `var`/`let`/`const` vs `$var` vs `int x` | [统一语法骨架](/matrix/basic-syntax-concept) |
+| **函数定义** | `function f()` vs `=>` vs `def` | [统一语法骨架](/matrix/basic-syntax-concept) |
+| **控制流** | `if/else`、`for/while`、`switch` 通用模式 | [统一语法骨架](/matrix/basic-syntax-concept) |
+| **面向对象** | 类/继承/多态实现差异 | [面向对象](/matrix/object-model) |
+| **内存管理** | 手动/引用计数/GC 回收/所有权 | [内存管理与垃圾回收](/matrix/memory) |
+| **并发范式** | 线程/Goroutine/Event Loop/async-await | [并发与异步](/matrix/concurrency) |
 
 ## 🧠 延伸概念
 

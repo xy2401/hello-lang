@@ -2,13 +2,13 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { execFileSync } from 'child_process';
+import { demoCommand, demosBySource } from './docker-demo-configs.js';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(scriptDir, '..');
 const docsDir = path.join(rootDir, 'docs');
 const errors = [];
 const topicNames = ['data-structures', 'algorithms'];
-const topicRuntimeSources = new Set();
 
 function walk(directory, predicate = () => true) {
   const files = [];
@@ -32,6 +32,9 @@ function checkLinks(file, content) {
   const withoutCode = content
     .replace(/```[\s\S]*?```/g, '')
     .replace(/`[^`\r\n]*`/g, '');
+  if (/http-equiv:\s*refresh\b|window\.location\.replace\(/i.test(withoutCode)) {
+    errors.push(`${relative(file)} 仍是跳转页，请移除并更新所有链接`);
+  }
   const links = [
     ...Array.from(withoutCode.matchAll(/\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g), match => match[1]),
     ...Array.from(withoutCode.matchAll(/(?<![:\w-])href=(?:"([^"]+)"|'([^']+)')/g), match => match[1] ?? match[2]),
@@ -55,11 +58,19 @@ function checkLinks(file, content) {
 }
 
 function checkOutputReferences(file, content) {
-  for (const match of content.matchAll(/sourceFile="([^"]+)"/g)) {
-    const source = match[1];
-    const output = source.endsWith('.out')
-      ? path.join(rootDir, `${source}.txt`)
-      : path.join(rootDir, `${source}.out.txt`);
+  for (const [tag] of content.matchAll(/<DockerOutput\b[^>]*>/g)) {
+    const source = tag.match(/\bsourceFile="([^"]+)"/)?.[1];
+    const image = tag.match(/\bimage="([^"]+)"/)?.[1];
+    if (!source || !image) {
+      errors.push(`${relative(file)} 的 DockerOutput 必须指定 sourceFile 和 image`);
+      continue;
+    }
+    const demo = demosBySource.get(source);
+    if (!demo) errors.push(`${relative(file)} 引用了未在采集器登记的示例: ${source}`);
+    else if (demo.image !== image || !demoCommand(demo, '$(pwd)').includes(image)) {
+      errors.push(`${relative(file)} 的 ${source} 镜像与采集器不一致: ${image}`);
+    }
+    const output = path.join(rootDir, `${source}.out.txt`);
     if (!fs.existsSync(output)) errors.push(`${relative(file)} 缺少输出快照: ${relative(output)}`);
   }
 }
@@ -75,10 +86,6 @@ for (const file of markdownFiles) {
     const target = path.resolve(path.dirname(file), imported);
     if (!fs.existsSync(target)) errors.push(`${relative(file)} 引用的源码不存在: ${imported}`);
   }
-
-  if (topicNames.some(topic => file.endsWith(`${topic}.md`))) {
-    for (const match of content.matchAll(/sourceFile="([^"]+)"/g)) topicRuntimeSources.add(match[1]);
-  }
 }
 checkLinks(path.join(rootDir, 'README.md'), fs.readFileSync(path.join(rootDir, 'README.md'), 'utf8'));
 
@@ -91,6 +98,10 @@ const expectedProductIds = ['clojure', 'cpp', 'csharp', 'css', 'go', 'groovy', '
 const topicProductIds = expectedProductIds.filter(productId => !['clojure', 'groovy', 'scala'].includes(productId));
 for (const productId of expectedProductIds) {
   if (!productIds.includes(productId)) errors.push(`缺少产品分卷: ${productId}`);
+  const tooling = path.join(productsDir, productId, 'docker-tooling.md');
+  if (!fs.existsSync(tooling) || !fs.readFileSync(tooling, 'utf8').includes(`<DockerTooling product="${productId}"`)) {
+    errors.push(`${productId} 的 Docker 验证页未绑定对应的 DockerTooling`);
+  }
 }
 for (const productId of productIds) {
   if (!expectedProductIds.includes(productId)) errors.push(`未登记的产品分卷: ${productId}`);
@@ -124,14 +135,6 @@ for (const [fileName, ...tokens] of releaseLocks) {
   const content = fs.readFileSync(path.join(rootDir, fileName), 'utf8');
   for (const token of tokens) {
     if (!content.includes(token)) errors.push(`${fileName} 缺少版本或校验和锁: ${token}`);
-  }
-}
-
-const dockerRunnerSource = fs.readFileSync(path.join(rootDir, 'scripts', 'run-docker-demos.js'), 'utf8');
-for (const source of topicRuntimeSources) {
-  const demoRelative = source.replace(/^demos\//, '');
-  if (!dockerRunnerSource.includes(`file: '${demoRelative}'`)) {
-    errors.push(`专题示例未注册到 Docker 收集脚本: ${source}`);
   }
 }
 

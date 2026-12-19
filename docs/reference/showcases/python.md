@@ -2,7 +2,6 @@
 
 <script setup>
 import { pythonVersions } from '../../.vitepress/theme/data/versionData';
-import { getOutput, getTimeMs } from '../../.vitepress/theme/data/outputsHelper';
 
 const pythonDemoCode = `import math
 
@@ -44,11 +43,9 @@ Python 是一种高层级、动态强类型、表达力极强且拥有庞大数�
 
 ---
 
-## 🐳 Docker 真实容器运行日志 (Python 3.12)
+## 🐳 Docker 运行快照 (Python 3.12)
 
 <DockerOutput
   image="python:3.12-slim"
-  :output="getOutput('python-312-type-param')"
-  :timeMs="getTimeMs('python-312-type-param')"
-  :exitCode="0"
+  sourceFile="demos/python/type_param_demo.py"
 />

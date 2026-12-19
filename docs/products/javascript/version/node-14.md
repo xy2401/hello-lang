@@ -1,9 +1,5 @@
 # Node.js 14 LTS
 
-<script setup>
-import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelper';
-</script>
-
 > **参考官方文档**: [Node.js 14 LTS (Erbium) Official Release Notes](https://nodejs.org/en/blog/release/v14.0.0)  
 > Node.js 14 是巩固 AsyncLocalStorage 上下文管理与 V8 8.1 引擎的长期支持版本。
 
@@ -15,7 +11,7 @@ import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelp
 
 <DockerOutput
   image="node:14-alpine"
-  sourceFile="demos/js/node14_env.out"
+  sourceFile="demos/js/node14_env"
 />
 
 ---

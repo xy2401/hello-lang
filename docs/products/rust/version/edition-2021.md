@@ -1,9 +1,5 @@
 # Rust Edition 2021
 
-<script setup>
-import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelper';
-</script>
-
 > **参考官方文档**: [The Rust Edition Guide 2021](https://doc.rust-lang.org/edition-guide/rust-2021/index.html)  
 > Rust Edition 2021 是 Rust 现代化演进的重要版本。它改善了闭包的不相交捕获机制，并重构了数组迭代器等行为。
 
@@ -15,7 +11,7 @@ import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelp
 
 <DockerOutput
   image="rust:1.75-alpine"
-  sourceFile="demos/rust/rust175_env.out"
+  sourceFile="demos/rust/rust175_env"
 />
 
 ---

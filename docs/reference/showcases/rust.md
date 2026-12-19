@@ -2,7 +2,6 @@
 
 <script setup>
 import { rustVersions } from '../../.vitepress/theme/data/versionData';
-import { getOutput, getTimeMs } from '../../.vitepress/theme/data/outputsHelper';
 </script>
 
 Rust 是一门无 GC 垃圾回收、保证 100% 内存安全与并发无数据竞争（Data-Race Free）的现代系统级编程语言。
@@ -18,13 +17,11 @@ Rust 是一门无 GC 垃圾回收、保证 100% 内存安全与并发无数据�
 
 ---
 
-## 🐳 Docker 真实运行验证 (Rust 1.75)
+## 🐳 Docker 运行快照 (Rust 1.75)
 
 <DockerOutput
-  image="rust:1.75-slim"
-  :output="getOutput('rust-ownership')"
-  :timeMs="getTimeMs('rust-ownership')"
-  :exitCode="0"
+  image="rust:1.75-alpine"
+  sourceFile="demos/rust/ownership_demo.rs"
 />
 
 ---

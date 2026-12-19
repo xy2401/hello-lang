@@ -2,7 +2,6 @@
 
 <script setup>
 import { goVersions } from '../../.vitepress/theme/data/versionData';
-import { getOutput, getTimeMs } from '../../.vitepress/theme/data/outputsHelper';
 </script>
 
 Go 是由 Google 设计的简洁、强并发（Goroutine/CSP Channel）且快速编译的云原生基础语言。
@@ -18,11 +17,9 @@ Go 是由 Google 设计的简洁、强并发（Goroutine/CSP Channel）且快速
 
 ---
 
-## 🐳 Docker 真实运行验证 (Golang 1.22 Alpine)
+## 🐳 Docker 运行快照 (Golang 1.22 Alpine)
 
 <DockerOutput
   image="golang:1.22-alpine"
-  :output="getOutput('go-generics')"
-  :timeMs="getTimeMs('go-generics')"
-  :exitCode="0"
+  sourceFile="demos/go/generics_demo.go"
 />

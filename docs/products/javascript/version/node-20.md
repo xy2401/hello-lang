@@ -1,9 +1,5 @@
 # Node.js 20 LTS
 
-<script setup>
-import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelper';
-</script>
-
 > **参考官方文档**: [Node.js 20 LTS (Iron) Official Release Notes](https://nodejs.org/en/blog/release/v20.0.0)  
 > Node.js 20 包含实验性权限模型、稳定版 `node:test` 和单可执行文件应用（SEA）等变化。
 
@@ -11,11 +7,11 @@ import { getOutput, getTimeMs } from '../../../.vitepress/theme/data/outputsHelp
 
 ## 🐳 容器运行环境 (Runtime Environment)
 
-在标准 Docker 镜像 `node:20-alpine` 中执行 Node.js 运行时诊断（`node -v` & `V8 Engine`）：
+在标准 Docker 镜像 `node:20-alpine` 中执行 `node -v` 查看运行时版本。
 
 <DockerOutput
   image="node:20-alpine"
-  sourceFile="demos/js/node20_env.js"
+  sourceFile="demos/js/node20_env"
 />
 
 ---
