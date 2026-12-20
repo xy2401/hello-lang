@@ -59,12 +59,14 @@ export const dockerCatalog: DockerCatalogEntry[] = [
   { id: 'python', name: 'Python', mode: 'container', status: 'documented', images: [{ role: 'runtime', tag: 'python:3.12-slim', digestKey: 'PYTHON_3_12_SLIM_IMAGE', source: 'official' }], toolRoots: ['/usr/local/bin', '/usr/bin'], keyTools: ['python', 'pip', 'pydoc', 'idle'], buildCommand: 'python -m py_compile main.py', runCommand: 'python main.py' },
   { id: 'ruby', name: 'Ruby', mode: 'container', status: 'documented', images: [{ role: 'runtime', tag: 'ruby:3.3-alpine', digestKey: 'RUBY_3_3_ALPINE_IMAGE', source: 'official' }], toolRoots: ['/usr/local/bin', '/usr/bin'], keyTools: ['ruby', 'gem', 'bundle', 'irb', 'rake'], buildCommand: 'ruby -c main.rb', runCommand: 'ruby main.rb' },
   { id: 'php', name: 'PHP', mode: 'container', status: 'documented', images: [{ role: 'runtime', tag: 'php:8.3-alpine', digestKey: 'PHP_8_3_ALPINE_IMAGE', source: 'official' }], toolRoots: ['/usr/local/bin', '/usr/bin'], keyTools: ['php', 'php-config', 'phpize'], buildCommand: 'php -l main.php', runCommand: 'php main.php' },
-  { id: 'lisp', name: 'Lisp 家族', mode: 'custom-image', status: 'documented', images: [
+  { id: 'lisp', name: 'Lisp 家族', mode: 'container', status: 'documented', images: [
     { role: 'runtime', tag: 'clfoundation/sbcl:2.6.8-bookworm-slim', digestKey: 'CLFOUNDATION_SBCL_2_6_8_BOOKWORM_SLIM_IMAGE', source: 'vendor' },
-    { role: 'runtime', tag: 'hello-lang-guile:3.0.11', source: 'custom-official-base' },
+    { role: 'runtime', tag: 'xgqt/ci-alpine-guile:3.1.0.2025.02.19.21.03-alpine3.23.0', digestKey: 'XGQT_CI_ALPINE_GUILE_3_1_0_2025_02_19_21_03_ALPINE3_23_0_IMAGE', source: 'community' },
     { role: 'runtime', tag: 'clojure:temurin-25-tools-deps-1.12.5.1664-bookworm-slim', digestKey: 'CLOJURE_TEMURIN_25_TOOLS_DEPS_1_12_5_1664_BOOKWORM_SLIM_IMAGE', source: 'official' },
     { role: 'runtime', tag: 'racket/racket:9.3', digestKey: 'RACKET_RACKET_9_3_IMAGE', source: 'vendor' },
-  ], toolRoots: ['/usr/local/bin', '/opt/guile/bin', '/usr/local/lib/clojure', '/opt/racket/bin'], keyTools: ['sbcl', 'guile', 'clojure', 'racket', 'raco'], buildCommand: 'docker build Dockerfile.guile / Dockerfile.clojure / Dockerfile.racket', runCommand: 'sbcl --script | guile -s | clojure -M | racket', note: '聚合产品同时记录四个方言运行时；Common Lisp 使用社区基金会镜像，其余自定义镜像从官方发布物或官方基础镜像构建。' },
+  ], toolRoots: ['/usr/local/bin', '/usr/bin', '/usr/local/lib/clojure', '/opt/racket/bin'], keyTools: ['sbcl', 'guile', 'clojure', 'racket', 'raco'],
+    buildCommand: 'node scripts/collect-tooling.js --plan --lang lisp', runCommand: 'node scripts/collect-tooling.js --engine podman --lang lisp',
+    note: '按四个镜像摘要分别核对 SBCL、Guile、Clojure 和 Racket 的工具与示例结果。' },
   { id: 'lua', name: 'Lua', mode: 'container', status: 'documented', images: [
     { role: 'runtime', tag: 'nickblah/lua:5.5.1-bookworm', digestKey: 'NICKBLAH_LUA_5_5_1_BOOKWORM_IMAGE', source: 'community' },
   ], toolRoots: ['/usr/local/bin', '/usr/bin'], keyTools: ['lua', 'luac'], buildCommand: 'luac -p main.lua', runCommand: 'lua main.lua',

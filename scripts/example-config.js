@@ -67,7 +67,7 @@ function program({ lang, file, probe }) {
       'exec java -cp "/tmp/classes:$stdlib" "$2"',
     ].join(' && '), name[0].toUpperCase() + name.slice(1, -3) + 'Kt');
     case 'common-lisp': return ['sbcl', '--script', src];
-    case 'scheme': return ['guile', '-s', src];
+    case 'scheme': return ['guile', '--no-auto-compile', '-s', src];
     case 'clojure': return ['clojure', '-M', src];
     case 'python': case 'php': case 'ruby': case 'lua': case 'racket': return [lang, src];
     default: throw new Error('未配置执行方式 ' + lang);
@@ -89,7 +89,7 @@ const versionFields = {
 
 function taskFor(sourceFile, conf) {
   const { lang, file, image } = conf;
-  const version = ({ clojure: '1.12.5', kotlin: '2.0.20' })[lang] ?? image.split(':').at(-1).split('-')[0];
+  const version = ({ clojure: '1.12.5', kotlin: '2.0.20', scheme: '3.0.9' })[lang] ?? image.split(':').at(-1).split('-')[0];
   const language = lang === 'js' ? (file.endsWith('.ts') ? 'typescript' : 'javascript') : lang;
   const versionArgv = runtime[language === 'typescript' ? language : lang];
   assert(versionArgv, '缺少运行版本命令 ' + file);

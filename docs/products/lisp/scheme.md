@@ -1,6 +1,6 @@
 # Scheme
 
-Scheme 用极小的核心组合出强大的抽象。词法作用域、一等过程、正确尾调用与卫生宏是它最鲜明的设计。R7RS 是语言报告，本项目用 GNU Guile 3.0.11 执行示例。
+Scheme 用极小的核心组合出强大的抽象。词法作用域、一等过程、正确尾调用与卫生宏是它最鲜明的设计。R7RS 是语言报告，本项目用 GNU Guile 3.0.9 执行示例。
 
 ## 独特能力
 
@@ -11,7 +11,7 @@ Scheme 用极小的核心组合出强大的抽象。词法作用域、一等过�
 
 <<< ../../../demos/lisp/scheme_demo.scm
 
-<DockerOutput image="hello-lang-guile:3.0.11" sourceFile="demos/lisp/scheme_demo.scm" />
+<DockerOutput image="xgqt/ci-alpine-guile:3.1.0.2025.02.19.21.03-alpine3.23.0" sourceFile="demos/lisp/scheme_demo.scm" />
 
 阅读 Scheme 代码时，先确认目标报告、实现和已导入的 SRFI；仅写“Scheme”不足以确定完整运行环境。
 

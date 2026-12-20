@@ -12,7 +12,7 @@ export const demoConfigs = [
   { lang: 'kotlin', image: 'gradle:8.11.1-jdk21-alpine', file: 'kotlin/basic_demo.kt' },
   { lang: 'common-lisp', image: 'clfoundation/sbcl:2.6.8-bookworm-slim', file: 'lisp/basic_demo.lisp' },
   { lang: 'common-lisp', image: 'clfoundation/sbcl:2.6.8-bookworm-slim', file: 'lisp/common_lisp_demo.lisp' },
-  { lang: 'scheme', image: 'hello-lang-guile:3.0.11', file: 'lisp/scheme_demo.scm' },
+  { lang: 'scheme', image: 'xgqt/ci-alpine-guile:3.1.0.2025.02.19.21.03-alpine3.23.0', file: 'lisp/scheme_demo.scm' },
   { lang: 'clojure', image: 'clojure:temurin-25-tools-deps-1.12.5.1664-bookworm-slim', file: 'lisp/clojure_demo.clj' },
   { lang: 'racket', image: 'racket/racket:9.3', file: 'lisp/racket_demo.rkt' },
   { lang: 'lua', image: 'nickblah/lua:5.5.1-bookworm', file: 'lua/basic_demo.lua' },

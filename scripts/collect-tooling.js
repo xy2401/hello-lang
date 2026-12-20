@@ -78,8 +78,9 @@ const entries = [
   inventory('python', ['python/basic_demo.py']),
   inventory('ruby', ['ruby/basic_demo.rb']),
   inventory('php', ['php/basic_demo.php']),
-  inventory('lisp', ['lisp/common_lisp_demo.lisp', 'lisp/scheme_demo.scm', 'lisp/clojure_demo.clj', 'lisp/racket_demo.rkt'],
-    [], ['/usr/local/bin', '/opt/guile/bin', '/usr/local/lib/clojure', '/opt/racket/bin']),
+  { ...inventory('lisp', ['lisp/common_lisp_demo.lisp', 'lisp/scheme_demo.scm', 'lisp/clojure_demo.clj', 'lisp/racket_demo.rkt'],
+    [], ['/usr/local/bin', '/usr/bin', '/usr/local/lib/clojure', '/opt/racket/bin']),
+    required: ['sbcl', 'guile', 'clojure', 'racket', 'raco'] },
   { ...inventory('lua', ['lua/lua55_demo.lua']), required: ['lua', 'luac'] },
   webInventory('html'), webInventory('css'),
 ]

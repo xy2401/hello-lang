@@ -15,7 +15,7 @@ Reader 先把文本读成列表和符号组成的数据，Evaluator 再按照当
 | 方言 | 重点 | 运行基线 |
 | --- | --- | --- |
 | [Common Lisp](./common-lisp) | ANSI 标准、CLOS、Condition/Restart、Package | SBCL 2.6.8 |
-| [Scheme](./scheme) | 最小核心、正确尾调用、卫生宏 | GNU Guile 3.0.11 |
+| [Scheme](./scheme) | 最小核心、正确尾调用、卫生宏 | GNU Guile 3.0.9 |
 | [Clojure](./clojure) | 持久化集合、Sequence、并发引用、JVM | Clojure 1.12.5 |
 | [Racket](./racket) | `#lang`、Contract、Syntax Object、语言导向编程 | Racket 9.3 |
 

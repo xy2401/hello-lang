@@ -7,7 +7,7 @@
 | 项目线索 | 本卷采用的实现 | 官方安装入口 |
 | --- | --- | --- |
 | `.lisp`、`.asd`、`defpackage` | Common Lisp，SBCL 2.6.8 | [SBCL 二进制与安装说明](https://www.sbcl.org/getting.html) |
-| `.scm`、`use-modules` | Scheme，GNU Guile 3.0.11 | [GNU Guile](https://www.gnu.org/software/guile/) |
+| `.scm`、`use-modules` | Scheme，GNU Guile 3.0.9 | [GNU Guile](https://www.gnu.org/software/guile/) |
 | `.clj`、`deps.edn` | JVM Clojure 1.12.5 | [Clojure CLI 安装指南](https://clojure.org/guides/install_clojure) |
 | `.rkt`、`#lang racket` | Racket 9.3 | [Racket 安装包](https://download.racket-lang.org/) |
 
