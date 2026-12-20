@@ -54,7 +54,11 @@ export const dockerCatalog: DockerCatalogEntry[] = [
     { role: 'builder', tag: 'clojure:temurin-25-tools-deps-1.12.5.1664-bookworm-slim', digestKey: 'CLOJURE_TEMURIN_25_TOOLS_DEPS_1_12_5_1664_BOOKWORM_SLIM_IMAGE', source: 'official' },
   ], toolRoots: ['/opt/java/openjdk/bin', '/usr/local/bin', '/usr/bin'], keyTools: ['clojure', 'clj', 'java'],
     buildCommand: 'clojure --version', runCommand: 'clojure -M clojure_demo.clj', note: '在同一 Clojure CLI 镜像中验证不可变集合、原子更新、序列和 Java 互操作。' },
-  builderRuntime('typescript', 'TypeScript', 'node:20-alpine + typescript@5.9.3', 'node:20-alpine', ['node', 'npm', 'npx', 'tsc'], 'tsc --outDir /out main.ts', 'node /app/main.js'),
+  { id: 'typescript', name: 'TypeScript', mode: 'custom-image', status: 'documented', images: [
+    { role: 'builder', tag: 'localhost/hello-capture/typescript:5.9.3-node20', digestKey: 'HELLO_LANG_TYPESCRIPT_5_9_3_NODE20_IMAGE', source: 'custom-official-base' },
+  ], toolRoots: ['/usr/local/bin', '/opt/typescript/bin'], keyTools: ['node', 'npm', 'npx', 'tsc'],
+    buildCommand: 'tsc --target ES2020 --module commonjs --outDir /tmp main.ts', runCommand: 'node /tmp/main.js',
+    note: '复用锁定的 Node.js 20 镜像和项目已安装的 TypeScript 5.9.3，离线构建后在同一镜像中编译和执行。' },
   { id: 'javascript', name: 'JavaScript', mode: 'container', status: 'documented', images: [{ role: 'runtime', tag: 'node:22-alpine', digestKey: 'NODE_22_ALPINE_IMAGE', source: 'official' }], toolRoots: ['/usr/local/bin', '/usr/bin'], keyTools: ['node', 'npm', 'npx', 'corepack'], buildCommand: 'node --check main.js', runCommand: 'node main.js' },
   { id: 'python', name: 'Python', mode: 'container', status: 'documented', images: [{ role: 'runtime', tag: 'python:3.12-slim', digestKey: 'PYTHON_3_12_SLIM_IMAGE', source: 'official' }], toolRoots: ['/usr/local/bin', '/usr/bin'], keyTools: ['python', 'pip', 'pydoc', 'idle'], buildCommand: 'python -m py_compile main.py', runCommand: 'python main.py' },
   { id: 'ruby', name: 'Ruby', mode: 'container', status: 'documented', images: [{ role: 'runtime', tag: 'ruby:3.3-alpine', digestKey: 'RUBY_3_3_ALPINE_IMAGE', source: 'official' }], toolRoots: ['/usr/local/bin', '/usr/bin'], keyTools: ['ruby', 'gem', 'bundle', 'irb', 'rake'], buildCommand: 'ruby -c main.rb', runCommand: 'ruby main.rb' },

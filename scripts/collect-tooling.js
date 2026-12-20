@@ -10,9 +10,10 @@ const { collectTools } = await import(pathToFileURL(path.resolve(tools, 'scripts
 
 function inventory(id, files, extra = [], roots = []) {
   const tasks = files.map(file => languageExamples.get('demos/' + file))
+  const keys = [...new Set([...tasks.map(task => task.imageKey), ...extra])]
   return {
-    id, repository: 'hello-lang', roots, keys: [...tasks.map(task => task.imageKey), ...extra],
-    examples: tasks.map((task, index) => [task, index]),
+    id, repository: 'hello-lang', roots, keys,
+    examples: tasks.map(task => [task, keys.indexOf(task.imageKey)]),
   }
 }
 
@@ -73,7 +74,8 @@ const entries = [
   inventory('rust', ['rust/ownership_demo.rs'], ['DEBIAN_BOOKWORM_SLIM_IMAGE']),
   inventory('csharp', ['csharp/BasicDemo.cs'], ['MCR_MICROSOFT_COM_DOTNET_RUNTIME_8_0_ALPINE_IMAGE']),
   { ...inventory('kotlin', ['kotlin/kotlin2_demo.kt'], [], ['/opt/gradle/bin', '/opt/java/openjdk/bin']), required: ['gradle', 'java'] },
-  inventory('typescript', ['js/typescript_demo.ts']),
+  { ...inventory('typescript', ['js/typescript_demo.ts', 'typescript/dsa/linear/dynamic_array.ts',
+    'typescript/dsa/sorting/quick_sort.ts']), required: ['tsc', 'node', 'npm'] },
   inventory('javascript', ['js/node22_demo.js']),
   inventory('python', ['python/basic_demo.py']),
   inventory('ruby', ['ruby/basic_demo.rb']),

@@ -9,7 +9,12 @@
 | Go | Go 1.22 | Debian slim | `go`、`gofmt` | 静态构建 → 最小镜像运行 |
 | Rust | Rust 1.75 | Debian slim | `rustc`、`cargo`、`rustdoc`、`rustfmt` | release 构建 → 最小镜像运行 |
 | C# | .NET SDK 8 | .NET Runtime 8 | `dotnet` | publish → runtime 执行 DLL |
-| Kotlin | Temurin JDK + 固定 Kotlin | Temurin JRE | `kotlinc`、`kotlin`、JDK 工具 | jar 构建 → JRE 运行 |
+| Kotlin | Gradle 8.11.1 内置 Kotlin 2.0.20 | JDK 21 | K2 编译器、`java` | 编译为 class，加载同版标准库运行 |
+| Groovy | Groovy 5.1.0 | JDK 21 | `groovyc`、`java` | 编译并核对平方和 |
+| Scala | sbtscala 镜像缓存的 Scala 3.3.8 | JDK 25 | `dotty.tools.dotc.Main`、`java` | 离线编译并核对平方和 |
+| Clojure | Clojure CLI | JVM | `clojure`、`clj` | 验证集合、序列和 Java 互操作 |
+| Lisp 家族 | 四个独立镜像 | SBCL、Guile、Clojure、Racket | `sbcl`、`guile`、`clojure`、`racket` | 分别核对解释器版本和程序结果 |
+| Lua | Lua 5.5.1 | Debian | `lua`、`luac` | 运行示例并检查输出 |
 | TypeScript | Node 20 + TypeScript 5.9.3 | Node 20 | `tsc`、`node`、`npm` | TS → JS → Node |
 | JavaScript | Node 22 | Node 22 | `node`、`npm`、`npx` | 语法检查 → 运行 |
 | Python / Ruby / PHP | 官方语言镜像 | 同一解释器环境 | 解释器、包管理器、文档/交互工具 | 语法检查 → 运行 |
