@@ -89,6 +89,7 @@ test('十种语言的程序必须校验结果，版本号必须来自对应工�
 
 test('拒绝输出缺行、伪成功、越界随机数和矛盾的内存用量', () => {
   for (const [file, good, bad] of [
+    ['java/jdk11/ZGCDemo.java', 'UseZGC: true\nCollectors: ZGC', 'UseZGC: true\nCollectors: G1 Young Generation'],
     ['java/jdk11/JEP321_HttpClient.java', 'Protocol: HTTP_1_1\nStatus: 200\nBody: GET /hello', 'Protocol: HTTP_1_1\nStatus: 200'],
     ['java/jdk21/JEP444_VirtualThreads.java', 'Completed virtual tasks: 1000\nSum: 500500', 'Completed virtual tasks: 1000\nSum: 0'],
     ['java/jdk17/JEP356_RandomGenerators.java', 'Generator: L128X128MixRandom\nGenerated pseudo-random int: 999', 'Generator: L128X128MixRandom\nGenerated pseudo-random int: 1000'],

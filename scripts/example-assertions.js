@@ -54,7 +54,7 @@ const expected = {
   ],
   'java/jdk11/JEP321_HttpClient.java': ['Protocol: HTTP_1_1', 'Status: 200', 'Body: GET /hello'],
   'java/jdk11/SingleFileApp.java': ['Arguments: [10, 20, 30]', 'Sum: 60'],
-  'java/jdk11/ZGCDemo.java': ['UseZGC: true', /^Collectors: ZGC (?:Cycles|Pauses)(?:, ZGC Pauses)?$/],
+  'java/jdk11/ZGCDemo.java': ['UseZGC: true', 'Collectors: ZGC'],
   'java/jdk11/StringFilesDemo.java': [
     'String API Enhancements:', '" ".isBlank(): true', '"A\\nB\\nC".lines(): [A, B, C]',
     '"  hello  ".strip(): "hello"', 'Read back: Hello JDK 11 Files.writeString',
