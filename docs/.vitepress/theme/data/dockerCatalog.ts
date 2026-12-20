@@ -6,7 +6,7 @@ export interface DockerImageRef {
   tag: string
   digest?: string
   digestKey?: string
-  source: 'official' | 'vendor' | 'custom-official-base'
+  source: 'official' | 'vendor' | 'custom-official-base' | 'community'
 }
 
 export interface DockerCatalogEntry {
@@ -40,33 +40,33 @@ export const dockerCatalog: DockerCatalogEntry[] = [
     { role: 'builder', tag: 'hello-lang-kotlin:2.0.10', digestKey: 'KOTLIN_BUILDER_IMAGE', source: 'custom-official-base' },
     { role: 'runtime', tag: 'eclipse-temurin:21-jre', digestKey: 'ECLIPSE_TEMURIN_21_JRE_IMAGE', source: 'official' },
   ], toolRoots: ['/opt/kotlin/bin', '/opt/java/openjdk/bin', '/usr/local/bin', '/usr/bin'], keyTools: ['kotlinc', 'kotlin', 'java', 'javac', 'jar'], buildCommand: 'kotlinc Main.kt -include-runtime -d /out/app.jar', runCommand: 'java -jar /app/app.jar', note: 'Kotlin 编译器固定版本安装在 Temurin 官方基础镜像中，不再使用社区成品镜像。' },
-  { id: 'groovy', name: 'Groovy', mode: 'custom-image', status: 'documented', images: [
-    { role: 'builder', tag: 'eclipse-temurin:25-jdk + groovy-5.1.0', source: 'custom-official-base' },
-    { role: 'runtime', tag: 'eclipse-temurin:25-jre', source: 'official' },
-  ], toolRoots: ['/opt/groovy/bin', '/opt/java/openjdk/bin', '/usr/local/bin', '/usr/bin'], keyTools: ['groovy', 'groovyc', 'groovysh', 'grape', 'java'], buildCommand: 'groovyc -d /out Hello.groovy', runCommand: 'groovy Hello.groovy', note: '在 Temurin 官方 JDK 上安装 Apache Groovy 固定发行包；证据尚待 Docker 工作流采集。' },
-  { id: 'scala', name: 'Scala', mode: 'custom-image', status: 'documented', images: [
-    { role: 'builder', tag: 'eclipse-temurin:25-jdk + scala-3.3.8', source: 'custom-official-base' },
-    { role: 'runtime', tag: 'eclipse-temurin:25-jre', source: 'official' },
-  ], toolRoots: ['/opt/scala/bin', '/opt/java/openjdk/bin', '/usr/local/bin', '/usr/bin'], keyTools: ['scala', 'scalac', 'scaladoc', 'java'], buildCommand: 'scalac -d /out Hello.scala', runCommand: 'scala Hello', note: 'Scala 3.3 LTS 固定发行包与 Temurin 官方 JDK 组合；证据尚待 Docker 工作流采集。' },
-  { id: 'clojure', name: 'Clojure', mode: 'custom-image', status: 'documented', images: [
-    { role: 'builder', tag: 'eclipse-temurin:25-jdk + clojure-tools-1.12.5.1664', source: 'custom-official-base' },
-    { role: 'runtime', tag: 'eclipse-temurin:25-jre', source: 'official' },
-  ], toolRoots: ['/usr/local/bin', '/opt/java/openjdk/bin', '/usr/bin'], keyTools: ['clojure', 'clj', 'java'], buildCommand: "clojure -M -e '(compile (quote hello.core))'", runCommand: 'clojure -M -m hello.core', note: '官方 Clojure CLI 安装在 Temurin JDK 上，并在构建阶段预取基础依赖；证据尚待 Docker 工作流采集。' },
+  { id: 'groovy', name: 'Groovy', mode: 'container', status: 'documented', images: [
+    { role: 'builder', tag: 'groovy:5.1.0-jdk21-alpine', digestKey: 'GROOVY_IMAGE', source: 'official' },
+  ], toolRoots: ['/opt/java/openjdk/bin', '/usr/local/bin', '/usr/bin'], keyTools: ['groovy', 'groovyc', 'groovysh', 'java'],
+    buildCommand: 'groovyc Hello.groovy', runCommand: 'java -cp ".:$GROOVY_HOME/lib/*" Hello', note: '用 Groovy 发行镜像中的 JDK 21 编译并运行列表求和示例。' },
+  { id: 'scala', name: 'Scala', mode: 'container', status: 'documented', images: [
+    { role: 'builder', tag: 'sbtscala/scala-sbt:eclipse-temurin-alpine-25.0.4_7_1.13.0_3.3.8', digestKey: 'SCALA_IMAGE', source: 'vendor' },
+  ], toolRoots: ['/opt/java/openjdk/bin', '/usr/local/bin', '/usr/bin'], keyTools: ['sbt', 'java'],
+    buildCommand: 'java -cp "$cp" dotty.tools.dotc.Main -classpath "$cp" -d . Hello.scala', runCommand: 'java -cp ".:$cp" Hello', note: '使用 sbtscala 镜像缓存的 Scala 3.3.8 编译器类和依赖，不下载 Maven 包。完整命令见会话记录。' },
+  { id: 'clojure', name: 'Clojure', mode: 'container', status: 'documented', images: [
+    { role: 'builder', tag: 'clojure:temurin-25-tools-deps-1.12.5.1664-bookworm-slim', digestKey: 'CLOJURE_TEMURIN_25_TOOLS_DEPS_1_12_5_1664_BOOKWORM_SLIM_IMAGE', source: 'official' },
+  ], toolRoots: ['/opt/java/openjdk/bin', '/usr/local/bin', '/usr/bin'], keyTools: ['clojure', 'clj', 'java'],
+    buildCommand: 'clojure --version', runCommand: 'clojure -M clojure_demo.clj', note: '在同一 Clojure CLI 镜像中验证不可变集合、原子更新、序列和 Java 互操作。' },
   builderRuntime('typescript', 'TypeScript', 'node:20-alpine + typescript@5.9.3', 'node:20-alpine', ['node', 'npm', 'npx', 'tsc'], 'tsc --outDir /out main.ts', 'node /app/main.js'),
   { id: 'javascript', name: 'JavaScript', mode: 'container', status: 'documented', images: [{ role: 'runtime', tag: 'node:22-alpine', digestKey: 'NODE_22_ALPINE_IMAGE', source: 'official' }], toolRoots: ['/usr/local/bin', '/usr/bin'], keyTools: ['node', 'npm', 'npx', 'corepack'], buildCommand: 'node --check main.js', runCommand: 'node main.js' },
   { id: 'python', name: 'Python', mode: 'container', status: 'documented', images: [{ role: 'runtime', tag: 'python:3.12-slim', digestKey: 'PYTHON_3_12_SLIM_IMAGE', source: 'official' }], toolRoots: ['/usr/local/bin', '/usr/bin'], keyTools: ['python', 'pip', 'pydoc', 'idle'], buildCommand: 'python -m py_compile main.py', runCommand: 'python main.py' },
   { id: 'ruby', name: 'Ruby', mode: 'container', status: 'documented', images: [{ role: 'runtime', tag: 'ruby:3.3-alpine', digestKey: 'RUBY_3_3_ALPINE_IMAGE', source: 'official' }], toolRoots: ['/usr/local/bin', '/usr/bin'], keyTools: ['ruby', 'gem', 'bundle', 'irb', 'rake'], buildCommand: 'ruby -c main.rb', runCommand: 'ruby main.rb' },
   { id: 'php', name: 'PHP', mode: 'container', status: 'documented', images: [{ role: 'runtime', tag: 'php:8.3-alpine', digestKey: 'PHP_8_3_ALPINE_IMAGE', source: 'official' }], toolRoots: ['/usr/local/bin', '/usr/bin'], keyTools: ['php', 'php-config', 'phpize'], buildCommand: 'php -l main.php', runCommand: 'php main.php' },
   { id: 'lisp', name: 'Lisp 家族', mode: 'custom-image', status: 'documented', images: [
-    { role: 'runtime', tag: 'clfoundation/sbcl:2.6.8', digestKey: 'CLFOUNDATION_SBCL_2_6_8_IMAGE', source: 'vendor' },
+    { role: 'runtime', tag: 'clfoundation/sbcl:2.6.8-bookworm-slim', digestKey: 'CLFOUNDATION_SBCL_2_6_8_BOOKWORM_SLIM_IMAGE', source: 'vendor' },
     { role: 'runtime', tag: 'hello-lang-guile:3.0.11', source: 'custom-official-base' },
-    { role: 'runtime', tag: 'hello-lang-clojure:1.12.5', source: 'custom-official-base' },
-    { role: 'runtime', tag: 'hello-lang-racket:9.3', source: 'custom-official-base' },
+    { role: 'runtime', tag: 'clojure:temurin-25-tools-deps-1.12.5.1664-bookworm-slim', digestKey: 'CLOJURE_TEMURIN_25_TOOLS_DEPS_1_12_5_1664_BOOKWORM_SLIM_IMAGE', source: 'official' },
+    { role: 'runtime', tag: 'racket/racket:9.3', digestKey: 'RACKET_RACKET_9_3_IMAGE', source: 'vendor' },
   ], toolRoots: ['/usr/local/bin', '/opt/guile/bin', '/usr/local/lib/clojure', '/opt/racket/bin'], keyTools: ['sbcl', 'guile', 'clojure', 'racket', 'raco'], buildCommand: 'docker build Dockerfile.guile / Dockerfile.clojure / Dockerfile.racket', runCommand: 'sbcl --script | guile -s | clojure -M | racket', note: '聚合产品同时记录四个方言运行时；Common Lisp 使用社区基金会镜像，其余自定义镜像从官方发布物或官方基础镜像构建。' },
-  { id: 'lua', name: 'Lua', mode: 'custom-image', status: 'documented', images: [
-    { role: 'builder', tag: 'gcc:14', digestKey: 'GCC_14_IMAGE', source: 'official' },
-    { role: 'runtime', tag: 'hello-lang-lua:5.5.1', source: 'custom-official-base' },
-  ], toolRoots: ['/opt/lua/bin', '/usr/local/bin', '/usr/bin'], keyTools: ['lua', 'luac'], buildCommand: 'make && make INSTALL_TOP=/opt/lua install', runCommand: 'lua main.lua', note: 'Lua 5.5.1 从 lua.org 官方源码和固定 SHA-256 构建，不依赖第三方成品镜像。' },
+  { id: 'lua', name: 'Lua', mode: 'container', status: 'documented', images: [
+    { role: 'runtime', tag: 'nickblah/lua:5.5.1-bookworm', digestKey: 'NICKBLAH_LUA_5_5_1_BOOKWORM_IMAGE', source: 'community' },
+  ], toolRoots: ['/usr/local/bin', '/usr/bin'], keyTools: ['lua', 'luac'], buildCommand: 'luac -p main.lua', runCommand: 'lua main.lua',
+    note: '本次使用 nickblah 维护的 Debian 社区镜像。固定摘要和实际 Lua 版本可在采集记录中核对。' },
   { id: 'html', name: 'HTML', mode: 'custom-image', status: 'documented', images: [{ role: 'builder', digestKey: 'NODE_22_BOOKWORM_SLIM_IMAGE', tag: 'node:22-bookworm-slim + pug@3.0.4 + html-validate@11.10.0', source: 'custom-official-base' }, { role: 'runtime', tag: 'nginx:1.28-alpine', digestKey: 'NGINX_1_28_ALPINE_IMAGE', source: 'official' }], toolRoots: ['/usr/local/bin', '/usr/bin'], keyTools: ['node', 'npm', 'pug-build', 'html-validate', 'nginx'], buildCommand: 'pug-build index.pug dist/index.html && html-validate dist/index.html', runCommand: 'nginx -g "daemon off;" + HTTP GET /' },
   { id: 'css', name: 'CSS', mode: 'custom-image', status: 'documented', images: [{ role: 'builder', digestKey: 'NODE_22_BOOKWORM_SLIM_IMAGE', tag: 'node:22-bookworm-slim + sass@1.103.1 + postcss@8.5.26 + stylelint@17.14.1', source: 'custom-official-base' }, { role: 'runtime', tag: 'nginx:1.28-alpine', digestKey: 'NGINX_1_28_ALPINE_IMAGE', source: 'official' }], toolRoots: ['/usr/local/bin', '/usr/bin'], keyTools: ['node', 'npm', 'sass', 'postcss', 'autoprefixer', 'stylelint', 'nginx'], buildCommand: 'sass style.scss style.css && postcss style.css --use autoprefixer -o dist/style.css && stylelint dist/style.css', runCommand: 'nginx -g "daemon off;" + HTTP GET /dist/style.css' },
 ]
