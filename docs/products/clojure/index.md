@@ -14,6 +14,8 @@ Clojure 是运行在 JVM 上的 Lisp，强调不可变数据、持久化集合�
 
 Clojure 与 Java 类库直接互操作。浏览器实验预取官方 Clojure CLI 的基础依赖，并与其他 JVM 语言共享 OpenJDK 25。
 
+[向量与数值计算](./vectors) · [电影相似度实测](./vectors#movies)
+
 ## 能力边界
 
 - REPL 适合增量构造系统，但可重复启动仍要落入源码、测试和 `deps.edn`。

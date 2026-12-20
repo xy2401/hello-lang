@@ -2,6 +2,8 @@
 
 Lisp 不是一种单独的语言，而是一条以 S-expression 为共同外形、以“代码即数据”为核心思想的语言谱系。本分卷并列介绍 Common Lisp、Scheme、Clojure 与 Racket：它们共享列表、符号、Reader、Evaluator、REPL 和宏，却在对象系统、不可变数据、运行时与语言扩展方式上走出了不同路线。
 
+[向量与数值计算](./vectors) · [电影相似度实测](./vectors#movies)
+
 ## 一段表达式的旅程
 
 ```lisp

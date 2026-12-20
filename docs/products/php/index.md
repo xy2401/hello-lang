@@ -5,6 +5,8 @@ Welcome to PHP 8.x Modern Era!
 
 - [PHP 8.3](./version/php-8.md)
 
+[向量与数值计算](./vectors) · [电影相似度实测](./vectors#movies)
+
 ## 适用边界
 
 适合 PHP 脚本与 Web 服务端生态；浏览器 PHP 8.4 实验只执行本地代码，不提供 Web 服务器或数据库环境。

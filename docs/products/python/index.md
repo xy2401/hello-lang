@@ -5,6 +5,8 @@ Python 作为表达力极强的高级语言，通过 PEP (Python Enhancement Pro
 
 ---
 
+[向量与数值计算](./vectors) · [电影相似度实测](./vectors#movies)
+
 ## 📌 精选版本与重点 PEP
 
 | 版本 | 发布年份 | 核心 PEP 提案 | 版本页面 |

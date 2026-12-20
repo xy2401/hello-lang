@@ -8,6 +8,8 @@ Rust 通过 Edition 机制每 3 年梳理一次语言规范，在保障 100% 后
 - 🦀 [**Rust Edition 2018**](/products/rust/version/edition-2018) (Async/Await, NLL 借用生命周期)
 - 🦀 [**Rust Edition 2021**](/products/rust/version/edition-2021) (Disjoint Capture 闭包精细捕获)
 
+[向量与数值计算](./vectors) · [电影相似度实测](./vectors#movies)
+
 ## 适用边界
 
 适合系统编程与需要所有权约束的代码；Edition 与编译器版本需分别确认，浏览器容器不提供宿主机硬件接口。

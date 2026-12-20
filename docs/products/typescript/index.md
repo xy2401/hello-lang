@@ -3,6 +3,8 @@
 
 ---
 
+[向量与数值计算](./vectors) · [电影相似度实测](./vectors#movies)
+
 ## 1. 强类型系统与泛型约束 (`Generic Constraints`)
 
 利用静态类型推导与条件类型 (`Conditional Types`) 确保复杂的工程开发类型安全。

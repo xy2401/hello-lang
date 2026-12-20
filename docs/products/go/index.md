@@ -4,6 +4,8 @@
 - 🐹 [**Go 1.18 泛型**](/products/go/version/go-118) (Type Parameters / Generics)
 - 🐹 [**Go 1.22 循环变量作用域**](/products/go/version/go-122) (For Loop Variable Scope Fix)
 
+[向量与数值计算](./vectors) · [电影相似度实测](./vectors#movies)
+
 ## 适用边界
 
 适合并发服务与命令行工具；goroutine 需要显式管理退出和错误，不能假定调度顺序。

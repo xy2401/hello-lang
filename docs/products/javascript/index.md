@@ -15,6 +15,8 @@ JavaScript 是以**原型委托、词法闭包、事件循环和动态对象**�
   :items="jsVersions"
 />
 
+[向量与数值计算](./vectors) · [电影相似度实测](./vectors#movies)
+
 ## ⚡ JavaScript Live DOM 实验室
 
 修改 JavaScript 后切换到“效果”，隔离页面会自动执行 DOM 操作；`console.log`、警告和错误会显示在下方 Console。

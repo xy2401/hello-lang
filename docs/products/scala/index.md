@@ -12,6 +12,8 @@ enum Result[+A]:
 
 浏览器环境使用 Scala 3.3 LTS，并与 Java、Kotlin、Groovy、Clojure共享 OpenJDK 25 资产。
 
+[向量与数值计算](./vectors) · [电影相似度实测](./vectors#movies)
+
 ## 使用边界
 
 - 新服务通常选择 Scala 3；维护 Spark 等生态项目时仍可能需要 Scala 2.12/2.13。

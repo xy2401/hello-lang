@@ -10,6 +10,8 @@ println users*.name.collect { it.toUpperCase() }
 
 Groovy 源码可由 `groovy` 直接执行，也可由 `groovyc` 编译为 JVM class。浏览器实验与 Java、Kotlin、Scala、Clojure共用一份 OpenJDK 25 运行时，避免重复下载 JDK。
 
+[向量与数值计算](./vectors) · [电影相似度实测](./vectors#movies)
+
 ## 能力边界
 
 - 动态语法适合脚本与 DSL；`@CompileStatic` 可在需要时提高类型约束。

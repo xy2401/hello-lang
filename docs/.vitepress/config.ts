@@ -5,6 +5,20 @@ import { allLanguages, featuredLanguages, moreLanguages } from './theme/data/lan
 
 const docsBase = process.env.DOCS_BASE || '/';
 
+function vectorLessons(product: string) {
+  const link = '/products/' + product + '/vectors';
+  return {
+    text: '向量与数值计算', link, collapsed: true,
+    items: [
+      { text: '存储与解码', link: link + '#storage' },
+      { text: '点积与范数', link: link + '#operations' },
+      { text: '距离与近邻', link: link + '#distance' },
+      { text: 'SIMD 与数值库', link: link + '#simd' },
+      { text: '电影相似度实测', link: link + '#movies' },
+    ],
+  };
+}
+
 // 匹配各语言名称前的占位 Emoji（使用先行断言精确匹配 Emoji 本身，不影响语言名）
 const languageBrandPatterns = [
   { language: 'html', pattern: /🟧(?=\s*HTML)/gu },
@@ -135,6 +149,7 @@ export default defineConfig({
             { text: '常用第三方库', link: '/products/typescript/lib' },
             { text: '数据结构', link: '/products/typescript/data-structures' },
             { text: '算法', link: '/products/typescript/algorithms' },
+            vectorLessons('typescript'),
             {
               text: '版本演进',
               link: '/products/typescript/version/',
@@ -163,6 +178,7 @@ export default defineConfig({
             { text: '基础语法', link: '/products/java/basic' },
             { text: '数据结构', link: '/products/java/data-structures' },
             { text: '算法', link: '/products/java/algorithms' },
+            vectorLessons('java'),
             {
               text: '版本演进',
               link: '/products/java/version/',
@@ -199,6 +215,7 @@ export default defineConfig({
             { text: '基础语法', link: '/products/python/basic' },
             { text: '数据结构', link: '/products/python/data-structures' },
             { text: '算法', link: '/products/python/algorithms' },
+            vectorLessons('python'),
             {
               text: '版本演进',
               link: '/products/python/version/',
@@ -229,6 +246,7 @@ export default defineConfig({
             { text: '基础语法', link: '/products/rust/basic' },
             { text: '数据结构', link: '/products/rust/data-structures' },
             { text: '算法', link: '/products/rust/algorithms' },
+            vectorLessons('rust'),
             {
               text: '版本演进',
               link: '/products/rust/version/',
@@ -256,6 +274,7 @@ export default defineConfig({
             { text: '基础语法', link: '/products/go/basic' },
             { text: '数据结构', link: '/products/go/data-structures' },
             { text: '算法', link: '/products/go/algorithms' },
+            vectorLessons('go'),
             {
               text: '版本演进',
               link: '/products/go/version/',
@@ -288,6 +307,7 @@ export default defineConfig({
             { text: '基础语法', link: '/products/javascript/basic' },
             { text: '数据结构', link: '/products/javascript/data-structures' },
             { text: '算法', link: '/products/javascript/algorithms' },
+            vectorLessons('javascript'),
             {
               text: '版本演进',
               link: '/products/javascript/version/',
@@ -322,6 +342,7 @@ export default defineConfig({
             { text: 'C++ 基础语法', link: '/products/cpp/basic' },
             { text: '数据结构', link: '/products/cpp/data-structures' },
             { text: '算法', link: '/products/cpp/algorithms' },
+            vectorLessons('cpp'),
             {
               text: '版本演进',
               link: '/products/cpp/version/',
@@ -354,6 +375,7 @@ export default defineConfig({
             { text: '基础语法', link: '/products/php/basic' },
             { text: '数据结构', link: '/products/php/data-structures' },
             { text: '算法', link: '/products/php/algorithms' },
+            vectorLessons('php'),
             {
               text: '版本演进',
               link: '/products/php/version/',
@@ -382,6 +404,7 @@ export default defineConfig({
             { text: '基础语法', link: '/products/csharp/basic' },
             { text: '数据结构', link: '/products/csharp/data-structures' },
             { text: '算法', link: '/products/csharp/algorithms' },
+            vectorLessons('csharp'),
             {
               text: '版本演进',
               link: '/products/csharp/version/',
@@ -410,6 +433,7 @@ export default defineConfig({
             { text: '基础语法', link: '/products/ruby/basic' },
             { text: '数据结构', link: '/products/ruby/data-structures' },
             { text: '算法', link: '/products/ruby/algorithms' },
+            vectorLessons('ruby'),
             {
               text: '版本演进',
               link: '/products/ruby/version/',
@@ -437,6 +461,7 @@ export default defineConfig({
             { text: '基础语法', link: '/products/kotlin/basic' },
             { text: '数据结构', link: '/products/kotlin/data-structures' },
             { text: '算法', link: '/products/kotlin/algorithms' },
+            vectorLessons('kotlin'),
             {
               text: '版本演进',
               link: '/products/kotlin/version/',
@@ -462,6 +487,7 @@ export default defineConfig({
           { text: '基础语法', link: '/products/groovy/basic' },
           { text: '数据结构', link: '/products/groovy/data-structures' },
           { text: '算法', link: '/products/groovy/algorithms' },
+          vectorLessons('groovy'),
           { text: '版本演进', link: '/products/groovy/version/', collapsed: false, items: [
             { text: 'Groovy 5.1', link: '/products/groovy/version/groovy-5.1' },
             { text: 'Groovy 5.0', link: '/products/groovy/version/groovy-5.0' },
@@ -482,6 +508,7 @@ export default defineConfig({
           { text: '基础语法', link: '/products/scala/basic' },
           { text: '数据结构', link: '/products/scala/data-structures' },
           { text: '算法', link: '/products/scala/algorithms' },
+          vectorLessons('scala'),
           { text: '版本演进', link: '/products/scala/version/', collapsed: false, items: [
             { text: 'Scala 3.8', link: '/products/scala/version/scala-3.8' },
             { text: 'Scala 3.3 LTS', link: '/products/scala/version/scala-3.3' },
@@ -501,6 +528,7 @@ export default defineConfig({
           { text: '基础语法', link: '/products/clojure/basic' },
           { text: '数据结构', link: '/products/clojure/data-structures' },
           { text: '算法', link: '/products/clojure/algorithms' },
+          vectorLessons('clojure'),
           { text: '版本演进', link: '/products/clojure/version/', collapsed: false, items: [
             { text: 'Clojure 1.12', link: '/products/clojure/version/clojure-1.12' },
             { text: 'Clojure 1.11', link: '/products/clojure/version/clojure-1.11' },
@@ -522,6 +550,7 @@ export default defineConfig({
             { text: '基础语法', link: '/products/lisp/basic' },
             { text: '数据结构', link: '/products/lisp/data-structures' },
             { text: '算法', link: '/products/lisp/algorithms' },
+            vectorLessons('lisp'),
             { text: 'Common Lisp', link: '/products/lisp/common-lisp' },
             { text: 'Scheme', link: '/products/lisp/scheme' },
             { text: 'Clojure', link: '/products/lisp/clojure' },
@@ -545,6 +574,7 @@ export default defineConfig({
             { text: '基础语法', link: '/products/lua/basic' },
             { text: '数据结构', link: '/products/lua/data-structures' },
             { text: '算法', link: '/products/lua/algorithms' },
+            vectorLessons('lua'),
             { text: 'Lua 5.5', link: '/products/lua/lua-55' },
             { text: '版本演进', link: '/products/lua/version/', collapsed: false, items: [
               { text: 'Lua 5.5 运行基线', link: '/products/lua/version/lua-5.5' },
@@ -624,6 +654,9 @@ export default defineConfig({
             { text: '📦 包管理与构建', link: '/matrix/package-management' },
             { text: '🔀 类型系统、泛型与模式匹配', link: '/matrix/type-system' },
             { text: '🛡️ 错误处理', link: '/matrix/error-handling' },
+            { text: '向量表示与运算', link: '/matrix/vectors' },
+            { text: 'SIMD 与数值库', link: '/matrix/vector-simd' },
+            { text: '电影向量检索实测', link: '/matrix/vector-movies' },
             { text: '🐳 Docker 验证', link: '/matrix/docker-tools' },
           ],
         },

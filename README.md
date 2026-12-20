@@ -94,12 +94,15 @@ npm run test:evidence
 
 ## 按示例采集
 
+[向量表示与运算](docs/matrix/vectors.md)覆盖 16 个分卷，19 份[电影检索程序](docs/matrix/vector-movies.md)共用同一份 float32 数据。仅指定 `--lang` 时选择无需外部数据的示例，电影程序可按 `--example` 路径或 `--dataset movies.f32` 选择。复测前按 [Hello Docker 的准备说明](https://github.com/xy2401/hello-docker/blob/main/docs/support/vectors.md)备好本地文件。普通文档构建只读取本仓库的记录。
+
 使用已有 `hello-docker` 工具检出目录，默认位于同级 `../hello-docker`，也可设置 `HELLO_DOCKER_HOME`。以下命令只生成计划。
 
 ```bash
 npm run collect:examples -- --lang java --version 21 --plan
 npm run collect:examples -- --example demos/java/jdk11/env --plan
 npm run collect:examples -- --example demos/python/basic_demo.py --plan
+npm run collect:examples -- --dataset movies.f32 --plan
 npm run collect:tools -- --lang java --plan
 ```
 

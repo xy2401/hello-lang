@@ -5,6 +5,8 @@ Welcome to Kotlin 2.0 K2 Era!
 
 - [Kotlin 2.0](./version/kotlin-2.md)
 
+[向量与数值计算](./vectors) · [电影相似度实测](./vectors#movies)
+
 ## 适用边界
 
 适合 JVM 应用与 Kotlin 生态；本仓库浏览器容器使用 JVM，不覆盖 Android SDK 或 Kotlin/Native。

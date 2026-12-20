@@ -113,7 +113,7 @@ function taskFor(sourceFile, conf) {
     repository: 'hello-lang', sourceFile, language, version, versionArgv, argv,
     imageKey: ({ groovy: 'GROOVY_IMAGE', scala: 'SCALA_IMAGE' })[lang] ??
       image.replace(/[^A-Za-z0-9]+/g, '_').toUpperCase() + '_IMAGE',
-    dataset: movies ? datasetMount : undefined,
+    dataset: movies ? { name: reference.dataset.name, mount: datasetMount } : undefined,
     extraFiles: [
       ...(lang === 'csharp' ? [{ file: 'scripts/csharp-demo.csproj', mount: 'src/Demo.csproj' }] : []),
       ...(movies ? [{ file: datasetFile, mount: datasetMount }] : []),

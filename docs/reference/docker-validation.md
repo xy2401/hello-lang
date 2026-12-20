@@ -41,6 +41,10 @@
 
 本次容器禁用外部网络。[JDK 11 HTTP 示例](../products/java/version/jdk-11)只连接同一容器内临时启动的服务，[Node.js 18 示例](../products/javascript/version/node-18)读取进程内的 `data:` URL。Java 使用已按版本核验的 Temurin 镜像 ID，其余程序使用锁定的仓库摘要。要复现某条结果，可在对应卡片上复制带有镜像引用的命令。
 
+## 电影向量专项采集
+
+2026-12-20 另用 WSL Rootless Podman 5.7.0 跑了 [19 份电影检索程序](/matrix/vector-movies)，单独记录在各语言的 `vectors` 目录中。每份程序只读取相同的 float32 输入。容器外的校验器核对文档数、去重电影数、前五名与分数误差。这个批次独立于上表，未改动原来各版本的采集记录。
+
 ## 相关记录
 
 产品的工具清单与会话记录见 [Docker 构建、运行与工具矩阵](/matrix/docker-tools)。Java 的分层采集结果可按版本查看[容器内命令](../products/java/docker-commands)和[命令示例与结果](../products/java/docker-command-ops)。两者均单独记录，不会自动将演示程序标为已验证。

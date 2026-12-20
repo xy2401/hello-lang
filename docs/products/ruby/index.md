@@ -5,6 +5,8 @@ Welcome to Ruby 3.3 Era!
 
 - [Ruby 3.3](./version/ruby-3.md)
 
+[向量与数值计算](./vectors) · [电影相似度实测](./vectors#movies)
+
 ## 适用边界
 
 适合动态脚本与 Ruby 生态；浏览器 CRuby 3.3 实验不等同于完整 Rails 服务或宿主机 gem 环境。
