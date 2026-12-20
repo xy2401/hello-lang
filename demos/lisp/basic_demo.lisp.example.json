@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/lisp/basic_demo.lisp",
+    "language": "common-lisp",
+    "version": "2.6.8",
+    "versionArgv": [
+      "sbcl",
+      "--version"
+    ],
+    "argv": [
+      "sbcl",
+      "--script",
+      "/src/basic_demo.lisp"
+    ],
+    "files": [
+      {
+        "file": "demos/lisp/basic_demo.lisp",
+        "mount": "src/basic_demo.lisp",
+        "sha256": "b388a5e3c9c53a483591161fece21a5c06ac3db5f26e168bbf6430b4913bfb53"
+      }
+    ],
+    "sourceSha256": "b388a5e3c9c53a483591161fece21a5c06ac3db5f26e168bbf6430b4913bfb53"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "5a86217243cd18b7dca951a09f2e8de8bb997e54",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "docker.io/clfoundation/sbcl@sha256:a0df581bf5c492b56f1953d2d778e7d44b31d36c4ab2822bce99e3dc2a3993cd",
+  "imageId": "sha256:a114d2309d10ebb0c670b8968485b76ee672fa49211f2f78d889d768e1120fcb",
+  "capturedAt": "2026-12-20T05:36:16.909Z",
+  "versionResult": {
+    "stdout": "SBCL 2.6.8\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1310
+  },
+  "programResult": {
+    "stdout": "family=Common Lisp\nreader=(+ 2 3)\nevaluator=5\nmacro=code-is-data\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1126
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "3b480dd6db30657004201619d04421b6273caff2fdac0d327ca96008912d357a",
+  "recordSha256": "12c51bef1e5d372898e4c22106d3f81ff0ac0fce3ad68439e355eaab987acf01"
+}

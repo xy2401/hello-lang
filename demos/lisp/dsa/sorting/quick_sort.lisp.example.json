@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/lisp/dsa/sorting/quick_sort.lisp",
+    "language": "common-lisp",
+    "version": "2.6.8",
+    "versionArgv": [
+      "sbcl",
+      "--version"
+    ],
+    "argv": [
+      "sbcl",
+      "--script",
+      "/src/quick_sort.lisp"
+    ],
+    "files": [
+      {
+        "file": "demos/lisp/dsa/sorting/quick_sort.lisp",
+        "mount": "src/quick_sort.lisp",
+        "sha256": "8b53ea206b1aef1f892c40776c3bf536c77454da13692bcb87654516af7bad31"
+      }
+    ],
+    "sourceSha256": "8b53ea206b1aef1f892c40776c3bf536c77454da13692bcb87654516af7bad31"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "5a86217243cd18b7dca951a09f2e8de8bb997e54",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "docker.io/clfoundation/sbcl@sha256:a0df581bf5c492b56f1953d2d778e7d44b31d36c4ab2822bce99e3dc2a3993cd",
+  "imageId": "sha256:a114d2309d10ebb0c670b8968485b76ee672fa49211f2f78d889d768e1120fcb",
+  "capturedAt": "2026-12-20T05:36:21.757Z",
+  "versionResult": {
+    "stdout": "SBCL 2.6.8\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1310
+  },
+  "programResult": {
+    "stdout": "=== Common Lisp Functional QuickSort ===\nSorted list: (11 12 22 25 64)\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1241
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "5a2c8f6cf161c802ae60fddf756b94d7158d34c172b91f5be173cb5d429293ac",
+  "recordSha256": "cab009226325a029988ef3e833db3d7f99106670e18a5c40ded2a0227abc17f2"
+}

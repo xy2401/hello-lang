@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/lisp/clojure_demo.clj",
+    "language": "clojure",
+    "version": "1.12.5",
+    "versionArgv": [
+      "clojure",
+      "-M",
+      "-e",
+      "(println (clojure-version))"
+    ],
+    "argv": [
+      "clojure",
+      "-M",
+      "/src/clojure_demo.clj"
+    ],
+    "files": [
+      {
+        "file": "demos/lisp/clojure_demo.clj",
+        "mount": "src/clojure_demo.clj",
+        "sha256": "498ffb25da1f39212fcad9d843f7efe06facd75e457df77bbd8e7656de43e064"
+      }
+    ],
+    "sourceSha256": "498ffb25da1f39212fcad9d843f7efe06facd75e457df77bbd8e7656de43e064"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "5a86217243cd18b7dca951a09f2e8de8bb997e54",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "docker.io/library/clojure@sha256:b8573a9ec59eeefed983993469d7cd77bbf2c6d6f0423f3020f02b4fb99c7653",
+  "imageId": "sha256:091ac3587936001f8f31b20efd009bac355191aef9e81292025ba83862a5a84c",
+  "capturedAt": "2026-12-20T05:36:24.351Z",
+  "versionResult": {
+    "stdout": "1.12.5\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1615
+  },
+  "programResult": {
+    "stdout": "persistent={:language \"Clojure\", :runtime \"JVM\"}\natom=2\nsequence=[1 9 25]\ninterop=JVM\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1685
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "24f42c49b21f79ad9705cad57bc2f296a203aaeb9ac1d4400b1a21d58469e3aa",
+  "recordSha256": "0242d71954975b0840130441b9f4c88a478d653fe228ca11aefd70a3d96d901c"
+}

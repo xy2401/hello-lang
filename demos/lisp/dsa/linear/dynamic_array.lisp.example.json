@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/lisp/dsa/linear/dynamic_array.lisp",
+    "language": "common-lisp",
+    "version": "2.6.8",
+    "versionArgv": [
+      "sbcl",
+      "--version"
+    ],
+    "argv": [
+      "sbcl",
+      "--script",
+      "/src/dynamic_array.lisp"
+    ],
+    "files": [
+      {
+        "file": "demos/lisp/dsa/linear/dynamic_array.lisp",
+        "mount": "src/dynamic_array.lisp",
+        "sha256": "d399f74fa5b700f59ea26ed98814140e9f0fa272a6e03d7415ff13764569b9ab"
+      }
+    ],
+    "sourceSha256": "d399f74fa5b700f59ea26ed98814140e9f0fa272a6e03d7415ff13764569b9ab"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "5a86217243cd18b7dca951a09f2e8de8bb997e54",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "docker.io/clfoundation/sbcl@sha256:a0df581bf5c492b56f1953d2d778e7d44b31d36c4ab2822bce99e3dc2a3993cd",
+  "imageId": "sha256:a114d2309d10ebb0c670b8968485b76ee672fa49211f2f78d889d768e1120fcb",
+  "capturedAt": "2026-12-20T05:36:20.521Z",
+  "versionResult": {
+    "stdout": "SBCL 2.6.8\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1310
+  },
+  "programResult": {
+    "stdout": "=== Common Lisp Adjustable Vector ===\nVector length: 3, elements: 10 20 30\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1213
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "20f9c4408ff9d92a01185c2019462c25d424299d444768e1e6bce6234bfe2566",
+  "recordSha256": "0e8b69ff82c3ae28c565bc522bbb0e27b48db908d945342b18a2e0eaf10089c2"
+}

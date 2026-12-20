@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/typescript/dsa/linear/dynamic_array.ts",
+    "language": "typescript",
+    "version": "5.9.3",
+    "versionArgv": [
+      "sh",
+      "-ec",
+      "tsc --version && node -v"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "tsc --target ES2020 --module commonjs --outDir /tmp \"$1\" && exec node \"$2\"",
+      "example",
+      "/src/dynamic_array.ts",
+      "/tmp/dynamic_array.js"
+    ],
+    "files": [
+      {
+        "file": "demos/typescript/dsa/linear/dynamic_array.ts",
+        "mount": "src/dynamic_array.ts",
+        "sha256": "935ae3a0ccf580e8c0e25f29ff48e89c23863cd8ea83ea886440785cac629fad"
+      }
+    ],
+    "sourceSha256": "935ae3a0ccf580e8c0e25f29ff48e89c23863cd8ea83ea886440785cac629fad"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "5a86217243cd18b7dca951a09f2e8de8bb997e54",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "localhost/hello-capture/typescript@sha256:6f9f6f9ea811640240057ae1731784b860f86fe2e55ffee14e5cef31262c5286",
+  "imageId": "sha256:2629b375d8f063722b91751b7ee0cc9ef7b584a57619b22a6a301098401b807c",
+  "capturedAt": "2026-12-20T05:36:00.471Z",
+  "versionResult": {
+    "stdout": "Version 5.9.3\nv20.20.2\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1379
+  },
+  "programResult": {
+    "stdout": "=== TypeScript Generic Dynamic Array ===\nTypeScript Array elements: [10,20,30]\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 9052
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "23875d3211280c6226dbb433526ed635cf306de545beebe4ceb28451f7eba70c",
+  "recordSha256": "fc0b4a6234ec10261790dff184a38f5a12844c2f6dba7e176ec0cc96c482aed2"
+}

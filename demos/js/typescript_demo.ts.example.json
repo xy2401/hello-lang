@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/js/typescript_demo.ts",
+    "language": "typescript",
+    "version": "5.9.3",
+    "versionArgv": [
+      "sh",
+      "-ec",
+      "tsc --version && node -v"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "tsc --target ES2020 --module commonjs --outDir /tmp \"$1\" && exec node \"$2\"",
+      "example",
+      "/src/typescript_demo.ts",
+      "/tmp/typescript_demo.js"
+    ],
+    "files": [
+      {
+        "file": "demos/js/typescript_demo.ts",
+        "mount": "src/typescript_demo.ts",
+        "sha256": "5bc60cc4eb81098b895bed0555f50f9f26ae38e44d739433bcda8ebd83cf0eff"
+      }
+    ],
+    "sourceSha256": "5bc60cc4eb81098b895bed0555f50f9f26ae38e44d739433bcda8ebd83cf0eff"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "5a86217243cd18b7dca951a09f2e8de8bb997e54",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "localhost/hello-capture/typescript@sha256:6f9f6f9ea811640240057ae1731784b860f86fe2e55ffee14e5cef31262c5286",
+  "imageId": "sha256:2629b375d8f063722b91751b7ee0cc9ef7b584a57619b22a6a301098401b807c",
+  "capturedAt": "2026-12-20T05:36:13.319Z",
+  "versionResult": {
+    "stdout": "Version 5.9.3\nv20.20.2\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1379
+  },
+  "programResult": {
+    "stdout": "TypeScript 5.x Type System Result:\nUser: TypeScript Developer (Architect)\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 2215
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "954b45957486c793be368476f0dff8fb1e3228289d308f58bb6ad182d5d0014d",
+  "recordSha256": "944777163ca0b44b6992cdd12bf0ec40a6ce8be469739456489f9cd01ed38219"
+}

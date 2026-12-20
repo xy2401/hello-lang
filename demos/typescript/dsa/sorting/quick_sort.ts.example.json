@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/typescript/dsa/sorting/quick_sort.ts",
+    "language": "typescript",
+    "version": "5.9.3",
+    "versionArgv": [
+      "sh",
+      "-ec",
+      "tsc --version && node -v"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "tsc --target ES2020 --module commonjs --outDir /tmp \"$1\" && exec node \"$2\"",
+      "example",
+      "/src/quick_sort.ts",
+      "/tmp/quick_sort.js"
+    ],
+    "files": [
+      {
+        "file": "demos/typescript/dsa/sorting/quick_sort.ts",
+        "mount": "src/quick_sort.ts",
+        "sha256": "14921641cc0a817bd56543a35b3d96911c35b49b55f325e5004585e21aa6f33d"
+      }
+    ],
+    "sourceSha256": "14921641cc0a817bd56543a35b3d96911c35b49b55f325e5004585e21aa6f33d"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "5a86217243cd18b7dca951a09f2e8de8bb997e54",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "localhost/hello-capture/typescript@sha256:6f9f6f9ea811640240057ae1731784b860f86fe2e55ffee14e5cef31262c5286",
+  "imageId": "sha256:2629b375d8f063722b91751b7ee0cc9ef7b584a57619b22a6a301098401b807c",
+  "capturedAt": "2026-12-20T05:36:10.937Z",
+  "versionResult": {
+    "stdout": "Version 5.9.3\nv20.20.2\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1379
+  },
+  "programResult": {
+    "stdout": "=== TypeScript Generic QuickSort ===\nSorted result: [11,12,22,25,64]\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 2366
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "003f624f1b3febf5599c253112a1a2f32ef9f47671dfe087962b2ad0b99b0027",
+  "recordSha256": "171e23a3223ff73f7c3964dd83f41683aa9473ff35c40018add6b586a993692f"
+}
