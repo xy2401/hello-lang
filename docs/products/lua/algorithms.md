@@ -19,7 +19,7 @@ Lua 在嵌入式脚本与游戏领域中，以**极致轻量与极速执行**著
 
 <<< ../../../demos/lua/dsa/sorting/quick_sort.lua
 
-<DockerOutput image="hello-lang-lua:5.5.1" sourceFile="demos/lua/dsa/sorting/quick_sort.lua" />
+<DockerOutput image="nickblah/lua:5.5.1-bookworm" sourceFile="demos/lua/dsa/sorting/quick_sort.lua" />
 
 ---
 
@@ -27,4 +27,4 @@ Lua 在嵌入式脚本与游戏领域中，以**极致轻量与极速执行**著
 
 <<< ../../../demos/lua/dsa/dp/knapsack.lua
 
-<DockerOutput image="hello-lang-lua:5.5.1" sourceFile="demos/lua/dsa/dp/knapsack.lua" />
+<DockerOutput image="nickblah/lua:5.5.1-bookworm" sourceFile="demos/lua/dsa/dp/knapsack.lua" />

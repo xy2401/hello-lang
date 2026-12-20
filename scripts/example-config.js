@@ -84,7 +84,7 @@ const versionFields = {
 
 function taskFor(sourceFile, conf) {
   const { lang, file, image } = conf;
-  const version = image.split(':').at(-1).split('-')[0];
+  const version = lang === 'clojure' ? '1.12.5' : image.split(':').at(-1).split('-')[0];
   const language = lang === 'js' ? (file.endsWith('.ts') ? 'typescript' : 'javascript') : lang;
   const versionArgv = runtime[language === 'typescript' ? language : lang];
   assert(versionArgv, '缺少运行版本命令 ' + file);

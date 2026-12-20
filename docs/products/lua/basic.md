@@ -6,7 +6,7 @@ Lua 默认变量是全局绑定，生产代码通常优先使用 `local`。函�
 
 <<< ../../../demos/lua/basic_demo.lua
 
-<DockerOutput image="hello-lang-lua:5.5.1" sourceFile="demos/lua/basic_demo.lua" />
+<DockerOutput image="nickblah/lua:5.5.1-bookworm" sourceFile="demos/lua/basic_demo.lua" />
 
 ## Coroutine 与嵌入
 

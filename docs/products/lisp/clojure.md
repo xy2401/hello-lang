@@ -11,7 +11,7 @@ Clojure 是运行在 JVM 上的 Lisp，默认数据模型强调持久化不可�
 
 <<< ../../../demos/lisp/clojure_demo.clj
 
-<DockerOutput image="hello-lang-clojure:1.12.5" sourceFile="demos/lisp/clojure_demo.clj" />
+<DockerOutput image="clojure:temurin-25-tools-deps-1.12.5.1664-bookworm-slim" sourceFile="demos/lisp/clojure_demo.clj" />
 
 命名空间声明代码组织边界；`deps.edn` 声明依赖坐标。本项目固定 `org.clojure/clojure` 1.12.5，而不是依赖基础镜像中偶然存在的版本。
 

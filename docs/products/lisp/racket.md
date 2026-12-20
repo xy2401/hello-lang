@@ -11,5 +11,5 @@ Racket 把语言本身当作可组合的库。文件首行 `#lang` 选择 Reader
 
 <<< ../../../demos/lisp/racket_demo.rkt
 
-<DockerOutput image="hello-lang-racket:9.3" sourceFile="demos/lisp/racket_demo.rkt" />
+<DockerOutput image="racket/racket:9.3" sourceFile="demos/lisp/racket_demo.rkt" />
 

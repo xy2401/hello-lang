@@ -19,4 +19,4 @@ Lua 的设计哲学是“唯一的复合数据结构”：
 
 <<< ../../../demos/lua/dsa/linear/dynamic_array.lua
 
-<DockerOutput image="hello-lang-lua:5.5.1" sourceFile="demos/lua/dsa/linear/dynamic_array.lua" />
+<DockerOutput image="nickblah/lua:5.5.1-bookworm" sourceFile="demos/lua/dsa/linear/dynamic_array.lua" />

@@ -13,10 +13,10 @@ export const demoConfigs = [
   { lang: 'common-lisp', image: 'clfoundation/sbcl:2.6.8-bookworm-slim', file: 'lisp/basic_demo.lisp' },
   { lang: 'common-lisp', image: 'clfoundation/sbcl:2.6.8-bookworm-slim', file: 'lisp/common_lisp_demo.lisp' },
   { lang: 'scheme', image: 'hello-lang-guile:3.0.11', file: 'lisp/scheme_demo.scm' },
-  { lang: 'clojure', image: 'hello-lang-clojure:1.12.5', file: 'lisp/clojure_demo.clj' },
-  { lang: 'racket', image: 'hello-lang-racket:9.3', file: 'lisp/racket_demo.rkt' },
-  { lang: 'lua', image: 'hello-lang-lua:5.5.1', file: 'lua/basic_demo.lua' },
-  { lang: 'lua', image: 'hello-lang-lua:5.5.1', file: 'lua/lua55_demo.lua' },
+  { lang: 'clojure', image: 'clojure:temurin-25-tools-deps-1.12.5.1664-bookworm-slim', file: 'lisp/clojure_demo.clj' },
+  { lang: 'racket', image: 'racket/racket:9.3', file: 'lisp/racket_demo.rkt' },
+  { lang: 'lua', image: 'nickblah/lua:5.5.1-bookworm', file: 'lua/basic_demo.lua' },
+  { lang: 'lua', image: 'nickblah/lua:5.5.1-bookworm', file: 'lua/lua55_demo.lua' },
 
   // DSA Multi-Language Suite
   { lang: 'c', image: 'gcc:13', file: 'cpp/dsa/linear/dynamic_array.c' },
@@ -72,9 +72,9 @@ export const demoConfigs = [
   { lang: 'ruby', image: 'ruby:3.3-alpine', file: 'ruby/dsa/linear/dynamic_array.rb' },
   { lang: 'ruby', image: 'ruby:3.3-alpine', file: 'ruby/dsa/sorting/quick_sort.rb' },
   { lang: 'ruby', image: 'ruby:3.3-alpine', file: 'ruby/dsa/dp/knapsack.rb' },
-  { lang: 'lua', image: 'hello-lang-lua:5.5.1', file: 'lua/dsa/linear/dynamic_array.lua' },
-  { lang: 'lua', image: 'hello-lang-lua:5.5.1', file: 'lua/dsa/sorting/quick_sort.lua' },
-  { lang: 'lua', image: 'hello-lang-lua:5.5.1', file: 'lua/dsa/dp/knapsack.lua' },
+  { lang: 'lua', image: 'nickblah/lua:5.5.1-bookworm', file: 'lua/dsa/linear/dynamic_array.lua' },
+  { lang: 'lua', image: 'nickblah/lua:5.5.1-bookworm', file: 'lua/dsa/sorting/quick_sort.lua' },
+  { lang: 'lua', image: 'nickblah/lua:5.5.1-bookworm', file: 'lua/dsa/dp/knapsack.lua' },
   { lang: 'common-lisp', image: 'clfoundation/sbcl:2.6.8-bookworm-slim', file: 'lisp/dsa/linear/dynamic_array.lisp' },
   { lang: 'common-lisp', image: 'clfoundation/sbcl:2.6.8-bookworm-slim', file: 'lisp/dsa/sorting/quick_sort.lisp' },
 
