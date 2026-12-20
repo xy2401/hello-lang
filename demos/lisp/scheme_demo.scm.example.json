@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/lisp/scheme_demo.scm",
+    "language": "scheme",
+    "version": "3.0.9",
+    "versionArgv": [
+      "guile",
+      "--version"
+    ],
+    "argv": [
+      "guile",
+      "--no-auto-compile",
+      "-s",
+      "/src/scheme_demo.scm"
+    ],
+    "files": [
+      {
+        "file": "demos/lisp/scheme_demo.scm",
+        "mount": "src/scheme_demo.scm",
+        "sha256": "9e6e10008ef9f3d4ab047c48ceb3c486927faf7276df31934a3a94931e79bff8"
+      }
+    ],
+    "sourceSha256": "9e6e10008ef9f3d4ab047c48ceb3c486927faf7276df31934a3a94931e79bff8"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "fe8e502f7fcc85fcb77fa28544873fb8029b7bd2",
+    "sourceDirty": false,
+    "toolSha": "9ddf41300b29842a0a94bbb33f6f39c5befeb963",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "docker.io/xgqt/ci-alpine-guile@sha256:d0e6c69c0aa7604e55f3637a7353d975aa67bc1aa8b4233e129194f12914fd91",
+  "imageId": "sha256:8954dcedbfe495b95b4c8b1d94bbc6d24dcff14bd48d94cff5aa6f325a7a5726",
+  "capturedAt": "2026-12-20T06:27:55.662Z",
+  "versionResult": {
+    "stdout": "guile (GNU Guile) 3.0.9\nCopyright (C) 2023 Free Software Foundation, Inc.\n\nLicense LGPLv3+: GNU LGPL 3 or later <http://gnu.org/licenses/lgpl.html>.\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1183
+  },
+  "programResult": {
+    "stdout": "tail-sum=15\nmacro=hygienic-macro\nlexical-scope=15\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1045
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "863c9bae25217f73376e416c8901d454826f0a2dba1891ca8e1eada743b241e8",
+  "recordSha256": "9cf96a05c768528784a40fae41c17097e1d8166b24a02d9cb5aa4b60e468cc7b"
+}
