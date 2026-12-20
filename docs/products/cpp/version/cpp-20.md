@@ -7,7 +7,7 @@
 
 ## 🐳 容器运行环境 (Runtime Environment)
 
-在标准 Docker 镜像 `gcc:13` 中执行控制台诊断指令 `gcc --version`：
+在 WSL 的 Rootless Podman 中运行 `gcc --version`，下方记录给出容器的实际版本。
 
 <DockerOutput
   image="gcc:13"
@@ -17,16 +17,9 @@
 ---
 
 ## 1. 🧩 Concepts (概念与约束)
-在编译期对模板参数实施强约束校验，大幅改善了复杂的模板编译报错信息。
+`Number` 约束接受整数或浮点类型。使用 `int` 和 `double` 两组输入，分别验证求和结果 30 和 5.85。
 
-```cpp
-// 关联源码: demos/cpp/cpp20_demo.cpp
-template <typename T>
-concept Integral = std::is_integral_v<T>;
-
-template <Integral T>
-T Add(T a, T b) { return a + b; }
-```
+<<< ../../../../demos/cpp/cpp20_demo.cpp
 
 <DockerOutput
   image="gcc:13"

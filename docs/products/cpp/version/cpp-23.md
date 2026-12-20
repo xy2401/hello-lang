@@ -7,7 +7,7 @@
 
 ## 🐳 容器运行环境 (Runtime Environment)
 
-在标准 Docker 镜像 `gcc:14` 中执行控制台诊断指令 `gcc --version`：
+在 WSL 的 Rootless Podman 中运行 `gcc --version`，下方记录给出容器的实际版本。
 
 <DockerOutput
   image="gcc:14"
@@ -17,15 +17,9 @@
 ---
 
 ## 1. 🛡️ `std::expected` 函数式错误处理
-类似于 Rust 的 `Result<T, E>`，优雅替代传统异常机制与错误码。
+`std::from_chars` 解析输入，`std::expected` 携带数值或错误原因。`42.5` 能完整解析，`42px` 还剩下未消费的字符。程序检查两个分支，再用 `std::println` 输出结果。
 
-```cpp
-// 关联源码: demos/cpp/cpp23_demo.cpp
-std::expected<double, std::string> parse_number(const std::string& str) {
-    if (str == "42") return 42.0;
-    return std::unexpected("Invalid number format");
-}
-```
+<<< ../../../../demos/cpp/cpp23_demo.cpp
 
 <DockerOutput
   image="gcc:14"

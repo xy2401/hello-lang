@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/cpp/gcc14_env",
+    "language": "cpp",
+    "version": "14",
+    "versionArgv": [
+      "gcc",
+      "--version"
+    ],
+    "argv": null,
+    "files": [],
+    "sourceSha256": "5594ece6c7ba1edc62b6e1154db13f58fc9f138dc3d051fadb521b2a3ff66885"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "c6df4c3ac2985ff6faeaa900c538309e91f6ea63",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "gcc@sha256:468b5b959b5f4025724d8549f45550c6ad38a32474733cbf130f8f2c1bc80805",
+  "imageId": "sha256:1f35160f6a548f99d7226e438f3fdf6bc0f887a7ec0f3f925d57a08dc4d3630b",
+  "capturedAt": "2026-12-20T02:49:31.942Z",
+  "versionResult": {
+    "stdout": "gcc (GCC) 14.4.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1103
+  },
+  "programResult": null,
+  "assertions": [
+    "runtime-version"
+  ],
+  "outputSha256": "81eab597811acfe7132184f8ed4dd03bb7077b18409d342bd25d164f9f06f6eb",
+  "recordSha256": "0fdcf5811707959dbca46e391641da35246437058d7b6aeeb3ea459d9d0fdfc1"
+}

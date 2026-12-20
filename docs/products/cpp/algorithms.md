@@ -10,7 +10,7 @@ C 与 C++ 的算法体系体现了系统级编程从**底层指针操作**到**�
 
 | 算法专题 | 经典问题 / 算法 | 核心思想 | 时间复杂度 | 空间复杂度 |
 | :--- | :--- | :--- | :--- | :--- |
-| **排序** | QuickSort / `std::sort` | 分治划分、内省排序 (Introsort) | 平均 $O(n \log n)$，最坏 $O(n^2)$ | $O(\log n)$ 递归栈 |
+| **排序** | `std::sort` | 调用标准库排序并核对顺序 | $O(n \log n)$ 次比较 | 取决于实现 |
 | **二分查找** | `std::lower_bound` / `std::upper_bound` | 单调性折半搜索 | $O(\log n)$ | $O(1)$ |
 | **图遍历** | BFS / DFS | 队列层序扩展 / 递归回溯 | $O(V + E)$ | $O(V)$ |
 | **最短路径** | Dijkstra 算法 | 贪心选择 + 优先队列 (Min-Heap) 松弛边 | $O((V + E) \log V)$ | $O(V)$ |
@@ -19,9 +19,11 @@ C 与 C++ 的算法体系体现了系统级编程从**底层指针操作**到**�
 
 ---
 
-## 1. 排序算法：快速排序与内省排序 (Introsort)
+## 1. 使用标准库排序
 
-### C++20 `std::sort` 与快速排序实现
+### C++20 `std::sort` 与有序性检查
+
+调用 `std::sort` 后，用 `std::is_sorted` 检查单调性，再核对输出中的全部五个元素。
 <<< ../../../demos/cpp/dsa/sorting/quick_sort.cpp
 
 <DockerOutput image="gcc:13" sourceFile="demos/cpp/dsa/sorting/quick_sort.cpp" />

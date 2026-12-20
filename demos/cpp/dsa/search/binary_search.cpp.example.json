@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/cpp/dsa/search/binary_search.cpp",
+    "language": "cpp",
+    "version": "13",
+    "versionArgv": [
+      "gcc",
+      "--version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "g++ -std=\"$2\" \"$1\" -o /tmp/demo && exec /tmp/demo",
+      "example",
+      "/src/binary_search.cpp",
+      "c++20"
+    ],
+    "files": [
+      {
+        "file": "demos/cpp/dsa/search/binary_search.cpp",
+        "mount": "src/binary_search.cpp",
+        "sha256": "de778f86ce23f8daec9d2a4aaf85d056e50282cdbae0dc1616d0ffa20398d8ce"
+      }
+    ],
+    "sourceSha256": "de778f86ce23f8daec9d2a4aaf85d056e50282cdbae0dc1616d0ffa20398d8ce"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "c6df4c3ac2985ff6faeaa900c538309e91f6ea63",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "gcc@sha256:056fa682471704249f619f65ccec87d671ad5f1b20878da54d60b0b863486621",
+  "imageId": "sha256:f855d3725b373b1bad5dc7098e62acd3cb5692e054d1f0f30658fd0624779d39",
+  "capturedAt": "2026-12-20T02:49:25.220Z",
+  "versionResult": {
+    "stdout": "gcc (GCC) 13.4.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1182
+  },
+  "programResult": {
+    "stdout": "=== C++ Binary Search & Bounds ===\nTarget 20 range count: 3\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1349
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "4e7eefb35ede78cb16added7809e0452a1d5381d57f5487a80a7b433eae0fad2",
+  "recordSha256": "787423a0a87ced346330fb07b0ed8dcacf4535d3feab37e5f014ccfddceb0012"
+}
