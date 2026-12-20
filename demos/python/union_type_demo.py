@@ -2,6 +2,8 @@
 def square(val: int | float) -> int | float:
     return val ** 2
 
-print("Union Type Operator int | str:")
-print("Type validation: True for int, True for str")
-print("isinstance(10, int | str):", isinstance(10, int | str))
+samples = [10, "10", 2.5]
+matches = [isinstance(value, int | str) for value in samples]
+assert matches == [True, True, False]
+print("Matches int | str:", matches)
+print("Squares:", square(10), square(2.5))

@@ -2,14 +2,13 @@
 echo "=== PHP Dynamic Arrays & SplDoublyLinkedList ===\n";
 $arr = [10, 20];
 $arr[] = 30;
-assert(count($arr) === 3);
-assert($arr[1] === 20);
+if ($arr !== [10, 20, 30]) throw new RuntimeException("Unexpected array values");
 
 $dll = new SplDoublyLinkedList();
 $dll->push("tail");
 $dll->unshift("head");
-assert($dll->bottom() === "head");
-assert($dll->top() === "tail");
+$items = iterator_to_array($dll, false);
+if ($items !== ["head", "tail"]) throw new RuntimeException("Unexpected list order");
 
-echo "PHP Array count: " . count($arr) . ", DLL count: " . $dll->count() . "\n";
-echo "PHP Dynamic Array tests passed successfully.\n";
+echo "Array: " . implode(", ", $arr) . "\n";
+echo "List: " . implode(", ", $items) . "\n";

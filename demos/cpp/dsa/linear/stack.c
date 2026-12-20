@@ -31,9 +31,9 @@ int main(void) {
     stack_push(&s, 100);
     stack_push(&s, 200);
     assert(stack_peek(&s) == 200);
-    assert(stack_pop(&s) == 200);
-    assert(stack_pop(&s) == 100);
-    assert(stack_is_empty(&s));
-    printf("C Stack tests passed successfully.\n");
+    int first = stack_pop(&s);
+    int second = stack_pop(&s);
+    assert(first == 200 && second == 100 && stack_is_empty(&s));
+    printf("Popped: %d, %d, empty=%d\n", first, second, stack_is_empty(&s));
     return 0;
 }

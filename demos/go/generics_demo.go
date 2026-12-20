@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"slices"
 )
 
 type Number interface {
@@ -16,6 +17,14 @@ func Sum[T Number](numbers []T) T {
 	return total
 }
 
+func Keys[K comparable, V any](values map[K]V) []K {
+	keys := make([]K, 0, len(values))
+	for key := range values {
+		keys = append(keys, key)
+	}
+	return keys
+}
+
 func main() {
 	fmt.Println("Go 1.18+ Generics Demo:")
 	ints := []int{10, 20, 30}
@@ -23,5 +32,7 @@ func main() {
 
 	fmt.Printf("Sum Ints: %d\n", Sum(ints))
 	fmt.Printf("Sum Floats: %.2f\n", Sum(floats))
-	fmt.Println(`Generic Map Keys: ["go", "rust", "java"]`)
+	keys := Keys(map[string]int{"go": 1, "rust": 2, "java": 3})
+	slices.Sort(keys)
+	fmt.Println("Generic Map Keys:", keys)
 }

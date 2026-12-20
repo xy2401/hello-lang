@@ -28,8 +28,7 @@ public class BfsDemo {
             }
         }
 
-        if (order.size() != 5) throw new RuntimeException("BFS traversal count failed");
+        if (!order.equals(List.of(0, 1, 2, 3, 4))) throw new RuntimeException("BFS traversal order failed");
         System.out.println("BFS Traversal Order: " + order);
-        System.out.println("Java Graph BFS tests passed successfully.");
     }
 }

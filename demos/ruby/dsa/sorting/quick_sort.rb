@@ -13,4 +13,3 @@ sorted = quick_sort(data)
 raise "Sort error" unless sorted == [11, 12, 22, 25, 64]
 
 puts "Sorted: #{sorted}"
-puts "Ruby QuickSort tests passed successfully."

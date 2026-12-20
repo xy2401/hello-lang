@@ -1,23 +1,23 @@
+#include <charconv>
 #include <expected>
-#include <iostream>
 #include <print>
 #include <string_view>
 
 std::expected<double, std::string_view> parse_number(std::string_view input) {
-    if (input == "42") {
-        return 42.0;
-    }
-    return std::unexpected("not a supported number");
+    double value;
+    const auto end = input.data() + input.size();
+    const auto [position, error] = std::from_chars(input.data(), end, value);
+    if (error != std::errc{}) return std::unexpected("invalid number");
+    if (position != end) return std::unexpected("trailing characters");
+    return value;
 }
 
 int main() {
-    std::cout << "C++23 std::expected & std::print:" << std::endl;
-    const auto parsed = parse_number("42");
-    if (!parsed) {
-        std::println("Parse failed: {}", parsed.error());
+    const auto parsed = parse_number("42.5");
+    const auto rejected = parse_number("42px");
+    if (!parsed || *parsed != 42.5 || rejected || rejected.error() != "trailing characters") {
         return 1;
     }
-    std::println("Parsed value: {:.1f} (Success)", *parsed);
-    std::println("std::print formatted output successfully.");
-    return 0;
+    std::println("Parsed value: {:.1f}", *parsed);
+    std::println("Rejected 42px: {}", rejected.error());
 }

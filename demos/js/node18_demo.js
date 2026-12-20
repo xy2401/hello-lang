@@ -1,22 +1,15 @@
-// Node.js 18 LTS Exhaustive Feature Demo
-const nodeVer = process.version;
-console.log(`Node.js 18 LTS Runtime Version: ${nodeVer}`);
+import assert from 'node:assert/strict';
 
-// 1. Global Fetch API
-console.log("Global fetch API:", typeof globalThis.fetch === 'function' ? 'Native Available' : 'Missing');
-
-// 2. Web Streams API
-const stream = new ReadableStream({
-    start(controller) {
-        controller.enqueue("Stream Chunk 1");
-        controller.enqueue("Stream Chunk 2");
-        controller.close();
-    }
-});
-console.log("Web Streams ReadableStream:", typeof stream === 'object' ? 'Active' : 'Missing');
-
-// 3. Blob & BroadcastChannel APIs
-const blob = new Blob(["Hello Node.js 18 Blob"], { type: "text/plain" });
-blob.text().then(text => {
-    console.log("Blob content:", text);
-});
+// data URL 在进程内解码，无需外部服务器。
+const response = await fetch('data:text/plain,hello%20stream');
+assert.equal(response.status, 200);
+assert.ok(response.body instanceof ReadableStream);
+const chunks = [];
+for await (const chunk of response.body) chunks.push(chunk);
+const blob = new Blob(chunks, { type: 'text/plain' });
+const text = await blob.text();
+assert.equal(text, 'hello stream');
+console.log('Fetch status:', response.status);
+console.log('Stream:', response.body.constructor.name);
+console.log('Blob bytes:', blob.size);
+console.log('Text:', text);

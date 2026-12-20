@@ -17,6 +17,5 @@ int main() {
     assert(std::distance(arr.begin(), upper) == 4);
 
     std::cout << "Target 20 range count: " << (upper - lower) << std::endl;
-    std::cout << "C++ Binary Search tests passed successfully." << std::endl;
     return 0;
 }

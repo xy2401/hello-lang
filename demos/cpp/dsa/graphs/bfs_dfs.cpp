@@ -43,8 +43,9 @@ int main() {
     g.addEdge(2, 4);
 
     auto order = g.bfs(0);
-    assert(order.size() == 5);
-    assert(order[0] == 0);
-    std::cout << "C++ Graph BFS traversal verified." << std::endl;
+    assert((order == std::vector<int>{0, 1, 2, 3, 4}));
+    std::cout << "BFS:";
+    for (int vertex : order) std::cout << " " << vertex;
+    std::cout << std::endl;
     return 0;
 }

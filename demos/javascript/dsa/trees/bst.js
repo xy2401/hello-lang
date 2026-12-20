@@ -1,3 +1,5 @@
+import assert from 'node:assert/strict';
+
 class BSTNode {
   constructor(val) {
     this.val = val;
@@ -45,6 +47,8 @@ bst.insert(50);
 bst.insert(30);
 bst.insert(70);
 
-console.assert(bst.search(30) === true, "Search 30 failed");
-console.assert(bst.search(99) === false, "Search 99 failed");
-console.log("JavaScript BST tests passed successfully.");
+const found = bst.search(30);
+const missing = bst.search(99);
+assert.equal(found, true);
+assert.equal(missing, false);
+console.log('Search 30:', found, '99:', missing);

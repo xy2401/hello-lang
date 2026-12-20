@@ -33,6 +33,6 @@ int main() {
     custom_list.push_front("Hello");
     assert(custom_list.front() == "Hello");
 
-    std::cout << "C++ Linked List tests passed successfully." << std::endl;
+    std::cout << "Front values: " << flist.front() << ", " << custom_list.front() << std::endl;
     return 0;
 }

@@ -5,7 +5,7 @@ import (
 )
 
 func main() {
-	fmt.Println("=== Go Slices & Generic Vector ===")
+	fmt.Println("=== Go Slice Growth ===")
 	slice := make([]int, 0, 2)
 	slice = append(slice, 10, 20, 30)
 
@@ -17,5 +17,4 @@ func main() {
 	}
 
 	fmt.Printf("Slice len=%d, cap=%d, elements=%v\n", len(slice), cap(slice), slice)
-	fmt.Println("Go Dynamic Array tests passed successfully.")
 }

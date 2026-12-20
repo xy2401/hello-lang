@@ -14,6 +14,5 @@ echo "=== PHP 0/1 Knapsack DP ===\n";
 $weights = [2, 3, 4, 5];
 $values = [3, 4, 5, 6];
 $maxVal = knapsack(5, $weights, $values);
-assert($maxVal === 7);
+if ($maxVal !== 7) throw new RuntimeException("Incorrect maximum value");
 echo "Max Knapsack Value: $maxVal\n";
-echo "PHP Knapsack DP tests passed successfully.\n";

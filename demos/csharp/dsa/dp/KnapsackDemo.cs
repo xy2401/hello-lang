@@ -24,6 +24,5 @@ public class KnapsackDemo
 
         if (maxVal != 7) throw new Exception("Knapsack failed");
         Console.WriteLine("Max Value: " + maxVal);
-        Console.WriteLine("C# Knapsack DP tests passed successfully.");
     }
 }

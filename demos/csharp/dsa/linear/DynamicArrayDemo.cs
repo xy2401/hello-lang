@@ -22,6 +22,5 @@ public class DynamicArrayDemo
         if (sum != 30) throw new Exception("Span sum failed");
 
         Console.WriteLine($"C# List size={list.Count}, sum={sum}");
-        Console.WriteLine("C# Dynamic Array tests passed successfully.");
     }
 }

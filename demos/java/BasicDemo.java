@@ -48,7 +48,7 @@ public class BasicDemo {
 
         // 3.1 函数调用
         double bonus = calculateBonus(salary, 0.1);
-        System.out.println("Calculated Bonus: $" + bonus);
+        System.out.printf(Locale.ROOT, "Calculated Bonus: $%.2f%n", bonus);
 
         // 4.1 实例化类
         Person p = new Person("Alice", age);

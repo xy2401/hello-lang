@@ -1,7 +1,12 @@
+import com.sun.management.HotSpotDiagnosticMXBean;
+import java.lang.management.ManagementFactory;
+
 public class JEP519_CompactObjectHeaders {
     public static void main(String[] args) {
-        System.out.println("JEP 519 Compact Object Headers (-XX:+UseCompactObjectHeaders):");
-        System.out.println("Object header compressed from 128-bit (16B) to 64-bit (8B)!");
-        System.out.println("JVM Heap footprint reduced by up to 20%!");
+        var vm = ManagementFactory.getPlatformMXBean(HotSpotDiagnosticMXBean.class);
+        var useCompactObjectHeaders = vm.getVMOption("UseCompactObjectHeaders");
+        assert useCompactObjectHeaders.getValue().equals("true");
+        System.out.println("UseCompactObjectHeaders: " + useCompactObjectHeaders.getValue());
+        System.out.println("Option origin: " + useCompactObjectHeaders.getOrigin());
     }
 }

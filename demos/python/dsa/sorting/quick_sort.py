@@ -15,7 +15,6 @@ def main():
     assert sorted(data) == sorted_data
 
     print(f"Sorted data: {sorted_data}")
-    print("Python QuickSort tests passed successfully.")
 
 if __name__ == "__main__":
     main()

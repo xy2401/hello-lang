@@ -1,7 +1,10 @@
+import java.util.Arrays;
+
 public class SingleFileApp {
     public static void main(String[] args) {
-        System.out.println("Single-File Execution:");
-        System.out.println("$ java SingleFileApp.java");
-        System.out.println("Running directly without manual javac!");
+        // java SingleFileApp.java 10 20 30
+        int sum = Arrays.stream(args).mapToInt(Integer::parseInt).sum();
+        System.out.println("Arguments: " + Arrays.toString(args));
+        System.out.println("Sum: " + sum);
     }
 }

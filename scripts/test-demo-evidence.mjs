@@ -67,7 +67,39 @@ test('不能以零退出码替代教学断言', () => {
   const basic = languageExamples.get('demos/python/basic_demo.py');
   basic.assertVersion('Python 3.12.5');
   assert.throws(() => basic.assertVersion('Python 3.11.9'));
-  basic.assertOutput('Calculated Bonus: $850.05\nPerson Info: Alice (25 years old)', '');
+  basic.assertOutput('Language: Python\nStatus: Active Worker\nSkills: Dynamic Typing List Comprehension GIL\nCalculated Bonus: $850.05\nPerson Info: Alice (25 years old)', '');
   assert.throws(() => basic.assertOutput('ok', ''), /程序结果/);
   assert.throws(() => languageExamples.get('demos/javascript/dsa/trees/bst.js').assertOutput('ok', 'Assertion failed: missing'));
+});
+
+test('十种语言的程序必须校验结果，版本号必须来自对应工具', () => {
+  const languages = new Set(['java', 'javascript', 'python', 'c', 'cpp', 'go', 'rust', 'php', 'ruby', 'csharp']);
+  for (const task of languageExamples.values()) {
+    if (!languages.has(task.language)) continue;
+    assert.throws(() => task.assertVersion('other tool ' + task.version + '.0'), /版本不符/);
+    if (!task.argv) {
+      assert.equal(task.assertion, 'runtime-version');
+      continue;
+    }
+    assert.equal(task.assertion, 'expected-program-value', task.sourceFile);
+    assert.throws(() => task.assertOutput('Tests passed successfully.', ''), /程序结果/);
+    assert.throws(() => task.assertOutput('ok', 'AssertionError [ERR_ASSERTION]'), /示例断言失败/);
+  }
+});
+
+test('拒绝输出缺行、伪成功、越界随机数和矛盾的内存用量', () => {
+  for (const [file, good, bad] of [
+    ['java/jdk11/JEP321_HttpClient.java', 'Protocol: HTTP_1_1\nStatus: 200\nBody: GET /hello', 'Protocol: HTTP_1_1\nStatus: 200'],
+    ['java/jdk21/JEP444_VirtualThreads.java', 'Completed virtual tasks: 1000\nSum: 500500', 'Completed virtual tasks: 1000\nSum: 0'],
+    ['java/jdk17/JEP356_RandomGenerators.java', 'Generator: L128X128MixRandom\nGenerated pseudo-random int: 999', 'Generator: L128X128MixRandom\nGenerated pseudo-random int: 1000'],
+    ['java/jdk8/JEP122_Metaspace.java', 'Memory pool: Metaspace\nUsed bytes: 1\nCommitted bytes: 2\nMax bytes: undefined', 'Memory pool: Metaspace\nUsed bytes: 3\nCommitted bytes: 2\nMax bytes: undefined'],
+    ['js/node22_demo.js', 'WebSocket type: function\nV8: 12.4.254.21-node.1\nrequire(ESM) square(7): 49\nGroups prod/dev: 2 1', 'Require ESM (--experimental-require-module): Enabled'],
+    ['php/dsa/trees/heap.php', 'Extracted: Task High, Task Mid, Task Low', 'Extracted: Task Low, Task Mid, Task High'],
+    ['cpp/dsa/linear/stack.c', 'Popped: 200, 100, empty=1', 'Popped: 100, 200, empty=1'],
+  ]) {
+    const task = languageExamples.get('demos/' + file);
+    task.assertOutput(good, '');
+    assert.throws(() => task.assertOutput(bad, ''), /程序结果/);
+    assert.throws(() => task.assertOutput(good + '\nFAIL', ''), /程序结果/);
+  }
 });

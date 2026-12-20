@@ -11,6 +11,7 @@ typedef struct BSTNode {
 BSTNode* bst_insert(BSTNode *root, int key) {
     if (!root) {
         BSTNode *n = (BSTNode*)malloc(sizeof(BSTNode));
+        if (!n) exit(EXIT_FAILURE);
         n->key = key;
         n->left = n->right = NULL;
         return n;
@@ -41,9 +42,10 @@ int main(void) {
     root = bst_insert(root, 70);
     root = bst_insert(root, 20);
 
-    assert(bst_search(root, 30) == true);
-    assert(bst_search(root, 99) == false);
-    printf("C BST search verified successfully.\n");
+    bool found = bst_search(root, 30);
+    bool missing = bst_search(root, 99);
+    assert(found && !missing);
+    printf("Search 30: %d, 99: %d\n", found, missing);
     bst_free(root);
     return 0;
 }

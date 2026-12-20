@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 public class HeapDemo
 {
@@ -11,10 +12,10 @@ public class HeapDemo
         pq.Enqueue("High Priority", 10);
         pq.Enqueue("Medium Priority", 20);
 
-        string first = pq.Dequeue();
-        if (first != "High Priority") throw new Exception("PriorityQueue failed");
-
-        Console.WriteLine($"Dequeued highest priority element: {first}");
-        Console.WriteLine("C# PriorityQueue tests passed successfully.");
+        var order = new List<string>();
+        while (pq.TryDequeue(out var item, out _)) order.Add(item);
+        string[] expected = ["High Priority", "Medium Priority", "Low Priority"];
+        if (!order.SequenceEqual(expected)) throw new Exception("PriorityQueue failed");
+        Console.WriteLine("Dequeued: " + string.Join(", ", order));
     }
 }

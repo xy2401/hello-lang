@@ -27,5 +27,4 @@ fn main() {
     quick_sort(&mut data);
     assert_eq!(data, vec![11, 12, 22, 25, 64]);
     println!("Sorted: {:?}", data);
-    println!("Rust QuickSort tests passed successfully.");
 }

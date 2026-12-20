@@ -10,7 +10,8 @@ int main() {
     max_heap.push(50);
     max_heap.push(30);
 
-    assert(max_heap.top() == 50);
+    int first = max_heap.top();
+    assert(first == 50);
     max_heap.pop();
     assert(max_heap.top() == 30);
 
@@ -20,6 +21,7 @@ int main() {
     min_heap.push(10);
     assert(min_heap.top() == 10);
 
-    std::cout << "C++ Priority Queue tests passed successfully." << std::endl;
+    std::cout << "Max before/after pop: " << first << ", " << max_heap.top()
+              << ", min: " << min_heap.top() << std::endl;
     return 0;
 }

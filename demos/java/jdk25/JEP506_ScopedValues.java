@@ -1,7 +1,13 @@
 public class JEP506_ScopedValues {
+    private static final ScopedValue<String> USER = ScopedValue.newInstance();
+
     public static void main(String[] args) {
-        System.out.println("JEP 506 Scoped Values:");
-        System.out.println("ScopedValue<UserContext> USER = ScopedValue.newInstance();");
-        System.out.println("Immutable, lightweight thread-local context sharing across Virtual Threads!");
+        ScopedValue.where(USER, "Alice").run(() -> {
+            System.out.println("Outer: " + USER.get());
+            ScopedValue.where(USER, "Bob").run(() -> System.out.println("Inner: " + USER.get()));
+            System.out.println("Restored: " + USER.get());
+        });
+        assert !USER.isBound();
+        System.out.println("Bound after scope: " + USER.isBound());
     }
 }

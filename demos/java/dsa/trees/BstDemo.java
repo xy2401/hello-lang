@@ -25,9 +25,11 @@ public class BstDemo {
         root = insert(root, 30);
         root = insert(root, 70);
 
-        if (!search(root, 30) || search(root, 99)) {
+        boolean found = search(root, 30);
+        boolean missing = search(root, 99);
+        if (!found || missing) {
             throw new RuntimeException("BST search assertion failed");
         }
-        System.out.println("Java BST search tests passed successfully.");
+        System.out.println("Search 30: " + found + ", 99: " + missing);
     }
 }

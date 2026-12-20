@@ -40,9 +40,10 @@ func main() {
 	root = Insert(root, 30)
 	root = Insert(root, 70)
 
-	if !Search(root, 30) || Search(root, 99) {
+	found, missing := Search(root, 30), Search(root, 99)
+	if !found || missing {
 		panic("BST search assertion failed")
 	}
 
-	fmt.Println("Go Generic BST search verified successfully.")
+	fmt.Printf("Search 30: %t, 99: %t\n", found, missing)
 }

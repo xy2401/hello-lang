@@ -28,6 +28,5 @@ int main() {
 
     assert((traversed == std::vector<int>{1, 2, 3}));
     std::cout << "Inorder traversal: " << traversed[0] << ", " << traversed[1] << ", " << traversed[2] << std::endl;
-    std::cout << "C++ Binary Tree tests passed successfully." << std::endl;
     return 0;
 }

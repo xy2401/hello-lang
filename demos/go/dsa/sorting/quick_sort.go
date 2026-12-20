@@ -23,7 +23,7 @@ func QuickSort[T ~int | ~string | ~float64](arr []T) {
 }
 
 func main() {
-	fmt.Println("=== Go Generic QuickSort & slices.Sort ===")
+	fmt.Println("=== Go Generic QuickSort & slices.IsSorted ===")
 	data := []int{64, 25, 12, 22, 11}
 	QuickSort(data)
 
@@ -31,5 +31,4 @@ func main() {
 		panic("Not sorted")
 	}
 	fmt.Printf("Sorted: %v\n", data)
-	fmt.Println("Go QuickSort tests passed successfully.")
 }

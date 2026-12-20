@@ -1,3 +1,5 @@
+import assert from 'node:assert/strict';
+
 function knapsack01(W, weights, values) {
   const n = weights.length;
   const dp = new Int32Array(W + 1);
@@ -14,6 +16,5 @@ console.log("=== JavaScript 0/1 Knapsack DP ===");
 const weights = [2, 3, 4, 5];
 const values = [3, 4, 5, 6];
 const maxVal = knapsack01(5, weights, values);
-console.assert(maxVal === 7, "Knapsack assertion failed");
+assert.equal(maxVal, 7);
 console.log("Max Knapsack Value for W=5:", maxVal);
-console.log("JavaScript Knapsack DP tests passed successfully.");

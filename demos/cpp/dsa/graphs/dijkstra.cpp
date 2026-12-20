@@ -41,6 +41,5 @@ int main() {
     auto dist = dijkstra(n, 0, graph);
     assert(dist[3] == 4);
     std::cout << "Shortest path to node 3: " << dist[3] << std::endl;
-    std::cout << "C++ Dijkstra tests passed successfully." << std::endl;
     return 0;
 }

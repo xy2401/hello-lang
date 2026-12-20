@@ -10,16 +10,24 @@ typedef struct {
 
 DynamicArray* da_create(size_t initial_cap) {
     DynamicArray *arr = (DynamicArray*)malloc(sizeof(DynamicArray));
+    if (!arr) exit(EXIT_FAILURE);
     arr->capacity = initial_cap > 0 ? initial_cap : 4;
     arr->size = 0;
     arr->data = (int*)malloc(arr->capacity * sizeof(int));
+    if (!arr->data) {
+        free(arr);
+        exit(EXIT_FAILURE);
+    }
     return arr;
 }
 
 void da_push(DynamicArray *arr, int val) {
     if (arr->size >= arr->capacity) {
-        arr->capacity *= 2;
-        arr->data = (int*)realloc(arr->data, arr->capacity * sizeof(int));
+        size_t next = arr->capacity * 2;
+        int *data = realloc(arr->data, next * sizeof(*data));
+        if (!data) exit(EXIT_FAILURE);
+        arr->data = data;
+        arr->capacity = next;
     }
     arr->data[arr->size++] = val;
 }
@@ -47,9 +55,8 @@ int main(void) {
     assert(da_get(arr, 0) == 10);
     assert(da_get(arr, 1) == 20);
     assert(da_get(arr, 2) == 30);
-    printf("DynamicArray size=%zu, cap=%zu, elements=[%d, %d, %d]\n", 
+    printf("DynamicArray size=%zu, cap=%zu, elements=[%d, %d, %d]\n",
            arr->size, arr->capacity, da_get(arr, 0), da_get(arr, 1), da_get(arr, 2));
-    printf("C Dynamic Array tests passed successfully.\n");
     da_free(arr);
     return 0;
 }

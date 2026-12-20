@@ -2,6 +2,7 @@
 user = {"name": "Alice"}
 items = ["a", "b"]
 
-print("Formalized F-String Demo:")
-print("f\"User: {user['name']!r}, List: {', '.join(['a', 'b'])}\"")
-print(f"Output: User: {user['name']!r}, List: {', '.join(items)}")
+# PEP 701 允许在替换字段内复用外层引号。
+message = f"User: {user["name"]!r}, List: {", ".join(items)}"
+assert message == "User: 'Alice', List: a, b"
+print(message)

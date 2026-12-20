@@ -6,6 +6,5 @@ public class BinarySearchDemo {
         if (idx != 2) throw new RuntimeException("Search failed");
 
         System.out.println("Binary search index for 30: " + idx);
-        System.out.println("Java Binary Search tests passed successfully.");
     }
 }

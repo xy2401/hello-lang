@@ -1,6 +1,6 @@
 public class DynamicArrayDemo {
     public static void main(String[] args) {
-        System.out.println("=== Java ArrayList & Vector Demo ===");
+        System.out.println("=== Java ArrayList Demo ===");
         java.util.List<Integer> list = new java.util.ArrayList<>();
         list.add(10);
         list.add(20);
@@ -16,6 +16,5 @@ public class DynamicArrayDemo {
         }
 
         System.out.println("Java ArrayList size=" + list.size() + ", sum=" + sum);
-        System.out.println("Java Dynamic Array tests passed successfully.");
     }
 }

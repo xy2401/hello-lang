@@ -1,5 +1,7 @@
 #include <iostream>
 #include <vector>
+#include <string>
+#include <utility>
 #include <cassert>
 
 template <typename T>
@@ -23,10 +25,12 @@ public:
     CustomVector(size_t init_cap = 4) : size_(0), capacity_(init_cap) {
         data_ = new T[capacity_];
     }
+    CustomVector(const CustomVector&) = delete;
+    CustomVector& operator=(const CustomVector&) = delete;
     ~CustomVector() { delete[] data_; }
 
     void push_back(const T& value) {
-        if (size_ >= capacity_) reallocate(capacity_ * 2);
+        if (size_ >= capacity_) reallocate(capacity_ ? capacity_ * 2 : 1);
         data_[size_++] = value;
     }
     const T& operator[](size_t index) const { return data_[index]; }
@@ -46,9 +50,10 @@ int main() {
     str_vec.push_back("C++20");
     assert(str_vec.size() == 3);
     assert(str_vec.capacity() == 4);
-    assert(str_vec[0] == "Hello");
+    assert(str_vec[0] == "Hello" && str_vec[1] == "DataStructures" && str_vec[2] == "C++20");
+    std::cout << "Sizes: " << std_vec.size() << ", " << str_vec.size()
+              << ", custom capacity: " << str_vec.capacity() << std::endl;
 
     std::cout << "CustomVector elements: " << str_vec[0] << ", " << str_vec[1] << ", " << str_vec[2] << std::endl;
-    std::cout << "C++ Dynamic Array tests passed successfully." << std::endl;
     return 0;
 }

@@ -11,4 +11,3 @@ deque.push("back")
 raise "Deque error" unless deque.first == "front" && deque.last == "back"
 
 puts "Ruby Array: #{arr}, Deque: #{deque}"
-puts "Ruby Dynamic Array tests passed successfully."

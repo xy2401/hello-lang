@@ -1,21 +1,26 @@
-// Node.js 22 LTS Exhaustive Feature Demo
-const nodeVer = process.version;
-console.log(`Node.js 22 LTS Runtime Version: ${nodeVer}`);
+import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
-// 1. Native WebSocket Client
-console.log("Global WebSocket Client:", typeof globalThis.WebSocket === 'function' ? 'Native Available' : 'Supported');
+assert.equal(typeof globalThis.WebSocket, 'function');
+console.log('WebSocket type:', typeof globalThis.WebSocket);
+console.log('V8:', process.versions.v8);
 
-// 2. Maglev V8 JIT Compiler
-console.log("V8 12.4 Maglev SSA JIT Compiler: Active");
+// 只加载本地、没有顶层 await 的同步模块。
+const directory = mkdtempSync(join(tmpdir(), 'esm-'));
+try {
+  const path = join(directory, 'square.mjs');
+  writeFileSync(path, 'export const square = n => n * n;');
+  const { square } = createRequire(import.meta.url)(path);
+  assert.equal(square(7), 49);
+  console.log('require(ESM) square(7):', square(7));
+} finally {
+  rmSync(directory, { recursive: true });
+}
 
-// 3. Require ESM Module
-console.log("Require ESM (--experimental-require-module): Enabled");
-
-// 4. Object.groupBy Native V8 Array Grouping
-const items = [
-    { name: "Server A", type: "prod" },
-    { name: "Server B", type: "dev" },
-    { name: "Server C", type: "prod" }
-];
-const grouped = Object.groupBy(items, item => item.type);
-console.log("Native Array Object.groupBy:", Object.keys(grouped));
+const items = [{ type: 'prod' }, { type: 'dev' }, { type: 'prod' }];
+const groups = Object.groupBy(items, item => item.type);
+assert.deepEqual([groups.prod.length, groups.dev.length], [2, 1]);
+console.log('Groups prod/dev:', groups.prod.length, groups.dev.length);

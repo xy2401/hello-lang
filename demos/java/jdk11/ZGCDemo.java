@@ -1,7 +1,16 @@
+import com.sun.management.HotSpotDiagnosticMXBean;
+import java.lang.management.ManagementFactory;
+import java.lang.management.GarbageCollectorMXBean;
+import java.util.stream.Collectors;
+
 public class ZGCDemo {
     public static void main(String[] args) {
-        System.out.println("ZGC Low-Latency Collector:");
-        System.out.println("-XX:+UseZGC enabled.");
-        System.out.println("Max Pause Time: < 1ms on 128GB heap!");
+        var vm = ManagementFactory.getPlatformMXBean(HotSpotDiagnosticMXBean.class);
+        var useZGC = vm.getVMOption("UseZGC");
+        assert useZGC.getValue().equals("true");
+        System.out.println("UseZGC: " + useZGC.getValue());
+        String collectors = ManagementFactory.getGarbageCollectorMXBeans().stream()
+                .map(GarbageCollectorMXBean::getName).sorted().collect(Collectors.joining(", "));
+        System.out.println("Collectors: " + collectors);
     }
 }

@@ -15,4 +15,3 @@ max_val = knapsack(5, weights, values)
 raise "Knapsack error" unless max_val == 7
 
 puts "Max Knapsack Value: #{max_val}"
-puts "Ruby Knapsack DP tests passed successfully."

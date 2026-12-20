@@ -15,5 +15,4 @@ fn main() {
     let max_val = knapsack_01(5, &weights, &values);
     assert_eq!(max_val, 7);
     println!("Knapsack result: {}", max_val);
-    println!("Rust DP Knapsack tests passed successfully.");
 }

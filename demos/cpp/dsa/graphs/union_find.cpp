@@ -31,6 +31,7 @@ int main() {
     uf.unite(1, 2);
     assert(uf.connected(0, 2));
     assert(!uf.connected(0, 3));
-    std::cout << "C++ Union-Find tests passed successfully." << std::endl;
+    std::cout << std::boolalpha << "Connected 0-2: " << uf.connected(0, 2)
+              << ", 0-3: " << uf.connected(0, 3) << std::endl;
     return 0;
 }

@@ -25,6 +25,5 @@ int main() {
     assert(max_val == 7);
 
     std::cout << "Max knapsack value for W=5: " << max_val << std::endl;
-    std::cout << "C++ Knapsack DP tests passed successfully." << std::endl;
     return 0;
 }

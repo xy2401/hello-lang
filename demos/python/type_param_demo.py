@@ -17,4 +17,5 @@ s.push(30)
 print(f"Generic Stack[int]: {s._items}")
 popped = s.pop()
 print(f"Popped: {popped}")
-print(f"Stack type: {type(popped)}")
+assert popped == 30 and s._items == [10, 20]
+print(f"Popped type: {type(popped).__name__}")

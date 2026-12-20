@@ -2,17 +2,29 @@ package main
 
 import (
 	"fmt"
+	"slices"
 )
 
 func main() {
-	fmt.Println("Go 1.22 Loop Var Scope Fix & Range Over Int:")
 	values := []string{"a", "b", "c"}
-	for _, v := range values {
-		fmt.Printf("Goroutine item: %s\n", v)
+	var readers []func() string
+	for _, value := range values {
+		readers = append(readers, func() string { return value })
 	}
-	fmt.Print("Range over int 5: ")
+
+	// 循环结束后再调用闭包，观察每次迭代捕获的值。
+	var captured []string
+	for _, read := range readers {
+		captured = append(captured, read())
+	}
+	if !slices.Equal(captured, values) {
+		panic("unexpected captured values")
+	}
+	fmt.Println("Captured values:", captured)
+
+	var indices []int
 	for i := range 5 {
-		fmt.Printf("%d ", i)
+		indices = append(indices, i)
 	}
-	fmt.Println()
+	fmt.Println("Range over 5:", indices)
 }

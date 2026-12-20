@@ -16,5 +16,6 @@ else
 end
 
 puts "Ruby Version: #{RUBY_VERSION}"
-puts "YJIT Enabled: #{RubyVM::YJIT.enabled? rescue false}"
+yjit = defined?(RubyVM::YJIT) ? RubyVM::YJIT.enabled? : "unavailable"
+puts "YJIT Enabled: #{yjit}"
 puts "User: #{user.name} (ID: #{user.id}) -> #{access_level}"

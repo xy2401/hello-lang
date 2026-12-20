@@ -10,6 +10,5 @@ public class LinkedListDemo {
         }
 
         System.out.println("Java LinkedList elements: " + list);
-        System.out.println("Java LinkedList tests passed successfully.");
     }
 }

@@ -1,16 +1,14 @@
-// Node.js 20 LTS Exhaustive Feature Demo
-const nodeVer = process.version;
-console.log(`Node.js 20 LTS Runtime Version: ${nodeVer}`);
+import assert from 'node:assert/strict';
+import { mock } from 'node:test';
+import { isSea } from 'node:sea';
 
-// 1. Native Test Runner (node:test)
-console.log("Native Test Runner (node:test): Available natively");
-
-// 2. Permission Model Flag
-console.log("Permission Model (--experimental-permission): Supported");
-
-// 3. Single Executable Application (SEA) support
-console.log("Single Executable Applications (SEA): Ready");
-
-// 4. Ada 2.0 WHATWG Fast URL Parser
-const myUrl = new URL("https://user:pass@example.com:8080/p/a/t/h?query=string#hash");
-console.log("Ada 2.0 Fast URL Hostname:", myUrl.hostname, "Port:", myUrl.port);
+const parse = mock.fn(input => new URL(input));
+const address = parse('https://example.com:8080/items?limit=3');
+const flag = process.allowedNodeEnvironmentFlags.has('--experimental-permission');
+assert.equal(parse.mock.callCount(), 1);
+assert.equal(address.host, 'example.com:8080');
+assert.equal(address.searchParams.get('limit'), '3');
+console.log('Mock calls:', parse.mock.callCount());
+console.log('URL host:', address.host);
+console.log('Permission flag recognized:', flag);
+console.log('Running as SEA:', isSea());

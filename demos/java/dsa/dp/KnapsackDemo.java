@@ -17,6 +17,5 @@ public class KnapsackDemo {
 
         if (maxVal != 7) throw new RuntimeException("Knapsack assertion failed");
         System.out.println("Max Knapsack Value: " + maxVal);
-        System.out.println("Java Knapsack DP tests passed successfully.");
     }
 }

@@ -64,10 +64,7 @@ export function readDemoEvidence(root, sourceFile) {
   if (!task) throw new Error('示例未登记：' + sourceFile);
   try {
     const record = readExample(root, task);
-    if (record) {
-      if (task.illustration) record.message = '此程序包含示意性输出，运行成功无法证明其中的性能数据或环境状态。';
-      return record;
-    }
+    if (record) return record;
     if (sourceFile === 'demos/python/basic_demo.py') return pythonReview(root, task);
     const version = readJavaVersionEvidence(root, sourceFile);
     if (version) return version;

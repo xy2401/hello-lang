@@ -32,6 +32,5 @@ public class QuickSortDemo
         }
 
         Console.WriteLine("Sorted: " + string.Join(", ", data));
-        Console.WriteLine("C# QuickSort tests passed successfully.");
     }
 }

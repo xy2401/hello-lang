@@ -10,8 +10,13 @@ public class StringFilesDemo {
         System.out.println("\"  hello  \".strip(): \"" + "  hello  ".strip() + "\"");
 
         Path tempFile = Files.createTempFile("jdk11_test", ".txt");
-        Files.writeString(tempFile, "Hello JDK 11 Files.writeString");
-        String content = Files.readString(tempFile);
-        System.out.println("Files.readString() / writeString(): Success -> " + content);
+        try {
+            Files.writeString(tempFile, "Hello JDK 11 Files.writeString");
+            String content = Files.readString(tempFile);
+            assert content.equals("Hello JDK 11 Files.writeString");
+            System.out.println("Read back: " + content);
+        } finally {
+            Files.deleteIfExists(tempFile);
+        }
     }
 }

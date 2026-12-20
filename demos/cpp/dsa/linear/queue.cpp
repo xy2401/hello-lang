@@ -20,6 +20,7 @@ int main() {
     dq.push_back(4);
     assert(dq.front() == 0 && dq.back() == 4);
 
-    std::cout << "C++ Queue tests passed successfully." << std::endl;
+    std::cout << "Queue after pop: " << q.front() << ", size=" << q.size() << std::endl;
+    std::cout << "Deque ends: " << dq.front() << ", " << dq.back() << std::endl;
     return 0;
 }

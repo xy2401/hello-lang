@@ -16,6 +16,5 @@ function quickSort(array $arr): array {
 echo "=== PHP Functional QuickSort ===\n";
 $data = [64, 25, 12, 22, 11];
 $sorted = quickSort($data);
-assert($sorted === [11, 12, 22, 25, 64]);
+if ($sorted !== [11, 12, 22, 25, 64]) throw new RuntimeException("Sort failed");
 echo "Sorted: " . implode(", ", $sorted) . "\n";
-echo "PHP QuickSort tests passed successfully.\n";

@@ -14,7 +14,8 @@ public class JEP107_Streams {
         System.out.println("Parallel Stream Sum: " + parallelSum);
 
         Map<String, List<Integer>> partitioned = numbers.stream()
-                .collect(Collectors.groupingBy(n -> n % 2 == 0 ? "EVEN" : "ODD"));
+                .collect(Collectors.groupingBy(n -> n % 2 == 0 ? "EVEN" : "ODD",
+                        java.util.TreeMap::new, Collectors.toList()));
         System.out.println("Collector Map: " + partitioned);
     }
 }
