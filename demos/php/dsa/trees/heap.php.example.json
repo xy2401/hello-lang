@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/php/dsa/trees/heap.php",
+    "language": "php",
+    "version": "8.3",
+    "versionArgv": [
+      "php",
+      "-v"
+    ],
+    "argv": [
+      "php",
+      "/src/heap.php"
+    ],
+    "files": [
+      {
+        "file": "demos/php/dsa/trees/heap.php",
+        "mount": "src/heap.php",
+        "sha256": "5ea246adca117c35ecd744585331664f16bbc93fc11b7ea3600cd9ee28b0290c"
+      }
+    ],
+    "sourceSha256": "5ea246adca117c35ecd744585331664f16bbc93fc11b7ea3600cd9ee28b0290c"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "18a6bf577acae77bdb72447ef0583e50dbfab11f",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "php@sha256:afdf8b1fee58486ccc0dab5f30f634b86873d56dac985f71ba217945647c05ad",
+  "imageId": "sha256:fe327248dd8ea09f5de854b5397d325e1d2541dbe250ce4424ca1951fd69a4f9",
+  "capturedAt": "2026-12-20T02:52:11.082Z",
+  "versionResult": {
+    "stdout": "PHP 8.3.33 (cli) (built: Jul 30 2026 22:53:13) (NTS)\nCopyright (c) The PHP Group\nZend Engine v4.3.33, Copyright (c) Zend Technologies\n    with Zend OPcache v8.3.33, Copyright (c), by Zend Technologies\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1167
+  },
+  "programResult": {
+    "stdout": "=== PHP SplPriorityQueue (Max Heap) ===\nExtracted: Task High, Task Mid, Task Low\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1110
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "3a2c2811d989378206279501d9e9a8013a5bfbe6a22894521f7a193764afdfa2",
+  "recordSha256": "0a1723e65be246e7817d7f98369539ef4934844c6a8887ea538a13c63d6f3668"
+}

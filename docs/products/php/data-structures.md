@@ -18,6 +18,8 @@ PHP 8 拥有高效的底层数组（Zend HashTable）与标准 SPL 数据结构�
 
 ## 1. 线性结构：PHP 数组与 `SplDoublyLinkedList`
 
+程序会检查数组和链表的完整元素顺序，出现差异就抛出 `RuntimeException`。这些检查不依赖 PHP 的 `zend.assertions` 设置。
+
 <<< ../../../demos/php/dsa/linear/dynamic_array.php
 
 <DockerOutput image="php:8.3-alpine" sourceFile="demos/php/dsa/linear/dynamic_array.php" />
@@ -25,6 +27,8 @@ PHP 8 拥有高效的底层数组（Zend HashTable）与标准 SPL 数据结构�
 ---
 
 ## 2. 堆与优先队列：`SplPriorityQueue`
+
+将任务按 10、50、30 三个优先级插入，再依次取出。观察出队顺序为何是 High、Mid、Low。
 
 <<< ../../../demos/php/dsa/trees/heap.php
 

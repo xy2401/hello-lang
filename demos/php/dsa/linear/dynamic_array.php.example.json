@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/php/dsa/linear/dynamic_array.php",
+    "language": "php",
+    "version": "8.3",
+    "versionArgv": [
+      "php",
+      "-v"
+    ],
+    "argv": [
+      "php",
+      "/src/dynamic_array.php"
+    ],
+    "files": [
+      {
+        "file": "demos/php/dsa/linear/dynamic_array.php",
+        "mount": "src/dynamic_array.php",
+        "sha256": "d8ce765066beecf8ac1fae470a83803d0e00caad3f8970f272edf051d11f3823"
+      }
+    ],
+    "sourceSha256": "d8ce765066beecf8ac1fae470a83803d0e00caad3f8970f272edf051d11f3823"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "18a6bf577acae77bdb72447ef0583e50dbfab11f",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "php@sha256:afdf8b1fee58486ccc0dab5f30f634b86873d56dac985f71ba217945647c05ad",
+  "imageId": "sha256:fe327248dd8ea09f5de854b5397d325e1d2541dbe250ce4424ca1951fd69a4f9",
+  "capturedAt": "2026-12-20T02:52:09.936Z",
+  "versionResult": {
+    "stdout": "PHP 8.3.33 (cli) (built: Jul 30 2026 22:53:13) (NTS)\nCopyright (c) The PHP Group\nZend Engine v4.3.33, Copyright (c) Zend Technologies\n    with Zend OPcache v8.3.33, Copyright (c), by Zend Technologies\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1167
+  },
+  "programResult": {
+    "stdout": "=== PHP Dynamic Arrays & SplDoublyLinkedList ===\nArray: 10, 20, 30\nList: head, tail\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1121
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "e9980563cd1fca1b52a1e04c13cf33a98e681ed176cc65c4968498635fe8aa3a",
+  "recordSha256": "e479fe5d5ec75d90a3e31eeeccabc7fc52a2508d3a68ef53c94b79847b37d5c6"
+}

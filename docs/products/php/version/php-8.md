@@ -7,7 +7,7 @@
 
 ## 🐳 容器运行环境 (Runtime Environment)
 
-在标准 Docker 镜像 `php:8.3-alpine` 中执行控制台诊断指令 `php -v`：
+在 WSL 的 Rootless Podman 中运行 `php -v`，下方记录给出容器的实际版本。
 
 <DockerOutput
   image="php:8.3-alpine"
@@ -17,35 +17,14 @@
 ---
 
 ## 1. 🔀 `match` 表达式与 `enum` 枚举
-代替传统的 `switch`，提供严格类型比对 (`===`) 的 `match` 表达式；引入具备类型与方法的优雅 `enum` 枚举。
-
-```php
-// 关联源码: demos/php/php8_demo.php
-enum ServerStatus: string {
-    case Active = 'active';
-    case Maintenance = 'maintenance';
-}
-
-$message = match ($status) {
-    ServerStatus::Active => 'Server is running normally',
-    ServerStatus::Maintenance => 'Server is under maintenance',
-};
-```
+`ServerStatus` 定义两个枚举分支，`match` 根据当前用户的状态选择消息。
 
 ---
 
 ## 2. 🛡️ `readonly` 只读属性与只读类 (PHP 8.1 / 8.2)
-允许将类声明为 `readonly`，声明后类内部所有属性均不可二次修改，极大提升不可变数据结构的安全性。
+`UserProfile` 是只读类，使用命名参数构造。下方程序输出用户名、ID、枚举值及匹配结果。
 
-```php
-readonly class UserProfile {
-    public function __construct(
-        public int $id,
-        public string $username,
-        public ServerStatus $status
-    ) {}
-}
-```
+<<< ../../../../demos/php/php8_demo.php
 
 <DockerOutput
   image="php:8.3-alpine"
