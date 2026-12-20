@@ -35,31 +35,31 @@
     },
     "execution": "local-wsl",
     "sourceRepository": "https://github.com/xy2401/hello-lang",
-    "sourceSha": "8b938ef0e2cfef1a420553f90eae33d450851ac5",
+    "sourceSha": "8135584b5bb0f396588d57d2730a742bc9af096c",
     "sourceDirty": false,
-    "toolSha": "05815c2944152977e311bf58172eb3ed7513a5a5",
+    "toolSha": "8ca9be489fda2f9b125c212ed9a68f557a2e5363",
     "toolDirty": false,
     "workflowUrl": null
   },
   "imageRef": "docker.io/racket/racket@sha256:9e175f049faa155ca5137dcb6d56799a7511072495271c56d4778e0639e6e3af",
   "imageId": "sha256:aa7c83998ee6e2ea3eea11b8089b71d22bcc51ba410154ad529f7a38983b2d94",
-  "capturedAt": "2026-12-20T08:41:56.844Z",
+  "capturedAt": "2026-12-20T08:46:39.416Z",
   "versionResult": {
     "stdout": "Welcome to Racket v9.3 [cs].\n",
     "stderr": "",
     "exitCode": 0,
-    "timeMs": 1192
+    "timeMs": 1169
   },
   "programResult": {
     "stdout": "3403 3278\n492 0.9516463924773064\n2437 0.9256498319376898\n3130 0.9199926780187819\n2735 0.9176184053540746\n1102 0.9141566828904393\n",
     "stderr": "",
     "exitCode": 0,
-    "timeMs": 1803
+    "timeMs": 1721
   },
   "assertions": [
     "runtime-version",
     "expected-program-value"
   ],
   "outputSha256": "a44474fc26c7c5477eedcee955a455a1361364e3b374caf9dce02903b4a82ab7",
-  "recordSha256": "3ae90f54cf64a19cdaf55ebaa97e0287671f28d60d0e33d29a17a82730574c2b"
+  "recordSha256": "1681490ddc3a21c9aa217562c770b900f3830c5feff7542047bd102c004e447c"
 }

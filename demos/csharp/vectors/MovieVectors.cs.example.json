@@ -43,31 +43,31 @@
     },
     "execution": "local-wsl",
     "sourceRepository": "https://github.com/xy2401/hello-lang",
-    "sourceSha": "8b938ef0e2cfef1a420553f90eae33d450851ac5",
+    "sourceSha": "8135584b5bb0f396588d57d2730a742bc9af096c",
     "sourceDirty": false,
-    "toolSha": "05815c2944152977e311bf58172eb3ed7513a5a5",
+    "toolSha": "8ca9be489fda2f9b125c212ed9a68f557a2e5363",
     "toolDirty": false,
     "workflowUrl": null
   },
   "imageRef": "mcr.microsoft.com/dotnet/sdk@sha256:8a80a27ddac789b4cb6d09d244f9c8d840da599c5ad22f7233c04be470e55261",
   "imageId": "sha256:99de34970db06f83694ed10f56433cf4b47f3bf023e1e03e2ac4f8cbe02756ff",
-  "capturedAt": "2026-12-20T08:41:03.482Z",
+  "capturedAt": "2026-12-20T08:45:45.078Z",
   "versionResult": {
     "stdout": "8.0.424\n",
     "stderr": "",
     "exitCode": 0,
-    "timeMs": 1308
+    "timeMs": 1320
   },
   "programResult": {
     "stdout": "3403 3278\n492 0.951646392\n2437 0.925649832\n3130 0.919992678\n2735 0.917618405\n1102 0.914156683\n",
     "stderr": "",
     "exitCode": 0,
-    "timeMs": 3787
+    "timeMs": 3820
   },
   "assertions": [
     "runtime-version",
     "expected-program-value"
   ],
   "outputSha256": "a21ede2c66d0d3e002e551a185a81c5dfc46ae8835e0fc93c56acd0e0dc16a24",
-  "recordSha256": "5743b4693b1742293a035d612d8ae5fc22343091036ce654d408ca1506285ea0"
+  "recordSha256": "eb8aa596b1e1f207f57fd71d44ff297b05b5359dd6791559eac5b2086cf1a071"
 }

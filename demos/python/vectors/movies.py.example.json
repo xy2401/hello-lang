@@ -35,31 +35,31 @@
     },
     "execution": "local-wsl",
     "sourceRepository": "https://github.com/xy2401/hello-lang",
-    "sourceSha": "8b938ef0e2cfef1a420553f90eae33d450851ac5",
+    "sourceSha": "8135584b5bb0f396588d57d2730a742bc9af096c",
     "sourceDirty": false,
-    "toolSha": "05815c2944152977e311bf58172eb3ed7513a5a5",
+    "toolSha": "8ca9be489fda2f9b125c212ed9a68f557a2e5363",
     "toolDirty": false,
     "workflowUrl": null
   },
   "imageRef": "python@sha256:2c941e860699f878900b0edc2403613c234d4b32eda3cc9fa7036991a2a63c4a",
   "imageId": "sha256:613c5454f914638dc2bfcab71c8630de0089f7ebff0a7239b54f34866c4b6051",
-  "capturedAt": "2026-12-20T08:40:46.452Z",
+  "capturedAt": "2026-12-20T08:45:26.677Z",
   "versionResult": {
     "stdout": "Python 3.12.14\n",
     "stderr": "",
     "exitCode": 0,
-    "timeMs": 1038
+    "timeMs": 1136
   },
   "programResult": {
     "stdout": "3403 3278\n492 0.951646392\n2437 0.925649832\n3130 0.919992678\n2735 0.917618405\n1102 0.914156683\n",
     "stderr": "",
     "exitCode": 0,
-    "timeMs": 1464
+    "timeMs": 1687
   },
   "assertions": [
     "runtime-version",
     "expected-program-value"
   ],
   "outputSha256": "a21ede2c66d0d3e002e551a185a81c5dfc46ae8835e0fc93c56acd0e0dc16a24",
-  "recordSha256": "a3e88f61b6b766794473f5ca0f3f912e56cad0c16cea43309d4e75ac9fae9d54"
+  "recordSha256": "34ebe4b88aadbb332230c41ce94f56e689aee7d88d2d32bcc6d2c1399921086c"
 }

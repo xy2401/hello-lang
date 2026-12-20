@@ -39,31 +39,31 @@
     },
     "execution": "local-wsl",
     "sourceRepository": "https://github.com/xy2401/hello-lang",
-    "sourceSha": "8b938ef0e2cfef1a420553f90eae33d450851ac5",
+    "sourceSha": "8135584b5bb0f396588d57d2730a742bc9af096c",
     "sourceDirty": false,
-    "toolSha": "05815c2944152977e311bf58172eb3ed7513a5a5",
+    "toolSha": "8ca9be489fda2f9b125c212ed9a68f557a2e5363",
     "toolDirty": false,
     "workflowUrl": null
   },
   "imageRef": "rust@sha256:65aa0b28d02612a3811a7fd0c65b56e4ba766c35cef71965f1cacae7555771a0",
   "imageId": "sha256:6f0d56f91c538a0ed2c771f2f7cc3572c8b4bc10401d094983da43814b5fde3d",
-  "capturedAt": "2026-12-20T08:40:49.944Z",
+  "capturedAt": "2026-12-20T08:45:30.647Z",
   "versionResult": {
     "stdout": "rustc 1.75.0 (82e1608df 2023-12-21)\n",
     "stderr": "",
     "exitCode": 0,
-    "timeMs": 1084
+    "timeMs": 1241
   },
   "programResult": {
     "stdout": "3403 3278\n492 0.951646392\n2437 0.925649832\n3130 0.919992678\n2735 0.917618405\n1102 0.914156683\n",
     "stderr": "",
     "exitCode": 0,
-    "timeMs": 1719
+    "timeMs": 1787
   },
   "assertions": [
     "runtime-version",
     "expected-program-value"
   ],
   "outputSha256": "a21ede2c66d0d3e002e551a185a81c5dfc46ae8835e0fc93c56acd0e0dc16a24",
-  "recordSha256": "93ed16180ab0f85ecbac8916bf32963a30102b4b0a0affb898e31b51cb977f6d"
+  "recordSha256": "935ef36305ce36a4c91d567df7e15f799e616b0c483e8c8644f1eeb4d37a2de3"
 }

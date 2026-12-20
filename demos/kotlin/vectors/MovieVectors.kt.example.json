@@ -44,31 +44,31 @@
     },
     "execution": "local-wsl",
     "sourceRepository": "https://github.com/xy2401/hello-lang",
-    "sourceSha": "8b938ef0e2cfef1a420553f90eae33d450851ac5",
+    "sourceSha": "8135584b5bb0f396588d57d2730a742bc9af096c",
     "sourceDirty": false,
-    "toolSha": "05815c2944152977e311bf58172eb3ed7513a5a5",
+    "toolSha": "8ca9be489fda2f9b125c212ed9a68f557a2e5363",
     "toolDirty": false,
     "workflowUrl": null
   },
   "imageRef": "docker.io/library/gradle@sha256:4596bafca2c2854a94c6017e25922e64151cb788133e07307e7c8c41d02756b0",
   "imageId": "sha256:9f026d2370223eefe73db3f3e8af9f366e89fd87187f9632804e86f629eff2aa",
-  "capturedAt": "2026-12-20T08:41:13.880Z",
+  "capturedAt": "2026-12-20T08:45:54.185Z",
   "versionResult": {
     "stdout": "",
     "stderr": "info: kotlinc-jvm 2.0.20 (JRE 21.0.5+11-LTS)\n",
     "exitCode": 0,
-    "timeMs": 2128
+    "timeMs": 2051
   },
   "programResult": {
     "stdout": "3403 3278\n492 0.951646392\n2437 0.925649832\n3130 0.919992678\n2735 0.917618405\n1102 0.914156683\n",
     "stderr": "",
     "exitCode": 0,
-    "timeMs": 4082
+    "timeMs": 3941
   },
   "assertions": [
     "runtime-version",
     "expected-program-value"
   ],
   "outputSha256": "a21ede2c66d0d3e002e551a185a81c5dfc46ae8835e0fc93c56acd0e0dc16a24",
-  "recordSha256": "4a07004b6a3ef55126bab0a3bf301934efd40245c40ba4102fed6e646955f739"
+  "recordSha256": "46d9a058adf2c5e091e5e934481e0ed2eb718097c1c0eddd28d3faf4b10f324c"
 }

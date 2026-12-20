@@ -35,15 +35,15 @@
     },
     "execution": "local-wsl",
     "sourceRepository": "https://github.com/xy2401/hello-lang",
-    "sourceSha": "8b938ef0e2cfef1a420553f90eae33d450851ac5",
+    "sourceSha": "8135584b5bb0f396588d57d2730a742bc9af096c",
     "sourceDirty": false,
-    "toolSha": "05815c2944152977e311bf58172eb3ed7513a5a5",
+    "toolSha": "8ca9be489fda2f9b125c212ed9a68f557a2e5363",
     "toolDirty": false,
     "workflowUrl": null
   },
   "imageRef": "php@sha256:afdf8b1fee58486ccc0dab5f30f634b86873d56dac985f71ba217945647c05ad",
   "imageId": "sha256:fe327248dd8ea09f5de854b5397d325e1d2541dbe250ce4424ca1951fd69a4f9",
-  "capturedAt": "2026-12-20T08:40:59.789Z",
+  "capturedAt": "2026-12-20T08:45:41.335Z",
   "versionResult": {
     "stdout": "PHP 8.3.33 (cli) (built: Jul 30 2026 22:53:13) (NTS)\nCopyright (c) The PHP Group\nZend Engine v4.3.33, Copyright (c) Zend Technologies\n    with Zend OPcache v8.3.33, Copyright (c), by Zend Technologies\n",
     "stderr": "",
@@ -54,12 +54,12 @@
     "stdout": "3403 3278\n492 0.951646392\n2437 0.925649832\n3130 0.919992678\n2735 0.917618405\n1102 0.914156683\n",
     "stderr": "",
     "exitCode": 0,
-    "timeMs": 1366
+    "timeMs": 1403
   },
   "assertions": [
     "runtime-version",
     "expected-program-value"
   ],
   "outputSha256": "a21ede2c66d0d3e002e551a185a81c5dfc46ae8835e0fc93c56acd0e0dc16a24",
-  "recordSha256": "92892a3a18bea618f49650563d45a274522bb5032d04b28d9f0e68e6dd40e19a"
+  "recordSha256": "812bd83f887aece566beec75ca379c72ae7652199e3963552966162161c938c2"
 }

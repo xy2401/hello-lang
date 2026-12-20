@@ -38,31 +38,31 @@
     },
     "execution": "local-wsl",
     "sourceRepository": "https://github.com/xy2401/hello-lang",
-    "sourceSha": "8b938ef0e2cfef1a420553f90eae33d450851ac5",
+    "sourceSha": "8135584b5bb0f396588d57d2730a742bc9af096c",
     "sourceDirty": false,
-    "toolSha": "05815c2944152977e311bf58172eb3ed7513a5a5",
+    "toolSha": "8ca9be489fda2f9b125c212ed9a68f557a2e5363",
     "toolDirty": false,
     "workflowUrl": null
   },
   "imageRef": "gcc@sha256:468b5b959b5f4025724d8549f45550c6ad38a32474733cbf130f8f2c1bc80805",
   "imageId": "sha256:1f35160f6a548f99d7226e438f3fdf6bc0f887a7ec0f3f925d57a08dc4d3630b",
-  "capturedAt": "2026-12-20T08:40:39.647Z",
+  "capturedAt": "2026-12-20T08:45:16.162Z",
   "versionResult": {
     "stdout": "gcc (GCC) 14.4.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
     "stderr": "",
     "exitCode": 0,
-    "timeMs": 1186
+    "timeMs": 1107
   },
   "programResult": {
     "stdout": "3403 3278\n492 0.951646392\n2437 0.925649832\n3130 0.919992678\n2735 0.917618405\n1102 0.914156683\n",
     "stderr": "",
     "exitCode": 0,
-    "timeMs": 852
+    "timeMs": 1212
   },
   "assertions": [
     "runtime-version",
     "expected-program-value"
   ],
   "outputSha256": "a21ede2c66d0d3e002e551a185a81c5dfc46ae8835e0fc93c56acd0e0dc16a24",
-  "recordSha256": "c9cf20b13519c1f45d933bc1c75420c9b92ff81291454db9f00581edc5e38771"
+  "recordSha256": "d7f950f3a075448643def501fc6aa90e65e8ca2d1870799efdb0b739a6b81ba6"
 }

@@ -36,31 +36,31 @@
     },
     "execution": "local-wsl",
     "sourceRepository": "https://github.com/xy2401/hello-lang",
-    "sourceSha": "8b938ef0e2cfef1a420553f90eae33d450851ac5",
+    "sourceSha": "8135584b5bb0f396588d57d2730a742bc9af096c",
     "sourceDirty": false,
-    "toolSha": "05815c2944152977e311bf58172eb3ed7513a5a5",
+    "toolSha": "8ca9be489fda2f9b125c212ed9a68f557a2e5363",
     "toolDirty": false,
     "workflowUrl": null
   },
   "imageRef": "docker.io/clfoundation/sbcl@sha256:a0df581bf5c492b56f1953d2d778e7d44b31d36c4ab2822bce99e3dc2a3993cd",
   "imageId": "sha256:a114d2309d10ebb0c670b8968485b76ee672fa49211f2f78d889d768e1120fcb",
-  "capturedAt": "2026-12-20T08:41:46.175Z",
+  "capturedAt": "2026-12-20T08:46:29.291Z",
   "versionResult": {
     "stdout": "SBCL 2.6.8\n",
     "stderr": "",
     "exitCode": 0,
-    "timeMs": 1186
+    "timeMs": 1113
   },
   "programResult": {
     "stdout": "3403 3278\n492 0.951646392\n2437 0.925649832\n3130 0.919992678\n2735 0.917618405\n1102 0.914156683\n",
     "stderr": "",
     "exitCode": 0,
-    "timeMs": 1612
+    "timeMs": 1552
   },
   "assertions": [
     "runtime-version",
     "expected-program-value"
   ],
   "outputSha256": "a21ede2c66d0d3e002e551a185a81c5dfc46ae8835e0fc93c56acd0e0dc16a24",
-  "recordSha256": "45bacdbd11bfffbbb202d7fab1cfd55581afbaf4f0806c6b7b6e200ab9482de9"
+  "recordSha256": "51d3b18e53e797a45b5ed77f2f373a565492298d13f1763e633478479ec05ba4"
 }

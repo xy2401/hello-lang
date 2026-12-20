@@ -35,31 +35,31 @@
     },
     "execution": "local-wsl",
     "sourceRepository": "https://github.com/xy2401/hello-lang",
-    "sourceSha": "8b938ef0e2cfef1a420553f90eae33d450851ac5",
+    "sourceSha": "8135584b5bb0f396588d57d2730a742bc9af096c",
     "sourceDirty": false,
-    "toolSha": "05815c2944152977e311bf58172eb3ed7513a5a5",
+    "toolSha": "8ca9be489fda2f9b125c212ed9a68f557a2e5363",
     "toolDirty": false,
     "workflowUrl": null
   },
   "imageRef": "docker.io/library/groovy@sha256:deb8d67370d7dd643b051118014cd60da6a9cd2a5a85b7c5634d2bb8de38eb83",
   "imageId": "sha256:d95eec774875180eed4c23b4359e9177c413f143477c9fb9ea440b65be6f2319",
-  "capturedAt": "2026-12-20T08:41:29.541Z",
+  "capturedAt": "2026-12-20T08:46:09.588Z",
   "versionResult": {
     "stdout": "Groovy Version: 5.1.0 JVM: 21.0.12 Vendor: Eclipse Adoptium OS: Linux\n",
     "stderr": "WARNING: Using incubator modules: jdk.incubator.vector\n",
     "exitCode": 0,
-    "timeMs": 1765
+    "timeMs": 1732
   },
   "programResult": {
     "stdout": "3403 3278\n492 0.951646392\n2437 0.925649832\n3130 0.919992678\n2735 0.917618405\n1102 0.914156683\n",
     "stderr": "WARNING: Using incubator modules: jdk.incubator.vector\n",
     "exitCode": 0,
-    "timeMs": 2571
+    "timeMs": 2588
   },
   "assertions": [
     "runtime-version",
     "expected-program-value"
   ],
   "outputSha256": "a21ede2c66d0d3e002e551a185a81c5dfc46ae8835e0fc93c56acd0e0dc16a24",
-  "recordSha256": "153a1a4fdbe2d12ef0791121efa6edeef5b7cb2ef88eec878fe31407b2f5616f"
+  "recordSha256": "889854b8c51a478744fd2f0b97c27a97f415186fb56ea6a5a1ed5762c535778d"
 }

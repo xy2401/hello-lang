@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/scala/vectors/Movies.scala",
+    "language": "scala",
+    "version": "3.3.8",
+    "versionArgv": [
+      "sh",
+      "-ec",
+      "cache=/home/sbtuser/.cache/coursier\ncp=$(find \"$cache\" -type f -name \"*.jar\" | grep -E \"/(scala3-.*-3\\.3\\.8|scala-library-2\\.13\\.[0-9]+|scala-asm-.*|tasty-core_3-3\\.3\\.8|compiler-interface-1\\.10\\.7|util-interface-.*|jline-.*-3\\.29\\.0)\\.jar$\" | sort | paste -sd:)\nexec java -cp \"$cp\" dotty.tools.dotc.Main -version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "cache=/home/sbtuser/.cache/coursier\ncp=$(find \"$cache\" -type f -name \"*.jar\" | grep -E \"/(scala3-.*-3\\.3\\.8|scala-library-2\\.13\\.[0-9]+|scala-asm-.*|tasty-core_3-3\\.3\\.8|compiler-interface-1\\.10\\.7|util-interface-.*|jline-.*-3\\.29\\.0)\\.jar$\" | sort | paste -sd:)\njava -cp \"$cp\" dotty.tools.dotc.Main -classpath \"$cp\" -d /tmp \"$1\" && exec java -cp \"/tmp:$cp\" Movies",
+      "example",
+      "/src/Movies.scala"
+    ],
+    "files": [
+      {
+        "file": "demos/scala/vectors/Movies.scala",
+        "mount": "src/Movies.scala",
+        "sha256": "3c5c3e3818d150815b880ea5b57714924db8552adb4d1026ae5103342bed611d"
+      },
+      {
+        "file": "demos/vectors/movie-reference.json",
+        "mount": "fixtures/movie-reference.json",
+        "sha256": "d1851bc84196047131ddba279ff821d0bbe3539a71ce46eb7594c7246a99e9af"
+      }
+    ],
+    "sourceSha256": "3c5c3e3818d150815b880ea5b57714924db8552adb4d1026ae5103342bed611d"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "8135584b5bb0f396588d57d2730a742bc9af096c",
+    "sourceDirty": false,
+    "toolSha": "8ca9be489fda2f9b125c212ed9a68f557a2e5363",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "docker.io/sbtscala/scala-sbt@sha256:b8c61d100f687e404a1bec3c0de8830fe87095cd21f740b3f9556c26e3539893",
+  "imageId": "sha256:057b1fcaba769932a2d4c51581ef08cf8e83ef4005e7eabd5a1057254ba5ed76",
+  "capturedAt": "2026-12-20T08:46:15.061Z",
+  "versionResult": {
+    "stdout": "",
+    "stderr": "WARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::objectFieldOffset has been called by scala.runtime.LazyVals$ (file:/home/sbtuser/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala3-library_3/3.3.8/scala3-library_3-3.3.8.jar)\nWARNING: Please consider reporting this to the maintainers of class scala.runtime.LazyVals$\nWARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release\nScala compiler version 3.3.8 -- Copyright 2002-2026, LAMP/EPFL\n",
+    "exitCode": 0,
+    "timeMs": 1699
+  },
+  "programResult": {
+    "stdout": "3403 3278\n492 0.951646392\n2437 0.925649832\n3130 0.919992678\n2735 0.917618405\n1102 0.914156683\n",
+    "stderr": "WARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::objectFieldOffset has been called by scala.runtime.LazyVals$ (file:/home/sbtuser/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala3-library_3/3.3.8/scala3-library_3-3.3.8.jar)\nWARNING: Please consider reporting this to the maintainers of class scala.runtime.LazyVals$\nWARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release\n",
+    "exitCode": 0,
+    "timeMs": 3271
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "a21ede2c66d0d3e002e551a185a81c5dfc46ae8835e0fc93c56acd0e0dc16a24",
+  "recordSha256": "99e91c578321297875b721dc6704e32e0a2833961ef4130d6d3167cc3f1b57ce"
+}
