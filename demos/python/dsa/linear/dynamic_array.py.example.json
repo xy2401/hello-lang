@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/python/dsa/linear/dynamic_array.py",
+    "language": "python",
+    "version": "3.12",
+    "versionArgv": [
+      "python",
+      "--version"
+    ],
+    "argv": [
+      "python",
+      "/src/dynamic_array.py"
+    ],
+    "files": [
+      {
+        "file": "demos/python/dsa/linear/dynamic_array.py",
+        "mount": "src/dynamic_array.py",
+        "sha256": "36fd73e8d191183d197bd078f5ac2ca89b51da3f2502a9dee56fe1e193f624fb"
+      }
+    ],
+    "sourceSha256": "36fd73e8d191183d197bd078f5ac2ca89b51da3f2502a9dee56fe1e193f624fb"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "30788a547711870c8f1d1b89f5e9f2d02ffc7544",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "python@sha256:2c941e860699f878900b0edc2403613c234d4b32eda3cc9fa7036991a2a63c4a",
+  "imageId": "sha256:613c5454f914638dc2bfcab71c8630de0089f7ebff0a7239b54f34866c4b6051",
+  "capturedAt": "2026-12-20T02:50:47.986Z",
+  "versionResult": {
+    "stdout": "Python 3.12.14\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1192
+  },
+  "programResult": {
+    "stdout": "=== Python list & collections.deque ===\nPython list: [10, 20], deque: ['front', 'middle', 'back']\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1080
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "7eb29a56a92b73a306e0675587362474a427251f6a69849ad47c7bf242526dcc",
+  "recordSha256": "dd825d2c613cfa52749b4b9676c59a8b691db28d06f4337656b9572e15ba0e83"
+}

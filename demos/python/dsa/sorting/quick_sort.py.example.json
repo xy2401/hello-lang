@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/python/dsa/sorting/quick_sort.py",
+    "language": "python",
+    "version": "3.12",
+    "versionArgv": [
+      "python",
+      "--version"
+    ],
+    "argv": [
+      "python",
+      "/src/quick_sort.py"
+    ],
+    "files": [
+      {
+        "file": "demos/python/dsa/sorting/quick_sort.py",
+        "mount": "src/quick_sort.py",
+        "sha256": "32de34b544cdbf0c3d332ad5228855368ff0921c71c7faa706834e0f566b2535"
+      }
+    ],
+    "sourceSha256": "32de34b544cdbf0c3d332ad5228855368ff0921c71c7faa706834e0f566b2535"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "30788a547711870c8f1d1b89f5e9f2d02ffc7544",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "python@sha256:2c941e860699f878900b0edc2403613c234d4b32eda3cc9fa7036991a2a63c4a",
+  "imageId": "sha256:613c5454f914638dc2bfcab71c8630de0089f7ebff0a7239b54f34866c4b6051",
+  "capturedAt": "2026-12-20T02:50:51.491Z",
+  "versionResult": {
+    "stdout": "Python 3.12.14\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1192
+  },
+  "programResult": {
+    "stdout": "=== Python Functional QuickSort & TimSort ===\nSorted data: [11, 12, 22, 25, 64]\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1190
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "197e5c6d44a033674f49ee7076b6a9c9c1f6b67a62d49936eabc2aac8aef458e",
+  "recordSha256": "34c8e05bef798675c45f593301316ab2c8d70d3899afe88be26fc38925443497"
+}

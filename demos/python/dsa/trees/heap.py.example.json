@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/python/dsa/trees/heap.py",
+    "language": "python",
+    "version": "3.12",
+    "versionArgv": [
+      "python",
+      "--version"
+    ],
+    "argv": [
+      "python",
+      "/src/heap.py"
+    ],
+    "files": [
+      {
+        "file": "demos/python/dsa/trees/heap.py",
+        "mount": "src/heap.py",
+        "sha256": "7c21a8f4125c47be7d5620b2ec84c1699e4f1c0880168b0a060b2c2eb57eb793"
+      }
+    ],
+    "sourceSha256": "7c21a8f4125c47be7d5620b2ec84c1699e4f1c0880168b0a060b2c2eb57eb793"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "30788a547711870c8f1d1b89f5e9f2d02ffc7544",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "python@sha256:2c941e860699f878900b0edc2403613c234d4b32eda3cc9fa7036991a2a63c4a",
+  "imageId": "sha256:613c5454f914638dc2bfcab71c8630de0089f7ebff0a7239b54f34866c4b6051",
+  "capturedAt": "2026-12-20T02:50:50.283Z",
+  "versionResult": {
+    "stdout": "Python 3.12.14\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1192
+  },
+  "programResult": {
+    "stdout": "=== Python heapq Priority Queue ===\nExtracted: [15, 30, 50]\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1186
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "35783cd2b372f7080e920f83f2cb00bc86b21318ae24186f6119973cbf40a236",
+  "recordSha256": "4b6312f3e6f3222f173bf65f71d3cf997a3156633abe94b34ca31404c2d06709"
+}

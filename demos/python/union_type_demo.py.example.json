@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/python/union_type_demo.py",
+    "language": "python",
+    "version": "3.10",
+    "versionArgv": [
+      "python",
+      "--version"
+    ],
+    "argv": [
+      "python",
+      "/src/union_type_demo.py"
+    ],
+    "files": [
+      {
+        "file": "demos/python/union_type_demo.py",
+        "mount": "src/union_type_demo.py",
+        "sha256": "608d83b53fb8bfbd25924d0ee2a93cb9a2dafcdbcc772585796e0974db36e9f5"
+      }
+    ],
+    "sourceSha256": "608d83b53fb8bfbd25924d0ee2a93cb9a2dafcdbcc772585796e0974db36e9f5"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "30788a547711870c8f1d1b89f5e9f2d02ffc7544",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "python@sha256:a78e4529630cfe8c5199cafd6e0c28ee1579a13f86274396d8b6b2d80367aa3a",
+  "imageId": "sha256:23af204668b1be6bf4d424e92507e0332ce8e5748b95b1e50cf0a925a6c979f4",
+  "capturedAt": "2026-12-20T02:51:00.649Z",
+  "versionResult": {
+    "stdout": "Python 3.10.21\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1142
+  },
+  "programResult": {
+    "stdout": "Matches int | str: [True, True, False]\nSquares: 100 6.25\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1193
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "a069104009b51c15917002bcc7e67fc1131a00aaa9fcf2180b1777f0ab557603",
+  "recordSha256": "61c413dd58b75f55d43ab14d044c9e659634ff05a1f3f4cb68e375c63dadc397"
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/python/py310_env",
+    "language": "python",
+    "version": "3.10",
+    "versionArgv": [
+      "python",
+      "--version"
+    ],
+    "argv": null,
+    "files": [],
+    "sourceSha256": "5ae43acedb811b9e097b408366d1afc10897a5ea9a1aee90f81753af83f34961"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "30788a547711870c8f1d1b89f5e9f2d02ffc7544",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "python@sha256:a78e4529630cfe8c5199cafd6e0c28ee1579a13f86274396d8b6b2d80367aa3a",
+  "imageId": "sha256:23af204668b1be6bf4d424e92507e0332ce8e5748b95b1e50cf0a925a6c979f4",
+  "capturedAt": "2026-12-20T02:50:58.363Z",
+  "versionResult": {
+    "stdout": "Python 3.10.21\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1142
+  },
+  "programResult": null,
+  "assertions": [
+    "runtime-version"
+  ],
+  "outputSha256": "ec5d4d3293855763280d652446b369310c266fde5c3fbb5e3273b5644c053f40",
+  "recordSha256": "4251b698d6dc75bb01ccaad596cce822865e043b290702b32112b81770606f95"
+}

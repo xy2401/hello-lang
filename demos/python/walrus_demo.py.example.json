@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/python/walrus_demo.py",
+    "language": "python",
+    "version": "3.12",
+    "versionArgv": [
+      "python",
+      "--version"
+    ],
+    "argv": [
+      "python",
+      "/src/walrus_demo.py"
+    ],
+    "files": [
+      {
+        "file": "demos/python/walrus_demo.py",
+        "mount": "src/walrus_demo.py",
+        "sha256": "b20bf7eeba0b8dac7b32d4e80e58d0442865933c453b2fc04a115d6aae2f274b"
+      }
+    ],
+    "sourceSha256": "b20bf7eeba0b8dac7b32d4e80e58d0442865933c453b2fc04a115d6aae2f274b"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "30788a547711870c8f1d1b89f5e9f2d02ffc7544",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "python@sha256:2c941e860699f878900b0edc2403613c234d4b32eda3cc9fa7036991a2a63c4a",
+  "imageId": "sha256:613c5454f914638dc2bfcab71c8630de0089f7ebff0a7239b54f34866c4b6051",
+  "capturedAt": "2026-12-20T02:50:52.703Z",
+  "versionResult": {
+    "stdout": "Python 3.12.14\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1192
+  },
+  "programResult": {
+    "stdout": "Chunk length: 11, content: Hello World\nChunk length: 10, content: Py3.8 Demo\nProcessed 2 chunks successfully.\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1142
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "db5b9bc0615934a07c76b2cab168621a3fd0ea8d9b1d32c6fb6b45a1cff210e9",
+  "recordSha256": "d19bd912a45e169d7c5ab79166aaa6f28bcab7a3446e653394f47ba4c034a281"
+}
