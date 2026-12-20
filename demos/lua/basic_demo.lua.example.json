@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/lua/basic_demo.lua",
+    "language": "lua",
+    "version": "5.5.1",
+    "versionArgv": [
+      "lua",
+      "-v"
+    ],
+    "argv": [
+      "lua",
+      "/src/basic_demo.lua"
+    ],
+    "files": [
+      {
+        "file": "demos/lua/basic_demo.lua",
+        "mount": "src/basic_demo.lua",
+        "sha256": "a5689b33db5396069ab76eb0eedb33831274b27b5aa4a979f88fb453edc789fb"
+      }
+    ],
+    "sourceSha256": "a5689b33db5396069ab76eb0eedb33831274b27b5aa4a979f88fb453edc789fb"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "759d93b8812ce9ac8b7b3a3a30340876b737893c",
+    "sourceDirty": false,
+    "toolSha": "846f8bfb6b427941847c520d91b03b5ecedb745d",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "docker.io/nickblah/lua@sha256:65b919a9f2ab2f3b9fb0c1b8866878b4263225fc8981fc30abd3141aa60abbf9",
+  "imageId": "sha256:94da66fb03d71d7e2462d32a2a07f69765ca5a402abad3dbb80e345f00b000b1",
+  "capturedAt": "2026-12-20T06:05:02.601Z",
+  "versionResult": {
+    "stdout": "Lua 5.5.1  Copyright (C) 1994-2026 Lua.org, PUC-Rio\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1082
+  },
+  "programResult": {
+    "stdout": "table=user:Ada\nclosure=12,15\nmodule=integer\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 878
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "fea83ea6df40f6fc8a202330c5d555b0587a91975653c7945dfbd3ad3fdddfdb",
+  "recordSha256": "2052d337a7116d645da115a4ba82df24ac0f9e56d855f4ecca14660b08239a87"
+}

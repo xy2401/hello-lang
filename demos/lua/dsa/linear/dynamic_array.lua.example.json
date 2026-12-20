@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/lua/dsa/linear/dynamic_array.lua",
+    "language": "lua",
+    "version": "5.5.1",
+    "versionArgv": [
+      "lua",
+      "-v"
+    ],
+    "argv": [
+      "lua",
+      "/src/dynamic_array.lua"
+    ],
+    "files": [
+      {
+        "file": "demos/lua/dsa/linear/dynamic_array.lua",
+        "mount": "src/dynamic_array.lua",
+        "sha256": "849d26d8a5adebf640f8912a45db9b09c13946ef1ac4ac5c9311370de6254167"
+      }
+    ],
+    "sourceSha256": "849d26d8a5adebf640f8912a45db9b09c13946ef1ac4ac5c9311370de6254167"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "759d93b8812ce9ac8b7b3a3a30340876b737893c",
+    "sourceDirty": false,
+    "toolSha": "846f8bfb6b427941847c520d91b03b5ecedb745d",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "docker.io/nickblah/lua@sha256:65b919a9f2ab2f3b9fb0c1b8866878b4263225fc8981fc30abd3141aa60abbf9",
+  "imageId": "sha256:94da66fb03d71d7e2462d32a2a07f69765ca5a402abad3dbb80e345f00b000b1",
+  "capturedAt": "2026-12-20T06:05:05.698Z",
+  "versionResult": {
+    "stdout": "Lua 5.5.1  Copyright (C) 1994-2026 Lua.org, PUC-Rio\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1082
+  },
+  "programResult": {
+    "stdout": "=== Lua Table as Dynamic Array ===\nLua Table len=2, elements=[10, 20]\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 856
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "07e32d391a860617305843eee9866e209602f0705161e8a4a3dde84742581168",
+  "recordSha256": "182d8cab12f9948a719b203a735192788fed258000903331328e184a72cd1d6b"
+}

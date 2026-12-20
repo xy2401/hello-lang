@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/lua/dsa/dp/knapsack.lua",
+    "language": "lua",
+    "version": "5.5.1",
+    "versionArgv": [
+      "lua",
+      "-v"
+    ],
+    "argv": [
+      "lua",
+      "/src/knapsack.lua"
+    ],
+    "files": [
+      {
+        "file": "demos/lua/dsa/dp/knapsack.lua",
+        "mount": "src/knapsack.lua",
+        "sha256": "d40493678725ef7e4d95e21f8ec2b48facf62b2b2de890b35c65ef1dc8a7471b"
+      }
+    ],
+    "sourceSha256": "d40493678725ef7e4d95e21f8ec2b48facf62b2b2de890b35c65ef1dc8a7471b"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "759d93b8812ce9ac8b7b3a3a30340876b737893c",
+    "sourceDirty": false,
+    "toolSha": "846f8bfb6b427941847c520d91b03b5ecedb745d",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "docker.io/nickblah/lua@sha256:65b919a9f2ab2f3b9fb0c1b8866878b4263225fc8981fc30abd3141aa60abbf9",
+  "imageId": "sha256:94da66fb03d71d7e2462d32a2a07f69765ca5a402abad3dbb80e345f00b000b1",
+  "capturedAt": "2026-12-20T06:05:07.539Z",
+  "versionResult": {
+    "stdout": "Lua 5.5.1  Copyright (C) 1994-2026 Lua.org, PUC-Rio\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1082
+  },
+  "programResult": {
+    "stdout": "=== Lua 0/1 Knapsack DP ===\nMax Knapsack Value for W=5: 7\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1035
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "684f34fdf259ec17257ee42f3a5388687fd29a357320f331ca5e46b0f59361b2",
+  "recordSha256": "4ef5147093d93a6dfab013a409f567170050c5db4b19657cbc0a1b6853c65aa8"
+}

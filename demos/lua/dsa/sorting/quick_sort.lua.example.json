@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/lua/dsa/sorting/quick_sort.lua",
+    "language": "lua",
+    "version": "5.5.1",
+    "versionArgv": [
+      "lua",
+      "-v"
+    ],
+    "argv": [
+      "lua",
+      "/src/quick_sort.lua"
+    ],
+    "files": [
+      {
+        "file": "demos/lua/dsa/sorting/quick_sort.lua",
+        "mount": "src/quick_sort.lua",
+        "sha256": "1e464b2ddcc75bd06c921d988929a873ec18e8d7eb72b4c869f943e98f0bdc43"
+      }
+    ],
+    "sourceSha256": "1e464b2ddcc75bd06c921d988929a873ec18e8d7eb72b4c869f943e98f0bdc43"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "759d93b8812ce9ac8b7b3a3a30340876b737893c",
+    "sourceDirty": false,
+    "toolSha": "846f8bfb6b427941847c520d91b03b5ecedb745d",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "docker.io/nickblah/lua@sha256:65b919a9f2ab2f3b9fb0c1b8866878b4263225fc8981fc30abd3141aa60abbf9",
+  "imageId": "sha256:94da66fb03d71d7e2462d32a2a07f69765ca5a402abad3dbb80e345f00b000b1",
+  "capturedAt": "2026-12-20T06:05:06.581Z",
+  "versionResult": {
+    "stdout": "Lua 5.5.1  Copyright (C) 1994-2026 Lua.org, PUC-Rio\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1082
+  },
+  "programResult": {
+    "stdout": "=== Lua In-Place QuickSort ===\nSorted: 11, 12, 22, 25, 64\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 935
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "9675934ed0e3f301830f398ce9ffc422ffef341379bc6418996092d5953afb32",
+  "recordSha256": "71f92114c0019dfad5a00fd35649a7faeb10f73da9c9dc4754e9de6eb41e3238"
+}
