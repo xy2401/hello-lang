@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/javascript/dsa/dp/knapsack.js",
+    "language": "javascript",
+    "version": "22",
+    "versionArgv": [
+      "node",
+      "-v"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "cp \"$1\" /tmp/demo.mjs && exec node /tmp/demo.mjs",
+      "example",
+      "/src/knapsack.js"
+    ],
+    "files": [
+      {
+        "file": "demos/javascript/dsa/dp/knapsack.js",
+        "mount": "src/knapsack.js",
+        "sha256": "837031ef43f7f8c26aaf29d188ad93ab182beae5571f52a827a558fe1911714e"
+      }
+    ],
+    "sourceSha256": "837031ef43f7f8c26aaf29d188ad93ab182beae5571f52a827a558fe1911714e"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "8cf830be9d74e9dc6635f14ffa5f1a4cb0169d3c",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "node@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32",
+  "imageId": "sha256:395425e54d98ebbd748d388685a0c2de151a30fa92fffc10ba30fa63f3db64d6",
+  "capturedAt": "2026-12-20T02:44:52.537Z",
+  "versionResult": {
+    "stdout": "v22.23.2\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1319
+  },
+  "programResult": {
+    "stdout": "=== JavaScript 0/1 Knapsack DP ===\nMax Knapsack Value for W=5: 7\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1187
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "3fdb775cb95a3da96f87b98357c7353fbafde1a36598e9b4a2fd9c7b08b805f4",
+  "recordSha256": "253d60c4a6bd3fb262963ca4346cb3d4a966e771556227dcc69ad42e4646f1cc"
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/js/node20_demo.js",
+    "language": "javascript",
+    "version": "20",
+    "versionArgv": [
+      "node",
+      "-v"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "cp \"$1\" /tmp/demo.mjs && exec node /tmp/demo.mjs",
+      "example",
+      "/src/node20_demo.js"
+    ],
+    "files": [
+      {
+        "file": "demos/js/node20_demo.js",
+        "mount": "src/node20_demo.js",
+        "sha256": "d9cc8cee1730b3a12025f0cefbe4f9fe30f3c0c39f1325b1ae7746e9b09151cf"
+      }
+    ],
+    "sourceSha256": "d9cc8cee1730b3a12025f0cefbe4f9fe30f3c0c39f1325b1ae7746e9b09151cf"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "8cf830be9d74e9dc6635f14ffa5f1a4cb0169d3c",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "node@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293",
+  "imageId": "sha256:11cedc39e663e7c5d5cb9cc77a461a0d2adc25537b94e6831a6108f09cb2001b",
+  "capturedAt": "2026-12-20T02:45:07.051Z",
+  "versionResult": {
+    "stdout": "v20.20.2\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1216
+  },
+  "programResult": {
+    "stdout": "Mock calls: 1\nURL host: example.com:8080\nPermission flag recognized: true\nRunning as SEA: false\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1142
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "143756a1fb7f401d1f79a45b6dd424adb3abc16b4dc50803fd6db01fe578041a",
+  "recordSha256": "907a2c8505d0a349c037a520c63f8a284c590a4a0a0dd957f926412dcb903269"
+}

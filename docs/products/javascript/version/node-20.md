@@ -7,7 +7,7 @@
 
 ## 🐳 容器运行环境 (Runtime Environment)
 
-在标准 Docker 镜像 `node:20-alpine` 中执行 `node -v` 查看运行时版本。
+下方记录来自 WSL 上的 Rootless Podman。`node -v` 给出该镜像的实际版本，程序结果另行采集和校验。
 
 <DockerOutput
   image="node:20-alpine"
@@ -57,15 +57,11 @@ ESM Loader 钩子移出主线程，在独立 Worker 线程中并行解析模块�
 ## 8. 🌐 Web Crypto API 完全兼容
 在全局完全实现了 W3C Web Crypto 规范（`crypto.subtle`），使前后端代码在密码学签名、哈希与密钥派生上无缝复用。
 
-```javascript
-// 关联源码: demos/js/node20_demo.js
-const nodeVer = process.version;
-console.log(`Node.js 20 LTS Runtime Version: ${nodeVer}`);
+## 运行示例
 
-// Ada 2.0 高性能 URL 解析器
-const myUrl = new URL("https://user:pass@example.com:8080/p/a/t/h?query=string#hash");
-console.log("Ada 2.0 Fast URL Hostname:", myUrl.hostname, "Port:", myUrl.port);
-```
+用 `node:test` 的 `mock.fn` 包装 URL 解析函数，核对调用次数和解析出的主机。程序还会区分运行时是否识别权限参数、当前进程是否来自 SEA 打包文件。
+
+<<< ../../../../demos/js/node20_demo.js
 
 <DockerOutput
   image="node:20-alpine"

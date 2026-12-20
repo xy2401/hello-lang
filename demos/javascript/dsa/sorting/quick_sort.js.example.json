@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/javascript/dsa/sorting/quick_sort.js",
+    "language": "javascript",
+    "version": "22",
+    "versionArgv": [
+      "node",
+      "-v"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "cp \"$1\" /tmp/demo.mjs && exec node /tmp/demo.mjs",
+      "example",
+      "/src/quick_sort.js"
+    ],
+    "files": [
+      {
+        "file": "demos/javascript/dsa/sorting/quick_sort.js",
+        "mount": "src/quick_sort.js",
+        "sha256": "34593682f28a53ee5356293d192b62f1bcd73688b194cc2f752b686ef4264204"
+      }
+    ],
+    "sourceSha256": "34593682f28a53ee5356293d192b62f1bcd73688b194cc2f752b686ef4264204"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "8cf830be9d74e9dc6635f14ffa5f1a4cb0169d3c",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "node@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32",
+  "imageId": "sha256:395425e54d98ebbd748d388685a0c2de151a30fa92fffc10ba30fa63f3db64d6",
+  "capturedAt": "2026-12-20T02:44:51.357Z",
+  "versionResult": {
+    "stdout": "v22.23.2\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1319
+  },
+  "programResult": {
+    "stdout": "=== JavaScript QuickSort ===\nSorted: [11,12,22,25,64]\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1158
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "3d5ef3f9c20a6778db9478527b4673eb896313ca77884eb142fff98276cd4e18",
+  "recordSha256": "c229e1663df7933fffe84f22212a88bc9ed8140ea4dbffe9cc3e6df419116ab0"
+}

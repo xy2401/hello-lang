@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/js/node18_env",
+    "language": "javascript",
+    "version": "18",
+    "versionArgv": [
+      "node",
+      "-v"
+    ],
+    "argv": null,
+    "files": [],
+    "sourceSha256": "59534d51222f533737c08aafce09a0fccbd29d379deeb073ecb000abedceac88"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "8cf830be9d74e9dc6635f14ffa5f1a4cb0169d3c",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "node@sha256:8d6421d663b4c28fd3ebc498332f249011d118945588d0a35cb9bc4b8ca09d9e",
+  "imageId": "sha256:ee77c6cd7c1886ecc802ad6cedef3a8ec1ea27d1fb96162bf03dd3710839b8da",
+  "capturedAt": "2026-12-20T02:45:02.508Z",
+  "versionResult": {
+    "stdout": "v18.20.8\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1132
+  },
+  "programResult": null,
+  "assertions": [
+    "runtime-version"
+  ],
+  "outputSha256": "71048fadbdffbe28ff6eec9999441095b04853fafdd0700ab115c118973e30d6",
+  "recordSha256": "6047308e353fe884dbb9118bd4b8432bf7abe3f1d6c47138ec20c26de0d65cae"
+}

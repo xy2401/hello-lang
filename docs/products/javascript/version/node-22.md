@@ -7,7 +7,7 @@
 
 ## 🐳 容器运行环境 (Runtime Environment)
 
-在标准 Docker 镜像 `node:22-alpine` 中执行控制台诊断指令 `node -v`：
+下方记录来自 WSL 上的 Rootless Podman。`node -v` 给出该镜像的实际版本，程序结果另行采集和校验。
 
 <DockerOutput
   image="node:22-alpine"
@@ -21,13 +21,13 @@
 
 ---
 
-## 2. ⚡ V8 12.4 引擎与 Maglev JIT 编译器默认开启
-集成了 V8 12.4 引擎，并**默认开启了 Maglev SSA 级别 mid-tier JIT 编译器**。针对极频繁调用的短方法与对象分配，运行性能大幅提升 20% ~ 30%。
+## 2. ⚡ V8 引擎与 Maglev
+程序通过 `process.versions.v8` 读取当前引擎版本。单凭版本号无法判断某个函数是否由 Maglev 编译，本例也没有测量 JIT 性能。
 
 ---
 
-## 3. 📦 同步 `require()` 加载 ESM 模块 (`--experimental-require-module`)
-消除了 JavaScript 社区多年来 CommonJS (CJS) 与 ECMAScript Modules (ESM) 的隔离壁垒！允许使用 `const mod = require('./module.mjs')` 直接同步加载无顶层 `await` 的 ESM 模块。
+## 3. 📦 同步加载 ES 模块
+本页使用 `createRequire` 同步导入没有顶层 `await` 的本地 `.mjs` 文件。用导出的函数计算平方，可以实际验证加载是否成功。
 
 ---
 
@@ -54,22 +54,11 @@
 ## 8. 🛡️ 默认更新到 OpenSSL 3.2
 支持最新的 TLS 加密扩展与算法，增强了对基于 HTTP/3 和 QUIC 底层数据包的处理能力。
 
-```javascript
-// 关联源码: demos/js/node22_demo.js
-const nodeVer = process.version;
-console.log(`Node.js 22 LTS Runtime Version: ${nodeVer}`);
+## 运行示例
 
-// 原生 WebSocket 客户端与 Object.groupBy
-console.log("Global WebSocket Client:", typeof globalThis.WebSocket === 'function' ? 'Native Available' : 'Supported');
+检查全局 `WebSocket` 类型，通过 `createRequire` 加载临时的本地 ES 模块，再核对 `Object.groupBy` 的两组元素个数。示例不建立 WebSocket 连接。
 
-const items = [
-    { name: "Server A", type: "prod" },
-    { name: "Server B", type: "dev" },
-    { name: "Server C", type: "prod" }
-];
-const grouped = Object.groupBy(items, item => item.type);
-console.log("Native Array Object.groupBy:", Object.keys(grouped));
-```
+<<< ../../../../demos/js/node22_demo.js
 
 <DockerOutput
   image="node:22-alpine"

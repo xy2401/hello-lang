@@ -7,7 +7,7 @@
 
 ## 🐳 容器运行环境 (Runtime Environment)
 
-在标准 Docker 镜像 `node:18-alpine` 中执行控制台诊断指令 `node -v`：
+下方记录来自 WSL 上的 Rootless Podman。`node -v` 给出该镜像的实际版本，程序结果另行采集和校验。
 
 <DockerOutput
   image="node:18-alpine"
@@ -17,7 +17,7 @@
 ---
 
 ## 1. 🌐 全局 `fetch` API 标准化支持 (Undici 引擎)
-彻底摆脱依赖第三方 `node-fetch` 或 `axios` 库的时代，内置底层高性能 HTTP/1.1 与 HTTP/2 客户端（基于 Undici），在全局作用域暴露 `fetch`, `Request`, `Response`, `Headers` 类。
+示例使用全局 `fetch` 获取 `Response`，随后从响应体读取数据。在容器断网时也可以用 `data:` 地址练习读取响应体。
 
 ---
 
@@ -54,24 +54,11 @@
 ## 8. 📄 原生 Blob & BroadcastChannel API
 在全局提供 W3C Blob 二进制数据载体，以及多 Context 通信 `BroadcastChannel` 接口。
 
-```javascript
-// 关联源码: demos/js/node18_demo.js
-const nodeVer = process.version;
-console.log(`Node.js 18 LTS Runtime Version: ${nodeVer}`);
+## 运行示例
 
-// 全局 Fetch 与 Web Streams
-console.log("Global fetch API:", typeof globalThis.fetch === 'function' ? 'Native Available' : 'Missing');
+用 `fetch` 读取进程内的 `data:` URL，依次消费 `ReadableStream` 的数据块并构造 `Blob`。核对状态码、字节数和解码后的文本。
 
-const stream = new ReadableStream({
-    start(controller) {
-        controller.enqueue("Stream Chunk 1");
-        controller.close();
-    }
-});
-
-const blob = new Blob(["Hello Node.js 18 Blob"], { type: "text/plain" });
-blob.text().then(text => console.log("Blob content:", text));
-```
+<<< ../../../../demos/js/node18_demo.js
 
 <DockerOutput
   image="node:18-alpine"

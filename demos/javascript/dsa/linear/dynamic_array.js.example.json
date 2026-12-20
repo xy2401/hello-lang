@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/javascript/dsa/linear/dynamic_array.js",
+    "language": "javascript",
+    "version": "22",
+    "versionArgv": [
+      "node",
+      "-v"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "cp \"$1\" /tmp/demo.mjs && exec node /tmp/demo.mjs",
+      "example",
+      "/src/dynamic_array.js"
+    ],
+    "files": [
+      {
+        "file": "demos/javascript/dsa/linear/dynamic_array.js",
+        "mount": "src/dynamic_array.js",
+        "sha256": "e63fc541889330f05bd2c808e4c5bcac2c83fdccdf98a11b08c1442a0106e7ca"
+      }
+    ],
+    "sourceSha256": "e63fc541889330f05bd2c808e4c5bcac2c83fdccdf98a11b08c1442a0106e7ca"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "8cf830be9d74e9dc6635f14ffa5f1a4cb0169d3c",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "node@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32",
+  "imageId": "sha256:395425e54d98ebbd748d388685a0c2de151a30fa92fffc10ba30fa63f3db64d6",
+  "capturedAt": "2026-12-20T02:44:47.763Z",
+  "versionResult": {
+    "stdout": "v22.23.2\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1319
+  },
+  "programResult": {
+    "stdout": "=== JavaScript Array & Deque Demo ===\nArray: [10,20]\nDeque: [\"front\",\"center\",\"back\"]\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1084
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "4bab5c8fee4d46d24f977a596dc249c77efb8a6b845edcf596d6095776d447f2",
+  "recordSha256": "bbe04f087ae7e6f12015f2435fcc60338491b094349da0ca337b296d7ef7196a"
+}
