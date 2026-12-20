@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/java/jdk8/OptionalDemo.java",
+    "language": "java",
+    "version": "8",
+    "versionArgv": [
+      "java",
+      "-version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "javac -encoding UTF-8 -d /tmp \"$1\" && shift && exec java -ea -cp /tmp \"$@\"",
+      "example",
+      "/src/OptionalDemo.java",
+      "OptionalDemo"
+    ],
+    "files": [
+      {
+        "file": "demos/java/jdk8/OptionalDemo.java",
+        "mount": "src/OptionalDemo.java",
+        "sha256": "b08e6e24cfe6ee7d5aa61fae23084d5b8285e07342deb6c56e110c2e8d3180d8"
+      }
+    ],
+    "sourceSha256": "b08e6e24cfe6ee7d5aa61fae23084d5b8285e07342deb6c56e110c2e8d3180d8"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "f6df415b1de89710e371306b322bde41be2b8336",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "sha256:2b17eb89b956297128dd661c795d7fa7b4e4552cd6a78d1b6ba98e0231caa8d4",
+  "imageId": "sha256:2b17eb89b956297128dd661c795d7fa7b4e4552cd6a78d1b6ba98e0231caa8d4",
+  "capturedAt": "2026-12-20T02:42:54.693Z",
+  "versionResult": {
+    "stdout": "",
+    "stderr": "openjdk version \"1.8.0_492\"\nOpenJDK Runtime Environment (Temurin)(build 1.8.0_492-b09)\nOpenJDK 64-Bit Server VM (Temurin)(build 25.492-b09, mixed mode)\n",
+    "exitCode": 0,
+    "timeMs": 1168
+  },
+  "programResult": {
+    "stdout": "Optional Processed Name: DEFAULT_GUEST\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1362
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "c14d5257aca299a766081c5af34d7c7ecf72dd5aa9ea51fd7bd0e72ac51b56de",
+  "recordSha256": "cd14615fa39453c91e2446506ffbda925e3c995ba4b6a8a6f18cd415cb67161c"
+}

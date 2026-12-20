@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/java/jdk11/ZGCDemo.java",
+    "language": "java",
+    "version": "11",
+    "versionArgv": [
+      "java",
+      "-version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "javac -encoding UTF-8 -d /tmp \"$1\" && shift && exec java -ea -cp /tmp \"$@\"",
+      "example",
+      "/src/ZGCDemo.java",
+      "-XX:+UnlockExperimentalVMOptions",
+      "-XX:+UseZGC",
+      "-Xmx128m",
+      "ZGCDemo"
+    ],
+    "files": [
+      {
+        "file": "demos/java/jdk11/ZGCDemo.java",
+        "mount": "src/ZGCDemo.java",
+        "sha256": "ca7306085f5e7d640bf3f01f581268f2f28cdcca683769343845babf8a557a39"
+      }
+    ],
+    "sourceSha256": "ca7306085f5e7d640bf3f01f581268f2f28cdcca683769343845babf8a557a39"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "f6df415b1de89710e371306b322bde41be2b8336",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "sha256:df3513875bcdbd414416b46dcc519631804fb0dc0f3c518c86463d11b3d1e99f",
+  "imageId": "sha256:df3513875bcdbd414416b46dcc519631804fb0dc0f3c518c86463d11b3d1e99f",
+  "capturedAt": "2026-12-20T02:43:11.207Z",
+  "versionResult": {
+    "stdout": "",
+    "stderr": "openjdk version \"11.0.31\" 2026-04-21\nOpenJDK Runtime Environment Temurin-11.0.31+11 (build 11.0.31+11)\nOpenJDK 64-Bit Server VM Temurin-11.0.31+11 (build 11.0.31+11, mixed mode)\n",
+    "exitCode": 0,
+    "timeMs": 1238
+  },
+  "programResult": {
+    "stdout": "UseZGC: true\nCollectors: ZGC\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1560
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "3e3d5888c72046f16fbe7a29028065c4fd187790a352b11cacca270ed33c0b54",
+  "recordSha256": "9f3a065306984e853a96dffe2878b736ad5e780ec833a617a1745d9583ad2d42"
+}

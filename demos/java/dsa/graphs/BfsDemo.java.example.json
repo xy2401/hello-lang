@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/java/dsa/graphs/BfsDemo.java",
+    "language": "java",
+    "version": "21",
+    "versionArgv": [
+      "java",
+      "-version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "javac -encoding UTF-8 -d /tmp \"$1\" && shift && exec java -ea -cp /tmp \"$@\"",
+      "example",
+      "/src/BfsDemo.java",
+      "BfsDemo"
+    ],
+    "files": [
+      {
+        "file": "demos/java/dsa/graphs/BfsDemo.java",
+        "mount": "src/BfsDemo.java",
+        "sha256": "175f9e83fc6bcca6bfdbd3947310891dc4ee77fccb3f22605b7f0f307e92c8a8"
+      }
+    ],
+    "sourceSha256": "175f9e83fc6bcca6bfdbd3947310891dc4ee77fccb3f22605b7f0f307e92c8a8"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "f6df415b1de89710e371306b322bde41be2b8336",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "sha256:bb2e934edbca005af2a83c2d19ace1febdf6115031bee8f99f12eb3ad6ef2455",
+  "imageId": "sha256:bb2e934edbca005af2a83c2d19ace1febdf6115031bee8f99f12eb3ad6ef2455",
+  "capturedAt": "2026-12-20T02:42:33.187Z",
+  "versionResult": {
+    "stdout": "",
+    "stderr": "openjdk version \"21.0.11\" 2026-04-21 LTS\nOpenJDK Runtime Environment Temurin-21.0.11+10 (build 21.0.11+10-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.11+10 (build 21.0.11+10-LTS, mixed mode, sharing)\n",
+    "exitCode": 0,
+    "timeMs": 1194
+  },
+  "programResult": {
+    "stdout": "=== Java Graph BFS Traversal ===\nBFS Traversal Order: [0, 1, 2, 3, 4]\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1490
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "a504623a505d590084e58b3f2820fff22865ee5083649b0f68ec6258e927cb26",
+  "recordSha256": "a98f8d85ae53a04095a52fb55dae5e54ce2214f0d93161a2ca9f55264a071be8"
+}

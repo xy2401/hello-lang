@@ -26,26 +26,7 @@ Lambda 表达式允许将代码块作为参数传递，把函数作为一等公�
 - **语法**: `(parameters) -> expression` 或 `(parameters) -> { statements; }`
 - **函数式接口**: 标注 `@FunctionalInterface` 的接口（有且仅有一个抽象方法）。标准库在 `java.util.function` 集中提供（`Function`, `Predicate`, `Consumer`, `Supplier`）。
 
-```java
-@FunctionalInterface
-interface MathOperation {
-    int operate(int a, int b);
-}
-
-public class JEP126_Lambda {
-    public static void main(String[] args) {
-        MathOperation add = (a, b) -> a + b;
-        System.out.println("Lambda Math Operation (10 + 5) = " + add.operate(10, 5));
-
-        List<String> names = Arrays.asList("Alice", "Bob", "Alex");
-        List<String> result = names.stream()
-                .filter(name -> name.startsWith("A"))
-                .map(String::toUpperCase)
-                .collect(Collectors.toList());
-        System.out.println("Filtered names starting with A: " + result);
-    }
-}
-```
+<<< ../../../../demos/java/jdk8/JEP126_Lambda.java
 
 <DockerOutput
   image="eclipse-temurin:8-jdk-alpine"
@@ -55,15 +36,9 @@ public class JEP126_Lambda {
 ---
 
 ### JEP 126 (规范扩展): Method References (方法引用)
-提供比 Lambda 更紧凑的调用语法：静态引用 `Integer::parseInt`、实例引用 `String::toUpperCase`、构造器引用 `ArrayList::new`。
+`String::substring` 引用实例方法。调用 `sub.apply("HelloWorld", 5)` 时，第一个参数提供接收对象，第二个参数传给 `substring`。排序时的 `String::compareToIgnoreCase` 也使用相同的绑定方式。
 
-```java
-BiFunction<String, Integer, String> sub = String::substring;
-System.out.println("Static Method Ref: " + sub.apply("HelloWorld", 5));
-
-List<String> names = Arrays.asList("charlie", "alice", "bob");
-names.sort(String::compareToIgnoreCase);
-```
+<<< ../../../../demos/java/jdk8/MethodReferenceDemo.java
 
 <DockerOutput
   image="eclipse-temurin:8-jdk-alpine"
@@ -75,12 +50,7 @@ names.sort(String::compareToIgnoreCase);
 ### JEP 126 (规范扩展): Default & Static Interface Methods (接口默认与静态方法)
 在 Interface 中使用 `default` 和 `static` 关键字，解决为类库接口扩展新方法时破坏已有实现类兼容性的难题。
 
-```java
-interface Vehicle {
-    default String getBrand() { return "Generic Vehicle"; }
-    static int getWheelCount() { return 4; }
-}
-```
+<<< ../../../../demos/java/jdk8/DefaultMethodsDemo.java
 
 <DockerOutput
   image="eclipse-temurin:8-jdk-alpine"
@@ -94,13 +64,7 @@ interface Vehicle {
 ### JEP 107 & JEP 109: Bulk Data Operations (Stream API)
 位于 `java.util.stream` 包，提供对集合数据进行声明式、函数式管道处理的能力，支持 `filter`, `map`, `reduce`, `collect` 及并行流 `parallelStream()`。
 
-```java
-List<Integer> numbers = Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9, 10);
-int sumOfSquares = numbers.parallelStream()
-        .filter(n -> n % 2 == 0)
-        .mapToInt(n -> n * n)
-        .sum();
-```
+<<< ../../../../demos/java/jdk8/JEP107_Streams.java
 
 <DockerOutput
   image="eclipse-temurin:8-jdk-alpine"
@@ -112,12 +76,7 @@ int sumOfSquares = numbers.parallelStream()
 ### JEP 109 (规范扩展): `java.util.Optional<T>` 防空指针容器
 优雅解决 NPE (NullPointerException)，提供 `ofNullable()`, `map()`, `orElse()` 链式防护。
 
-```java
-String username = null;
-String name = Optional.ofNullable(username)
-        .map(String::toUpperCase)
-        .orElse("DEFAULT_GUEST");
-```
+<<< ../../../../demos/java/jdk8/OptionalDemo.java
 
 <DockerOutput
   image="eclipse-temurin:8-jdk-alpine"
@@ -129,7 +88,9 @@ String name = Optional.ofNullable(username)
 ## 3. 🧠 JVM 内存：移除 PermGen，引入 Metaspace
 
 ### JEP 122: Remove the Permanent Generation (PermGen 废除)
-彻底废除了堆内永久代，代之以存在于**本地内存 (Native Memory)** 中的 **元空间 (Metaspace)**。消除了 `OutOfMemoryError: PermGen space` 报错。
+JDK 8 将类元数据移到本地内存中的元空间。示例从 `MemoryPoolMXBean` 读取使用量、已提交容量和上限。`undefined` 表示接口没有给出明确的上限，实际分配仍受可用内存约束。
+
+<<< ../../../../demos/java/jdk8/JEP122_Metaspace.java
 
 <DockerOutput
   image="eclipse-temurin:8-jdk-alpine"
@@ -141,7 +102,9 @@ String name = Optional.ofNullable(username)
 ## 4. ⚡ 核心数据结构与高并发性能优化 (HashMap Treeification & Concurrency)
 
 ### JEP 180: Handle Frequent HashMap Collisions with Balanced Trees (红黑树树化)
-当同一个哈希桶内冲突链表长度超过阈值 `TREEIFY_THRESHOLD = 8` 且数组容量 $\ge 64$ 时，链表自动转为**红黑树**，检索复杂度从 $O(n) \to O(\log n)$。
+示例以 64 为初始容量，插入 32 个哈希值相同且可比较的键，再使用新建的等值键查找全部元素。观察查找结果之和和节点类名。`HashMap$TreeNode` 是本次 JDK 实现的细节，`Map` 接口并不保证节点类型。
+
+<<< ../../../../demos/java/jdk8/JEP180_HashMapTree.java
 
 <DockerOutput
   image="eclipse-temurin:8-jdk-alpine"
@@ -151,7 +114,9 @@ String name = Optional.ofNullable(username)
 ---
 
 ### JEP 155: Concurrency Updates (`CompletableFuture` & `LongAdder` & `StampedLock`)
-提供 `CompletableFuture<T>` 响应式编排、高并发计数 `LongAdder` 以及乐观读锁 `StampedLock`。
+四个异步任务各自累加 1000 次。`allOf` 等待全部任务结束，随后读取 `LongAdder` 的和。再比较同一个乐观读戳在加写锁前后能否通过 `validate`。
+
+<<< ../../../../demos/java/jdk8/JEP155_CompletableFuture.java
 
 <DockerOutput
   image="eclipse-temurin:8-jdk-alpine"
@@ -163,7 +128,9 @@ String name = Optional.ofNullable(username)
 ## 5. 📅 全新日期与时间 API (JSR-310 Date & Time)
 
 ### JEP 150: Date and Time API (JSR 310)
-引入不可变且线程安全的 `LocalDate`, `LocalTime`, `LocalDateTime`, `ZonedDateTime`, `Instant`, `Period`, `Duration`, `DateTimeFormatter`。
+将闰日的一个 UTC 时刻转换到东京时区，观察本地日期如何跨入次日。`Period.between` 使用两个本地日期计算年月日差。
+
+<<< ../../../../demos/java/jdk8/JEP150_DateTime.java
 
 <DockerOutput
   image="eclipse-temurin:8-jdk-alpine"
@@ -175,7 +142,9 @@ String name = Optional.ofNullable(username)
 ## 6. 📜 脚本引擎与标准 Base64 API (Nashorn & Base64)
 
 ### JEP 174: Nashorn JavaScript Engine
-基于 `invokedynamic` 的高性能 JS 引擎及 `jjs` 命令行工具。
+这里由 JDK 8 的脚本引擎执行 `factor * 7`，其中 `factor` 从 Java 传入。如果镜像缺少 Nashorn，程序会直接失败。
+
+<<< ../../../../demos/java/jdk8/JEP174_Nashorn.java
 
 <DockerOutput
   image="eclipse-temurin:8-jdk-alpine"
@@ -187,9 +156,7 @@ String name = Optional.ofNullable(username)
 ### JEP 135: Base64 Encoding & Decoding API
 内置官方标准 `java.util.Base64`。
 
-```java
-String encoded = Base64.getEncoder().encodeToString("Hello Java 8 Base64".getBytes());
-```
+<<< ../../../../demos/java/jdk8/JEP135_Base64.java
 
 <DockerOutput
   image="eclipse-temurin:8-jdk-alpine"

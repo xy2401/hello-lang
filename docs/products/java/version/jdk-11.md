@@ -23,10 +23,7 @@
 ### JEP 323: Local-Variable Syntax for Lambda Parameters
 允许在 Lambda 表达式参数列表中声明 `var` 关键字，使得开发者能够为 Lambda 参数添加属性注解（如 `@Deprecated var a`）。
 
-```java
-BiFunction<String, String, String> concat = (@Deprecated var a, var b) -> a + " " + b;
-System.out.println(concat.apply("Hello", "JDK 11"));
-```
+<<< ../../../../demos/java/jdk11/JEP323_VarLambda.java
 
 <DockerOutput
   image="eclipse-temurin:11-jdk-alpine"
@@ -36,15 +33,9 @@ System.out.println(concat.apply("Hello", "JDK 11"));
 ---
 
 ### JEP 330: Launch Single-File Source-Code Programs
-允许直接通过 `java SingleFileApp.java` 命令编译并运行单个 Java 源文件，免去显式执行 `javac` 的繁琐过程。
+运行 `java SingleFileApp.java 10 20 30` 即可启动单文件源码。示例从 `args` 读取三个整数并求和。
 
-```java
-public class SingleFileApp {
-    public static void main(String[] args) {
-        System.out.println("Running directly without manual javac!");
-    }
-}
-```
+<<< ../../../../demos/java/jdk11/SingleFileApp.java
 
 <DockerOutput
   image="eclipse-temurin:11-jdk-alpine"
@@ -69,18 +60,9 @@ public class SingleFileApp {
 />
 
 ### JEP 321: HTTP Client (Standard)
-在 `java.net.http` 包中引入全新的标准化 HTTP Client，原生支持 HTTP/1.1、HTTP/2 以及 WebSocket，全面取代老旧阻塞的 `HttpURLConnection`。
+`HttpClient.sendAsync` 在容器内向临时启动的 `HttpServer` 发起请求。服务只监听 `127.0.0.1` 上的临时端口，返回请求方法和路径。示例核对 HTTP/1.1、状态码和响应体，全程不需要外网。
 
-```java
-HttpClient client = HttpClient.newBuilder()
-        .version(HttpClient.Version.HTTP_2)
-        .build();
-
-HttpRequest request = HttpRequest.newBuilder()
-        .uri(URI.create("https://httpbin.org/get"))
-        .GET()
-        .build();
-```
+<<< ../../../../demos/java/jdk11/JEP321_HttpClient.java
 
 <DockerOutput
   image="eclipse-temurin:11-jdk-alpine"
@@ -92,7 +74,9 @@ HttpRequest request = HttpRequest.newBuilder()
 ## 3. 🧠 垃圾回收与 JVM 性能剖析 (GC & Diagnostics)
 
 ### JEP 333: ZGC: A Scalable Low-Latency Garbage Collector (Experimental)
-引入大堆亚毫秒级停顿垃圾回收器 ZGC（Z Garbage Collector），可在TB级堆内存下保证最大 GC 暂停时间不超过 10ms。
+JDK 11 中的 ZGC 是实验功能。采集器使用 `-XX:+UnlockExperimentalVMOptions -XX:+UseZGC -Xmx128m` 启动程序，通过管理接口读取实际开关和收集器名称。这个示例只验证配置，未测量停顿时间。
+
+<<< ../../../../demos/java/jdk11/ZGCDemo.java
 
 <DockerOutput
   image="eclipse-temurin:11-jdk-alpine"
@@ -129,7 +113,7 @@ HttpRequest request = HttpRequest.newBuilder()
 | **JEP 330** | Launch Single-File Source-Code Programs | **正式版** | 单文件源程序免编译直接运行 (`java App.java`) |
 | **JEP 331** | Low-Overhead Heap Profiling | **正式版** | JVMTI 低开销堆内存分析与采样 API |
 | **JEP 332** | Transport Layer Security (TLS) 1.3 | **正式版** | 支持安全传输层协议 TLS 1.3 |
-| **JEP 333** | ZGC: A Scalable Low-Latency Garbage Collector | Experimental | ZGC 亚毫秒级低延迟垃圾回收器 |
+| **JEP 333** | ZGC: A Scalable Low-Latency Garbage Collector | Experimental | ZGC 低停顿垃圾收集器 |
 | **JEP 335** | Deprecate the Nashorn JavaScript Engine | Deprecated | 废弃 Nashorn JavaScript 脚本引擎 |
 | **JEP 336** | Deprecate the Pack200 Tools and API | Deprecated | 废弃 Pack200 压缩工具与 API |
 

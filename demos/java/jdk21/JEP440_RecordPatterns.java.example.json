@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/java/jdk21/JEP440_RecordPatterns.java",
+    "language": "java",
+    "version": "21",
+    "versionArgv": [
+      "java",
+      "-version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "javac -encoding UTF-8 -d /tmp \"$1\" && shift && exec java -ea -cp /tmp \"$@\"",
+      "example",
+      "/src/JEP440_RecordPatterns.java",
+      "JEP440_RecordPatterns"
+    ],
+    "files": [
+      {
+        "file": "demos/java/jdk21/JEP440_RecordPatterns.java",
+        "mount": "src/JEP440_RecordPatterns.java",
+        "sha256": "8f24023c03be573109b9371f10cde61ffd33a0342d093dd2574093b0cd84c9dd"
+      }
+    ],
+    "sourceSha256": "8f24023c03be573109b9371f10cde61ffd33a0342d093dd2574093b0cd84c9dd"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "f6df415b1de89710e371306b322bde41be2b8336",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "sha256:bb2e934edbca005af2a83c2d19ace1febdf6115031bee8f99f12eb3ad6ef2455",
+  "imageId": "sha256:bb2e934edbca005af2a83c2d19ace1febdf6115031bee8f99f12eb3ad6ef2455",
+  "capturedAt": "2026-12-20T02:42:42.199Z",
+  "versionResult": {
+    "stdout": "",
+    "stderr": "openjdk version \"21.0.11\" 2026-04-21 LTS\nOpenJDK Runtime Environment Temurin-21.0.11+10 (build 21.0.11+10-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.11+10 (build 21.0.11+10-LTS, mixed mode, sharing)\n",
+    "exitCode": 0,
+    "timeMs": 1194
+  },
+  "programResult": {
+    "stdout": "Deconstructed Record Pattern:\nRectangle TopLeft(0,0), BottomRight(100,200)\nCalculated Area = 20000\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1488
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "f0ca85b4ed4bfdd898b4f872734ad64c5433c5d1799b542fc3cf2bcd2d5f399d",
+  "recordSha256": "9d1f65c205ee0461789ab7b85101557baaa915da2a997c2b8d0d68134095a3fe"
+}

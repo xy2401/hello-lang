@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/java/jdk25/JEP506_ScopedValues.java",
+    "language": "java",
+    "version": "25",
+    "versionArgv": [
+      "java",
+      "-version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "javac -encoding UTF-8 -d /tmp \"$1\" && shift && exec java -ea -cp /tmp \"$@\"",
+      "example",
+      "/src/JEP506_ScopedValues.java",
+      "JEP506_ScopedValues"
+    ],
+    "files": [
+      {
+        "file": "demos/java/jdk25/JEP506_ScopedValues.java",
+        "mount": "src/JEP506_ScopedValues.java",
+        "sha256": "57674803286a0b6086cddba94b861a0a4c9853720b4c0c9727339ad38c3f15a6"
+      }
+    ],
+    "sourceSha256": "57674803286a0b6086cddba94b861a0a4c9853720b4c0c9727339ad38c3f15a6"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "f6df415b1de89710e371306b322bde41be2b8336",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "sha256:aa91617aa5d8ac083b3ee03418dda0e9aa68770fa0c2800347401cd9bd109b8c",
+  "imageId": "sha256:aa91617aa5d8ac083b3ee03418dda0e9aa68770fa0c2800347401cd9bd109b8c",
+  "capturedAt": "2026-12-20T02:43:30.770Z",
+  "versionResult": {
+    "stdout": "",
+    "stderr": "openjdk version \"25.0.3\" 2026-04-21 LTS\nOpenJDK Runtime Environment Temurin-25.0.3+9 (build 25.0.3+9-LTS)\nOpenJDK 64-Bit Server VM Temurin-25.0.3+9 (build 25.0.3+9-LTS, mixed mode, sharing)\n",
+    "exitCode": 0,
+    "timeMs": 1099
+  },
+  "programResult": {
+    "stdout": "Outer: Alice\nInner: Bob\nRestored: Alice\nBound after scope: false\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1410
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "7d7d2de4476a57470c3460f6d11b5fffe4aac47e9131be45f1abfbac1491d71c",
+  "recordSha256": "6fc8dc049a00ac7e07e2ac234999f49ddf4dd675a39b7de72f840ff93baed296"
+}

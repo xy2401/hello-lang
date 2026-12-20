@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/java/jdk8/JEP174_Nashorn.java",
+    "language": "java",
+    "version": "8",
+    "versionArgv": [
+      "java",
+      "-version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "javac -encoding UTF-8 -d /tmp \"$1\" && shift && exec java -ea -cp /tmp \"$@\"",
+      "example",
+      "/src/JEP174_Nashorn.java",
+      "JEP174_Nashorn"
+    ],
+    "files": [
+      {
+        "file": "demos/java/jdk8/JEP174_Nashorn.java",
+        "mount": "src/JEP174_Nashorn.java",
+        "sha256": "00da02c011a98cf2a771d1d5462570774396f8a60089ac9c3edb4279d8827672"
+      }
+    ],
+    "sourceSha256": "00da02c011a98cf2a771d1d5462570774396f8a60089ac9c3edb4279d8827672"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "f6df415b1de89710e371306b322bde41be2b8336",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "sha256:2b17eb89b956297128dd661c795d7fa7b4e4552cd6a78d1b6ba98e0231caa8d4",
+  "imageId": "sha256:2b17eb89b956297128dd661c795d7fa7b4e4552cd6a78d1b6ba98e0231caa8d4",
+  "capturedAt": "2026-12-20T02:43:01.504Z",
+  "versionResult": {
+    "stdout": "",
+    "stderr": "openjdk version \"1.8.0_492\"\nOpenJDK Runtime Environment (Temurin)(build 1.8.0_492-b09)\nOpenJDK 64-Bit Server VM (Temurin)(build 25.492-b09, mixed mode)\n",
+    "exitCode": 0,
+    "timeMs": 1168
+  },
+  "programResult": {
+    "stdout": "Engine: Oracle Nashorn\nJS result: 42\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1486
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "d8658018fa3cb04bd523a187ac4625eb761ab216e17cb322d689690c44e8add8",
+  "recordSha256": "23f231549c1af1ad273234443271e59e235e9679fe0b214a84f2461f73f4f064"
+}

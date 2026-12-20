@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/java/jdk11/JEP321_HttpClient.java",
+    "language": "java",
+    "version": "11",
+    "versionArgv": [
+      "java",
+      "-version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "javac -encoding UTF-8 -d /tmp \"$1\" && shift && exec java -ea -cp /tmp \"$@\"",
+      "example",
+      "/src/JEP321_HttpClient.java",
+      "JEP321_HttpClient"
+    ],
+    "files": [
+      {
+        "file": "demos/java/jdk11/JEP321_HttpClient.java",
+        "mount": "src/JEP321_HttpClient.java",
+        "sha256": "6b2030d74e10a9b43935a3bd725d4c2505f9370acc53de3d60a3d9060e0fa46d"
+      }
+    ],
+    "sourceSha256": "6b2030d74e10a9b43935a3bd725d4c2505f9370acc53de3d60a3d9060e0fa46d"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "f6df415b1de89710e371306b322bde41be2b8336",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "sha256:df3513875bcdbd414416b46dcc519631804fb0dc0f3c518c86463d11b3d1e99f",
+  "imageId": "sha256:df3513875bcdbd414416b46dcc519631804fb0dc0f3c518c86463d11b3d1e99f",
+  "capturedAt": "2026-12-20T02:43:08.127Z",
+  "versionResult": {
+    "stdout": "",
+    "stderr": "openjdk version \"11.0.31\" 2026-04-21\nOpenJDK Runtime Environment Temurin-11.0.31+11 (build 11.0.31+11)\nOpenJDK 64-Bit Server VM Temurin-11.0.31+11 (build 11.0.31+11, mixed mode)\n",
+    "exitCode": 0,
+    "timeMs": 1238
+  },
+  "programResult": {
+    "stdout": "Protocol: HTTP_1_1\nStatus: 200\nBody: GET /hello\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1639
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "da0bc098283fe753f4a681b26f3d8f64ea7732dec859ae96c5722fc8bcf05c3c",
+  "recordSha256": "6acc297d5adf0bb69ddaf66277569ccb32291f323a8c75465c193d5f68317714"
+}

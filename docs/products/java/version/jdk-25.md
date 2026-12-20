@@ -23,12 +23,7 @@
 ### JEP 512: Compact Source Files and Instance Main Methods
 彻底简化了 Java 程序入口点，允许直接编写隐式类和实例 `main` 方法，免去繁琐的 `public static void main(String[] args)` 模板代码。
 
-```java
-void main() {
-    System.out.println("JDK 25 Instance Main Method:");
-    System.out.println("void main() executed directly without public static void main!");
-}
-```
+<<< ../../../../demos/java/jdk25/JEP512_InstanceMain.java
 
 <DockerOutput
   image="eclipse-temurin:25-jdk-alpine"
@@ -40,15 +35,7 @@ void main() {
 ### JEP 513: Flexible Constructor Bodies (灵活的构造函数体)
 允许在构造函数中 `super(...)` 或 `this(...)` 调用**之前**执行预校验或准备语句（前提是不引用未初始化的 `this` 实例）。
 
-```java
-public class JEP513_FlexibleConstructor extends ParentClass {
-    JEP513_FlexibleConstructor(int input) {
-        // 在 super() 之前允许执行参数校验与计算
-        int validated = Math.max(1, input);
-        super(validated);
-    }
-}
-```
+<<< ../../../../demos/java/jdk25/JEP513_FlexibleConstructor.java
 
 <DockerOutput
   image="eclipse-temurin:25-jdk-alpine"
@@ -58,17 +45,9 @@ public class JEP513_FlexibleConstructor extends ParentClass {
 ---
 
 ### JEP 507: Primitive Types in Patterns, instanceof, and switch
-将解构模式匹配拓展至所有基本数据类型（`int`, `double`, `boolean` 等），消除了类型包装的限制。
+这是 JDK 25 的预览特性。编译需要 `--enable-preview --release 25`，运行也要传入 `--enable-preview`。值 42 能无损表示为 `byte`，会先匹配第一个分支。
 
-```java
-int val = 42;
-String result = switch (val) {
-    case byte b -> "byte " + b;
-    case int i when i > 10 -> "large int " + i;
-    case int i -> "small int " + i;
-    default -> "other";
-};
-```
+<<< ../../../../demos/java/jdk25/JEP507_PrimitivePatterns.java
 
 <DockerOutput
   image="eclipse-temurin:25-jdk-alpine"
@@ -80,11 +59,9 @@ String result = switch (val) {
 ## 2. ⚡ 协程与高并发演进 (Project Loom & Scoped Values)
 
 ### JEP 506: Scoped Values (作用域值)
-提供比 `ThreadLocal` 更轻量、不可变且在虚拟线程（Virtual Threads）树状结构间高效共享上下文的机制。
+`ScopedValue.where` 在指定的调用范围内绑定值。观察内层绑定如何暂时覆盖外层的用户名，返回时外层值如何恢复，以及最外层调用结束后 `isBound()` 的结果。
 
-```java
-ScopedValue<UserContext> USER = ScopedValue.newInstance();
-```
+<<< ../../../../demos/java/jdk25/JEP506_ScopedValues.java
 
 <DockerOutput
   image="eclipse-temurin:25-jdk-alpine"
@@ -101,7 +78,9 @@ ScopedValue<UserContext> USER = ScopedValue.newInstance();
 ## 3. 🧠 内存与 GC（Compact Headers、Shenandoah）
 
 ### JEP 519: Compact Object Headers (紧凑对象头)
-在 64 位 HotSpot JVM 中将对象头大小从 128 位（16 字节）压缩降至 **64 位（8 字节）**，直接降低 10% ~ 20% 的 JVM 堆内存开销！
+用 `-XX:+UseCompactObjectHeaders` 启动 HotSpot 后，示例检查开关值和参数来源。要估算节省了多少内存，还需要相同负载下的对象布局与堆占用对照数据。
+
+<<< ../../../../demos/java/jdk25/JEP519_CompactObjectHeaders.java
 
 <DockerOutput
   image="eclipse-temurin:25-jdk-alpine"
@@ -111,7 +90,9 @@ ScopedValue<UserContext> USER = ScopedValue.newInstance();
 ---
 
 ### JEP 521: Generational Shenandoah (分代 Shenandoah GC)
-为 Shenandoah 垃圾回收器引入年轻代与老年代分代回收机制，在维持亚毫秒级低停顿的同时提升 50% 以上的高吞吐量。
+示例通过 `-XX:+UseShenandoahGC -XX:ShenandoahGCMode=generational` 选择分代模式，并读取运行时的模式、收集器名称和启用状态。此处没有开展吞吐量基准测试。
+
+<<< ../../../../demos/java/jdk25/JEP521_GenerationalShenandoah.java
 
 <DockerOutput
   image="eclipse-temurin:25-jdk-alpine"

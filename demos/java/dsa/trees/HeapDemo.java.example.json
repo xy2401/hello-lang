@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/java/dsa/trees/HeapDemo.java",
+    "language": "java",
+    "version": "21",
+    "versionArgv": [
+      "java",
+      "-version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "javac -encoding UTF-8 -d /tmp \"$1\" && shift && exec java -ea -cp /tmp \"$@\"",
+      "example",
+      "/src/HeapDemo.java",
+      "HeapDemo"
+    ],
+    "files": [
+      {
+        "file": "demos/java/dsa/trees/HeapDemo.java",
+        "mount": "src/HeapDemo.java",
+        "sha256": "87bf7e07ee372626fbfeff8c655d05be5c76ce3a926944357d9fb14000ff9b23"
+      }
+    ],
+    "sourceSha256": "87bf7e07ee372626fbfeff8c655d05be5c76ce3a926944357d9fb14000ff9b23"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "f6df415b1de89710e371306b322bde41be2b8336",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "sha256:bb2e934edbca005af2a83c2d19ace1febdf6115031bee8f99f12eb3ad6ef2455",
+  "imageId": "sha256:bb2e934edbca005af2a83c2d19ace1febdf6115031bee8f99f12eb3ad6ef2455",
+  "capturedAt": "2026-12-20T02:42:30.184Z",
+  "versionResult": {
+    "stdout": "",
+    "stderr": "openjdk version \"21.0.11\" 2026-04-21 LTS\nOpenJDK Runtime Environment Temurin-21.0.11+10 (build 21.0.11+10-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.11+10 (build 21.0.11+10-LTS, mixed mode, sharing)\n",
+    "exitCode": 0,
+    "timeMs": 1194
+  },
+  "programResult": {
+    "stdout": "=== Java PriorityQueue (Min Heap) ===\nExtracted: [15, 30, 50]\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1507
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "abb21ed80d729d7a5bfc5a945d3ad16a9e40853af46372e2149330146b2d42fd",
+  "recordSha256": "e4c1e0d1d89508ae2fb02a6595e2e1dfa88445c7107bdf4875398761a39fedac"
+}

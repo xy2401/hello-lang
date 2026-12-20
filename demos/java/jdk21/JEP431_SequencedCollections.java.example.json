@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/java/jdk21/JEP431_SequencedCollections.java",
+    "language": "java",
+    "version": "21",
+    "versionArgv": [
+      "java",
+      "-version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "javac -encoding UTF-8 -d /tmp \"$1\" && shift && exec java -ea -cp /tmp \"$@\"",
+      "example",
+      "/src/JEP431_SequencedCollections.java",
+      "JEP431_SequencedCollections"
+    ],
+    "files": [
+      {
+        "file": "demos/java/jdk21/JEP431_SequencedCollections.java",
+        "mount": "src/JEP431_SequencedCollections.java",
+        "sha256": "9a4300bd80c81e05a3b1acffe56fbfc498fcc1be01c4ed746c6995d8675052cf"
+      }
+    ],
+    "sourceSha256": "9a4300bd80c81e05a3b1acffe56fbfc498fcc1be01c4ed746c6995d8675052cf"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "f6df415b1de89710e371306b322bde41be2b8336",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "sha256:bb2e934edbca005af2a83c2d19ace1febdf6115031bee8f99f12eb3ad6ef2455",
+  "imageId": "sha256:bb2e934edbca005af2a83c2d19ace1febdf6115031bee8f99f12eb3ad6ef2455",
+  "capturedAt": "2026-12-20T02:42:40.736Z",
+  "versionResult": {
+    "stdout": "",
+    "stderr": "openjdk version \"21.0.11\" 2026-04-21 LTS\nOpenJDK Runtime Environment Temurin-21.0.11+10 (build 21.0.11+10-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.11+10 (build 21.0.11+10-LTS, mixed mode, sharing)\n",
+    "exitCode": 0,
+    "timeMs": 1194
+  },
+  "programResult": {
+    "stdout": "SequencedCollection Operations:\nFirst Element: Alpha\nLast Element: Omega\nReversed View: [Omega, Gamma, Beta, Alpha]\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1448
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "8889f073e7690052da6c35dfdfb59db3706b26b3e8610c0f39b09b6404560e1d",
+  "recordSha256": "96de08fd8580ad196a371cca970a9c8aad391f3e4c243ffcd6bf06b2c4b81905"
+}

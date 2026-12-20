@@ -21,18 +21,9 @@
 ## 1. ⚡ 协程级轻量高并发 (Project Loom)
 
 ### JEP 444: Virtual Threads (轻量级虚拟线程)
-在 JVM 层面引入由 JVM 管理而非 OS 线程管理的轻量级虚拟线程（M:N 调度），将传统并发吞吐量提升数倍，单 JVM 可支持百万级并发任务。
+示例为每个任务创建虚拟线程，检查 `isVirtual()`，再通过 `Future.get()` 收集结果并传播异常。1000 个任务应返回 1 至 1000 的和。耗时包含命令执行开销，不能据此推断虚拟线程的吞吐量。
 
-```java
-try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
-    IntStream.range(0, 100_000).forEach(i -> {
-        executor.submit(() -> {
-            Thread.sleep(10);
-            return i;
-        });
-    });
-}
-```
+<<< ../../../../demos/java/jdk21/JEP444_VirtualThreads.java
 
 <DockerOutput
   image="eclipse-temurin:21-jdk-alpine"
@@ -46,11 +37,7 @@ try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
 ### JEP 431: Sequenced Collections (有序集合)
 为 `List`, `Deque`, `Set` 补全统一的头部与尾部访问与反转视图 API（`getFirst()`, `getLast()`, `addFirst()`, `addLast()`, `reversed()`）。
 
-```java
-SequencedCollection<String> list = new ArrayList<>(List.of("Alpha", "Beta", "Gamma"));
-list.addLast("Omega");
-System.out.println("First: " + list.getFirst() + ", Reversed: " + list.reversed());
-```
+<<< ../../../../demos/java/jdk21/JEP431_SequencedCollections.java
 
 <DockerOutput
   image="eclipse-temurin:21-jdk-alpine"
@@ -62,11 +49,7 @@ System.out.println("First: " + list.getFirst() + ", Reversed: " + list.reversed(
 ### JEP 440: Record Patterns (Record 结构解构模式)
 允许直接在 `instanceof` 和 `switch` 中解构 Record 内部成员。
 
-```java
-if (obj instanceof Rectangle(Point(int x1, int y1), Point(int x2, int y2))) {
-    int area = Math.abs(x2 - x1) * Math.abs(y2 - y1);
-}
-```
+<<< ../../../../demos/java/jdk21/JEP440_RecordPatterns.java
 
 <DockerOutput
   image="eclipse-temurin:21-jdk-alpine"
@@ -78,14 +61,7 @@ if (obj instanceof Rectangle(Point(int x1, int y1), Point(int x2, int y2))) {
 ### JEP 441: Pattern Matching for switch (正式版)
 扩展 `switch` 表达式，支持类型匹配、`null` 处理以及 `when` 保护子句。
 
-```java
-String formatted = switch (obj) {
-    case Integer i -> String.format("int %d", i);
-    case String s when s.length() > 5 -> "Long string: " + s;
-    case String s -> "Short string: " + s;
-    case null, default -> "Unknown";
-};
-```
+<<< ../../../../demos/java/jdk21/JEP441_SwitchPattern.java
 
 <DockerOutput
   image="eclipse-temurin:21-jdk-alpine"
@@ -102,7 +78,9 @@ String formatted = switch (obj) {
 ## 3. 🧠 垃圾回收与性能优化 (Generational ZGC)
 
 ### JEP 439: Generational ZGC (分代 ZGC)
-为 ZGC 引入年轻代与老年代独立回收算法（`-XX:+UseZGC -XX:+ZGenerational`），在保持 <1ms 超低延迟停顿的同时提高 40% 的内存吞吐效率。
+使用 `-XX:+UseZGC -XX:+ZGenerational` 启动分代 ZGC。示例从正在运行的 JVM 读取两个开关与收集器名称，观察 Major 和 Minor 两组管理接口。
+
+<<< ../../../../demos/java/jdk21/JEP439_GenerationalZGC.java
 
 <DockerOutput
   image="eclipse-temurin:21-jdk-alpine"

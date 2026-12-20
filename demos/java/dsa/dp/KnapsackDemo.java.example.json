@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/java/dsa/dp/KnapsackDemo.java",
+    "language": "java",
+    "version": "21",
+    "versionArgv": [
+      "java",
+      "-version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "javac -encoding UTF-8 -d /tmp \"$1\" && shift && exec java -ea -cp /tmp \"$@\"",
+      "example",
+      "/src/KnapsackDemo.java",
+      "KnapsackDemo"
+    ],
+    "files": [
+      {
+        "file": "demos/java/dsa/dp/KnapsackDemo.java",
+        "mount": "src/KnapsackDemo.java",
+        "sha256": "cdae979b0f5e03cf64b7187517ebff3e305cadbf29c2e2515143f2b6f09baf96"
+      }
+    ],
+    "sourceSha256": "cdae979b0f5e03cf64b7187517ebff3e305cadbf29c2e2515143f2b6f09baf96"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "f6df415b1de89710e371306b322bde41be2b8336",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "sha256:bb2e934edbca005af2a83c2d19ace1febdf6115031bee8f99f12eb3ad6ef2455",
+  "imageId": "sha256:bb2e934edbca005af2a83c2d19ace1febdf6115031bee8f99f12eb3ad6ef2455",
+  "capturedAt": "2026-12-20T02:42:37.705Z",
+  "versionResult": {
+    "stdout": "",
+    "stderr": "openjdk version \"21.0.11\" 2026-04-21 LTS\nOpenJDK Runtime Environment Temurin-21.0.11+10 (build 21.0.11+10-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.11+10 (build 21.0.11+10-LTS, mixed mode, sharing)\n",
+    "exitCode": 0,
+    "timeMs": 1194
+  },
+  "programResult": {
+    "stdout": "=== Java 0/1 Knapsack DP ===\nMax Knapsack Value: 7\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1463
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "a7f15c553e37935a3187ecac28761a8d171e297fa03c825b21ae4728a6b6f512",
+  "recordSha256": "fe6fcfd737c0e5be3ffec4e7c181024cfe3746115283d42e8276b9b66777b21b"
+}

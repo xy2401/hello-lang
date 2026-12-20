@@ -21,14 +21,9 @@
 ## 1. 📦 面向数据建模与语言表达力 (Data Modeling & Language)
 
 ### JEP 409: Sealed Classes (密封类与密封接口)
-限定类的继承层级结构，明确指定允许继承的子类（`permits Circle, Rectangle`），为穷举模式匹配奠定安全基础。
+`Shape` 只允许 `Circle` 和 `Rectangle` 直接实现。示例读取 `isSealed()` 及 `getPermittedSubclasses()`，再分别计算圆和矩形的面积。
 
-```java
-public sealed interface Shape permits Circle, Rectangle {}
-
-public final class Circle implements Shape { public double r; }
-public final class Rectangle implements Shape { public double w, h; }
-```
+<<< ../../../../demos/java/jdk17/JEP409_SealedClasses.java
 
 <DockerOutput
   image="eclipse-temurin:17-jdk-alpine"
@@ -40,9 +35,7 @@ public final class Rectangle implements Shape { public double w, h; }
 ### JEP 395: Records (不可变数据载体类 - 正式版)
 原生生成基于值的不可变数据结构，自动提供全参构造器、`equals()`、`hashCode()`、`toString()` 与属性访问器。
 
-```java
-public record UserRecord(long id, String username, String role) {}
-```
+<<< ../../../../demos/java/jdk17/JEP395_Records.java
 
 <DockerOutput
   image="eclipse-temurin:17-jdk-alpine"
@@ -54,14 +47,7 @@ public record UserRecord(long id, String username, String role) {}
 ### JEP 378: Text Blocks (多行文本块)
 使用三引号 `"""` 编写多行 HTML、JSON 或 SQL 字符串，免去繁琐的转义字符与 `+` 拼接。
 
-```java
-String json = """
-    {
-      "status": "success",
-      "code": 200
-    }
-    """;
-```
+<<< ../../../../demos/java/jdk17/JEP378_TextBlocks.java
 
 <DockerOutput
   image="eclipse-temurin:17-jdk-alpine"
@@ -73,11 +59,7 @@ String json = """
 ### JEP 394: Pattern Matching for `instanceof` (模式匹配)
 消除了显式强转的防范性代码，在判断类型的同时自动完成类型转换绑定。
 
-```java
-if (obj instanceof String s) {
-    System.out.println("Length: " + s.length());
-}
-```
+<<< ../../../../demos/java/jdk17/JEP394_PatternInstanceOf.java
 
 <DockerOutput
   image="eclipse-temurin:17-jdk-alpine"
@@ -89,11 +71,9 @@ if (obj instanceof String s) {
 ## 2. 🎲 核心类库与安全增强 (APIs & Security)
 
 ### JEP 356: Enhanced Pseudo-Random Number Generators (伪随机数生成器增强)
-提供 `RandomGenerator` 统一接口体系，内置 LXM（如 `L128X128MixRandom`）等高性能伪随机数生成算法。
+通过 `RandomGeneratorFactory` 选择 `L128X128MixRandom`。每次输出的整数可以不同，采集时核对生成器名称和取值范围 1 至 999。
 
-```java
-RandomGenerator generator = RandomGeneratorFactory.of("L128X128MixRandom").create();
-```
+<<< ../../../../demos/java/jdk17/JEP356_RandomGenerators.java
 
 <DockerOutput
   image="eclipse-temurin:17-jdk-alpine"

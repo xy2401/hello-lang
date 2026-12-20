@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/java/jdk21/JEP439_GenerationalZGC.java",
+    "language": "java",
+    "version": "21",
+    "versionArgv": [
+      "java",
+      "-version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "javac -encoding UTF-8 -d /tmp \"$1\" && shift && exec java -ea -cp /tmp \"$@\"",
+      "example",
+      "/src/JEP439_GenerationalZGC.java",
+      "-XX:+UseZGC",
+      "-XX:+ZGenerational",
+      "-Xmx128m",
+      "JEP439_GenerationalZGC"
+    ],
+    "files": [
+      {
+        "file": "demos/java/jdk21/JEP439_GenerationalZGC.java",
+        "mount": "src/JEP439_GenerationalZGC.java",
+        "sha256": "bcc622142438c516a781133f4cdaec2909177d09175dcf1cd4de5ac3a1ac2628"
+      }
+    ],
+    "sourceSha256": "bcc622142438c516a781133f4cdaec2909177d09175dcf1cd4de5ac3a1ac2628"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "f6df415b1de89710e371306b322bde41be2b8336",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "sha256:bb2e934edbca005af2a83c2d19ace1febdf6115031bee8f99f12eb3ad6ef2455",
+  "imageId": "sha256:bb2e934edbca005af2a83c2d19ace1febdf6115031bee8f99f12eb3ad6ef2455",
+  "capturedAt": "2026-12-20T02:42:45.164Z",
+  "versionResult": {
+    "stdout": "",
+    "stderr": "openjdk version \"21.0.11\" 2026-04-21 LTS\nOpenJDK Runtime Environment Temurin-21.0.11+10 (build 21.0.11+10-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.11+10 (build 21.0.11+10-LTS, mixed mode, sharing)\n",
+    "exitCode": 0,
+    "timeMs": 1194
+  },
+  "programResult": {
+    "stdout": "UseZGC: true\nZGenerational: true\nCollectors: ZGC Major Cycles, ZGC Major Pauses, ZGC Minor Cycles, ZGC Minor Pauses\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1523
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "dfa1d1f37e07aa35bcc8849125beb23863140a537eae28623161edda3988af06",
+  "recordSha256": "1fa6d84e22414f5a84cafc7d9fe117bd5e58e9d1f8dcdbb5c203aa50b08854e2"
+}

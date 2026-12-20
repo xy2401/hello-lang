@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/java/dsa/linear/LinkedListDemo.java",
+    "language": "java",
+    "version": "21",
+    "versionArgv": [
+      "java",
+      "-version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "javac -encoding UTF-8 -d /tmp \"$1\" && shift && exec java -ea -cp /tmp \"$@\"",
+      "example",
+      "/src/LinkedListDemo.java",
+      "LinkedListDemo"
+    ],
+    "files": [
+      {
+        "file": "demos/java/dsa/linear/LinkedListDemo.java",
+        "mount": "src/LinkedListDemo.java",
+        "sha256": "0f42b433638ae46ec6564f64a3fc381d28a5618677929e0ce4dd4a6f493e90b2"
+      }
+    ],
+    "sourceSha256": "0f42b433638ae46ec6564f64a3fc381d28a5618677929e0ce4dd4a6f493e90b2"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "f6df415b1de89710e371306b322bde41be2b8336",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "sha256:bb2e934edbca005af2a83c2d19ace1febdf6115031bee8f99f12eb3ad6ef2455",
+  "imageId": "sha256:bb2e934edbca005af2a83c2d19ace1febdf6115031bee8f99f12eb3ad6ef2455",
+  "capturedAt": "2026-12-20T02:42:28.690Z",
+  "versionResult": {
+    "stdout": "",
+    "stderr": "openjdk version \"21.0.11\" 2026-04-21 LTS\nOpenJDK Runtime Environment Temurin-21.0.11+10 (build 21.0.11+10-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.11+10 (build 21.0.11+10-LTS, mixed mode, sharing)\n",
+    "exitCode": 0,
+    "timeMs": 1194
+  },
+  "programResult": {
+    "stdout": "=== Java LinkedList & Deque Demo ===\nJava LinkedList elements: [first, last]\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1474
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "1fb148e6e01765d3e90ad18503653419e728134281c5a7d5cbc33615887a7dc2",
+  "recordSha256": "411b3d470990126eaac284a91342329d75e26e3aa87a33c4eeebd435ea74b5da"
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/java/jdk17/JEP394_PatternInstanceOf.java",
+    "language": "java",
+    "version": "17",
+    "versionArgv": [
+      "java",
+      "-version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "javac -encoding UTF-8 -d /tmp \"$1\" && shift && exec java -ea -cp /tmp \"$@\"",
+      "example",
+      "/src/JEP394_PatternInstanceOf.java",
+      "JEP394_PatternInstanceOf"
+    ],
+    "files": [
+      {
+        "file": "demos/java/jdk17/JEP394_PatternInstanceOf.java",
+        "mount": "src/JEP394_PatternInstanceOf.java",
+        "sha256": "ea2291755b8cb281331c04c85f54b50c0e59b9733d350c6d32e45de6de5035b8"
+      }
+    ],
+    "sourceSha256": "ea2291755b8cb281331c04c85f54b50c0e59b9733d350c6d32e45de6de5035b8"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "f6df415b1de89710e371306b322bde41be2b8336",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "sha256:190116f9a45833f5140b26aa1959b634662fb34d6460373dd02887fcc2d01ea7",
+  "imageId": "sha256:190116f9a45833f5140b26aa1959b634662fb34d6460373dd02887fcc2d01ea7",
+  "capturedAt": "2026-12-20T02:43:21.048Z",
+  "versionResult": {
+    "stdout": "",
+    "stderr": "openjdk version \"17.0.19\" 2026-04-21\nOpenJDK Runtime Environment Temurin-17.0.19+10 (build 17.0.19+10)\nOpenJDK 64-Bit Server VM Temurin-17.0.19+10 (build 17.0.19+10, mixed mode, sharing)\n",
+    "exitCode": 0,
+    "timeMs": 1118
+  },
+  "programResult": {
+    "stdout": "Pattern Matching instanceof:\nif (obj instanceof String s) -> s.length(): 24\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1547
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "2532a84a9d549174b14553e820602de33635d9cff7003c7c62839f3219f582c2",
+  "recordSha256": "e4928ed5e7a0c23db737b89e7942636b4332b3d9f1488c1225820ee8724963ca"
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/java/jdk17/JEP378_TextBlocks.java",
+    "language": "java",
+    "version": "17",
+    "versionArgv": [
+      "java",
+      "-version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "javac -encoding UTF-8 -d /tmp \"$1\" && shift && exec java -ea -cp /tmp \"$@\"",
+      "example",
+      "/src/JEP378_TextBlocks.java",
+      "JEP378_TextBlocks"
+    ],
+    "files": [
+      {
+        "file": "demos/java/jdk17/JEP378_TextBlocks.java",
+        "mount": "src/JEP378_TextBlocks.java",
+        "sha256": "43e0e6016ceca62d0475c301ed12785652dd050b75c821027ac69f138cb5976a"
+      }
+    ],
+    "sourceSha256": "43e0e6016ceca62d0475c301ed12785652dd050b75c821027ac69f138cb5976a"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "f6df415b1de89710e371306b322bde41be2b8336",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "sha256:190116f9a45833f5140b26aa1959b634662fb34d6460373dd02887fcc2d01ea7",
+  "imageId": "sha256:190116f9a45833f5140b26aa1959b634662fb34d6460373dd02887fcc2d01ea7",
+  "capturedAt": "2026-12-20T02:43:19.533Z",
+  "versionResult": {
+    "stdout": "",
+    "stderr": "openjdk version \"17.0.19\" 2026-04-21\nOpenJDK Runtime Environment Temurin-17.0.19+10 (build 17.0.19+10)\nOpenJDK 64-Bit Server VM Temurin-17.0.19+10 (build 17.0.19+10, mixed mode, sharing)\n",
+    "exitCode": 0,
+    "timeMs": 1118
+  },
+  "programResult": {
+    "stdout": "Multi-line Text Block JSON:\n{\n  \"status\": \"success\",\n  \"code\": 200,\n  \"message\": \"Hello Multi-line Text Block\"\n}\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1496
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "4c624974529f1579c92308efdeb7159b5e1a1560b3e21feac4a309a0ac15a2bd",
+  "recordSha256": "73c0f1bb620a6a86b45d6e5ecd2ecd9011e9d9ff5f10c0ed219272b11a6bbb93"
+}

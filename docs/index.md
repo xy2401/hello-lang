@@ -75,9 +75,9 @@ features:
 import { withBase } from "vitepress";
 </script>
 
-## 🧪 Java 虚拟线程运行快照
+## 🧪 Java 虚拟线程运行结果
 
-以下是仓库保存的 JDK 21 虚拟线程示例快照。采集脚本使用 `eclipse-temurin:21-jdk-alpine` 镜像，验证状态见日志标签。
+这段程序把 1 至 1000 分别交给虚拟线程，每个任务先检查自己是否运行在虚拟线程上。主线程逐一取回结果，核对任务数和总和 500500。展开采集信息可以查看 WSL Podman 使用的 JDK 21 镜像及执行命令。
 
 <DockerOutput
   image="eclipse-temurin:21-jdk-alpine"

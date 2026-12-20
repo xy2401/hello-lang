@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/java/dsa/search/BinarySearchDemo.java",
+    "language": "java",
+    "version": "21",
+    "versionArgv": [
+      "java",
+      "-version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "javac -encoding UTF-8 -d /tmp \"$1\" && shift && exec java -ea -cp /tmp \"$@\"",
+      "example",
+      "/src/BinarySearchDemo.java",
+      "BinarySearchDemo"
+    ],
+    "files": [
+      {
+        "file": "demos/java/dsa/search/BinarySearchDemo.java",
+        "mount": "src/BinarySearchDemo.java",
+        "sha256": "15b899d5aced26915eefba45754afe711ab4f2a9e82524d86f9512358eb4ea9a"
+      }
+    ],
+    "sourceSha256": "15b899d5aced26915eefba45754afe711ab4f2a9e82524d86f9512358eb4ea9a"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "f6df415b1de89710e371306b322bde41be2b8336",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "sha256:bb2e934edbca005af2a83c2d19ace1febdf6115031bee8f99f12eb3ad6ef2455",
+  "imageId": "sha256:bb2e934edbca005af2a83c2d19ace1febdf6115031bee8f99f12eb3ad6ef2455",
+  "capturedAt": "2026-12-20T02:42:36.209Z",
+  "versionResult": {
+    "stdout": "",
+    "stderr": "openjdk version \"21.0.11\" 2026-04-21 LTS\nOpenJDK Runtime Environment Temurin-21.0.11+10 (build 21.0.11+10-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.11+10 (build 21.0.11+10-LTS, mixed mode, sharing)\n",
+    "exitCode": 0,
+    "timeMs": 1194
+  },
+  "programResult": {
+    "stdout": "=== Java Arrays.binarySearch ===\nBinary search index for 30: 2\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1474
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "f47245c2ecb3d185a39b35f68e1255bf88e18da1cb51622e184b59fd9251ba17",
+  "recordSha256": "919e10139289159bc0c6211ee214d49ce65c7edc9417dbd6b7bacd6ba2a6e62b"
+}

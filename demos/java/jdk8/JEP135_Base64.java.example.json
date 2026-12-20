@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/java/jdk8/JEP135_Base64.java",
+    "language": "java",
+    "version": "8",
+    "versionArgv": [
+      "java",
+      "-version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "javac -encoding UTF-8 -d /tmp \"$1\" && shift && exec java -ea -cp /tmp \"$@\"",
+      "example",
+      "/src/JEP135_Base64.java",
+      "JEP135_Base64"
+    ],
+    "files": [
+      {
+        "file": "demos/java/jdk8/JEP135_Base64.java",
+        "mount": "src/JEP135_Base64.java",
+        "sha256": "8227c0df20c1a2eb294d2367a1368229ddd2e25d6e5c815bd126633c8103fcb5"
+      }
+    ],
+    "sourceSha256": "8227c0df20c1a2eb294d2367a1368229ddd2e25d6e5c815bd126633c8103fcb5"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "f6df415b1de89710e371306b322bde41be2b8336",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "sha256:2b17eb89b956297128dd661c795d7fa7b4e4552cd6a78d1b6ba98e0231caa8d4",
+  "imageId": "sha256:2b17eb89b956297128dd661c795d7fa7b4e4552cd6a78d1b6ba98e0231caa8d4",
+  "capturedAt": "2026-12-20T02:43:03.006Z",
+  "versionResult": {
+    "stdout": "",
+    "stderr": "openjdk version \"1.8.0_492\"\nOpenJDK Runtime Environment (Temurin)(build 1.8.0_492-b09)\nOpenJDK 64-Bit Server VM (Temurin)(build 25.492-b09, mixed mode)\n",
+    "exitCode": 0,
+    "timeMs": 1168
+  },
+  "programResult": {
+    "stdout": "Base64 Encoded: SGVsbG8gSmF2YSA4IEJhc2U2NA==\nBase64 Decoded: Hello Java 8 Base64\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1222
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "c20778c7ab50b9d61355c749e8b9f4fe52c364d133a5086c96c321e19a2d2ec4",
+  "recordSha256": "850ecf88e92d0cb80ea910f79e5694d285cf9f5c937a8decbcd3d4a39d1b5b97"
+}

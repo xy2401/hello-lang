@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/java/jdk11/StringFilesDemo.java",
+    "language": "java",
+    "version": "11",
+    "versionArgv": [
+      "java",
+      "-version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "javac -encoding UTF-8 -d /tmp \"$1\" && shift && exec java -ea -cp /tmp \"$@\"",
+      "example",
+      "/src/StringFilesDemo.java",
+      "StringFilesDemo"
+    ],
+    "files": [
+      {
+        "file": "demos/java/jdk11/StringFilesDemo.java",
+        "mount": "src/StringFilesDemo.java",
+        "sha256": "1fb1f9462f3da91e729b67022b2bf22b57d9491e5939293fc7cab561b2c8c9b5"
+      }
+    ],
+    "sourceSha256": "1fb1f9462f3da91e729b67022b2bf22b57d9491e5939293fc7cab561b2c8c9b5"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "f6df415b1de89710e371306b322bde41be2b8336",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "sha256:df3513875bcdbd414416b46dcc519631804fb0dc0f3c518c86463d11b3d1e99f",
+  "imageId": "sha256:df3513875bcdbd414416b46dcc519631804fb0dc0f3c518c86463d11b3d1e99f",
+  "capturedAt": "2026-12-20T02:43:12.783Z",
+  "versionResult": {
+    "stdout": "",
+    "stderr": "openjdk version \"11.0.31\" 2026-04-21\nOpenJDK Runtime Environment Temurin-11.0.31+11 (build 11.0.31+11)\nOpenJDK 64-Bit Server VM Temurin-11.0.31+11 (build 11.0.31+11, mixed mode)\n",
+    "exitCode": 0,
+    "timeMs": 1238
+  },
+  "programResult": {
+    "stdout": "String API Enhancements:\n\" \".isBlank(): true\n\"A\\nB\\nC\".lines(): [A, B, C]\n\"  hello  \".strip(): \"hello\"\nRead back: Hello JDK 11 Files.writeString\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1498
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "63a2c802b566a7d1b75980cdfe16d7b1befa2342c7224392fa0c308851cbfc07",
+  "recordSha256": "dc4c137246762d45c3c6719f28e1aff695dca0240e0c56b71a19a8daa232de04"
+}
