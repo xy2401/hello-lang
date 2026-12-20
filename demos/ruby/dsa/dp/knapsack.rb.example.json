@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/ruby/dsa/dp/knapsack.rb",
+    "language": "ruby",
+    "version": "3.3",
+    "versionArgv": [
+      "ruby",
+      "-v"
+    ],
+    "argv": [
+      "ruby",
+      "/src/knapsack.rb"
+    ],
+    "files": [
+      {
+        "file": "demos/ruby/dsa/dp/knapsack.rb",
+        "mount": "src/knapsack.rb",
+        "sha256": "56d71356e37144af8d88c1261bbab3b34820ed29cdee9c0b96657f50c47b1dec"
+      }
+    ],
+    "sourceSha256": "56d71356e37144af8d88c1261bbab3b34820ed29cdee9c0b96657f50c47b1dec"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "a4ba50df83ff5ad66ff97ee14556f615e73d6439",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "ruby@sha256:2f763b37070564bb00b736f1d4dba6e8f8d203b5f93b94463879fd8d79966f28",
+  "imageId": "sha256:e66f2696efe0d811c4342d505f8cd0d5f7b4249c43475604694df856c1a692ac",
+  "capturedAt": "2026-12-20T02:53:19.347Z",
+  "versionResult": {
+    "stdout": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux-musl]\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1112
+  },
+  "programResult": {
+    "stdout": "=== Ruby 0/1 Knapsack DP ===\nMax Knapsack Value: 7\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1149
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "d7bb734344680876c981a1e580b6788bce3b29e0d736bc0c3f9d9e2095d1d34f",
+  "recordSha256": "62430095e685a1d1659984a471afd448956f20baa09a831a672a5e3a33587d68"
+}

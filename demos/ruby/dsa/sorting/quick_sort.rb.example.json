@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/ruby/dsa/sorting/quick_sort.rb",
+    "language": "ruby",
+    "version": "3.3",
+    "versionArgv": [
+      "ruby",
+      "-v"
+    ],
+    "argv": [
+      "ruby",
+      "/src/quick_sort.rb"
+    ],
+    "files": [
+      {
+        "file": "demos/ruby/dsa/sorting/quick_sort.rb",
+        "mount": "src/quick_sort.rb",
+        "sha256": "cfd029e9accac3844b5e19c80d75bcb1db1e82ae2531c65a1d1fe0309bb6c664"
+      }
+    ],
+    "sourceSha256": "cfd029e9accac3844b5e19c80d75bcb1db1e82ae2531c65a1d1fe0309bb6c664"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "a4ba50df83ff5ad66ff97ee14556f615e73d6439",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "ruby@sha256:2f763b37070564bb00b736f1d4dba6e8f8d203b5f93b94463879fd8d79966f28",
+  "imageId": "sha256:e66f2696efe0d811c4342d505f8cd0d5f7b4249c43475604694df856c1a692ac",
+  "capturedAt": "2026-12-20T02:53:18.071Z",
+  "versionResult": {
+    "stdout": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux-musl]\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1112
+  },
+  "programResult": {
+    "stdout": "=== Ruby Functional QuickSort ===\nSorted: [11, 12, 22, 25, 64]\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1254
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "19656c78d9a346e016f0d9a39cfdd38bd5f4df14853b5595e7a22af1ca3f39c2",
+  "recordSha256": "88378be0e28e125aa5e2976e5ba49dc135f0df3d80d96b4fccd3e9f1f2ab6221"
+}

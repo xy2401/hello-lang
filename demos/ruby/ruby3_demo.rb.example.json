@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/ruby/ruby3_demo.rb",
+    "language": "ruby",
+    "version": "3.3",
+    "versionArgv": [
+      "ruby",
+      "-v"
+    ],
+    "argv": [
+      "ruby",
+      "/src/ruby3_demo.rb"
+    ],
+    "files": [
+      {
+        "file": "demos/ruby/ruby3_demo.rb",
+        "mount": "src/ruby3_demo.rb",
+        "sha256": "aafa267559f0781b49a11ac66794c0a566b497a30a4f7f97fba8b3adb5548dd9"
+      }
+    ],
+    "sourceSha256": "aafa267559f0781b49a11ac66794c0a566b497a30a4f7f97fba8b3adb5548dd9"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "a4ba50df83ff5ad66ff97ee14556f615e73d6439",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "ruby@sha256:2f763b37070564bb00b736f1d4dba6e8f8d203b5f93b94463879fd8d79966f28",
+  "imageId": "sha256:e66f2696efe0d811c4342d505f8cd0d5f7b4249c43475604694df856c1a692ac",
+  "capturedAt": "2026-12-20T02:53:20.516Z",
+  "versionResult": {
+    "stdout": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux-musl]\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1112
+  },
+  "programResult": {
+    "stdout": "Ruby Version: 3.3.12\nYJIT Enabled: false\nUser: Alice (ID: 101) -> Full Administrator\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1170
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "23e73b37242fbaf64101bdf5c31a848e897c1e3850bd01c2c423dde2d1299edd",
+  "recordSha256": "1f18e8999d99a9de05a49add30e62b04e8e884d6ad5d3831ecd174ac8e39b279"
+}

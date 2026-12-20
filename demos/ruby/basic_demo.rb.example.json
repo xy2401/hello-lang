@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/ruby/basic_demo.rb",
+    "language": "ruby",
+    "version": "3.3",
+    "versionArgv": [
+      "ruby",
+      "-v"
+    ],
+    "argv": [
+      "ruby",
+      "/src/basic_demo.rb"
+    ],
+    "files": [
+      {
+        "file": "demos/ruby/basic_demo.rb",
+        "mount": "src/basic_demo.rb",
+        "sha256": "db67d8661bd9749c2d20bb4f67f7e4b039a09c6f4c8f0a7649b1c1048c9b0b3f"
+      }
+    ],
+    "sourceSha256": "db67d8661bd9749c2d20bb4f67f7e4b039a09c6f4c8f0a7649b1c1048c9b0b3f"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "a4ba50df83ff5ad66ff97ee14556f615e73d6439",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "ruby@sha256:2f763b37070564bb00b736f1d4dba6e8f8d203b5f93b94463879fd8d79966f28",
+  "imageId": "sha256:e66f2696efe0d811c4342d505f8cd0d5f7b4249c43475604694df856c1a692ac",
+  "capturedAt": "2026-12-20T02:53:14.517Z",
+  "versionResult": {
+    "stdout": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux-musl]\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1112
+  },
+  "programResult": {
+    "stdout": "Language: Ruby\nStatus: Active Worker\nSkills: Rails Blocks Metaprogramming\nCalculated Bonus: $850.05\nPerson Info: Alice (25 years old)\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1140
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "1087ffdac52fd14d863992e3315192c44b734613a6dc9d7afd6532b506bb61e2",
+  "recordSha256": "d9c809824d91b84482a2c41ffc899f920b9f2f7124dbb6d433ba1894c5e61106"
+}

@@ -1,13 +1,13 @@
 # Ruby 3.3
 
 > **参考官方文档**: [Ruby 3.3.0 Release Notes](https://www.ruby-lang.org/en/news/2023/12/25/ruby-3-3-0-released/)  
-> Ruby 3.3 代表了 Ruby 社区 "Ruby 3x3" (比 Ruby 2.0 快3倍) 目标的最高成就。它引进了全新的 **Prism 解析器**、默认启用的 **YJIT (Yet Another JIT)** 以及不可变数据结构 `Data.define`。
+> 本页使用 Ruby 3.3 演示 `Data.define` 和模式匹配，YJIT 是否启用见程序读取的实际状态。
 
 ---
 
 ## 🐳 容器运行环境 (Runtime Environment)
 
-在标准 Docker 镜像 `ruby:3.3-alpine` 中执行控制台诊断指令 `ruby -v`：
+在 WSL 的 Rootless Podman 中运行 `ruby -v`，下方记录给出容器的实际版本。
 
 <DockerOutput
   image="ruby:3.3-alpine"
@@ -17,27 +17,14 @@
 ---
 
 ## 1. 🛡️ `Data.define` 不可变数据对象 (Ruby 3.2+)
-轻量级的内置不可变数据载体，取代了容易被意外修改的旧 `Struct`。
-
-```ruby
-# 关联源码: demos/ruby/ruby3_demo.rb
-User = Data.define(:id, :name, :role)
-user = User.new(id: 101, name: "Alice", role: "admin")
-```
+`Data.define` 创建一个具有 `id`、`name` 和 `role` 读取方法的值对象，示例随后用它进行模式匹配。
 
 ---
 
 ## 2. 🔀 Pattern Matching 模式匹配 (Ruby 3.0+)
-在 `case ... in` 表达式中对 Hash 或 Array 进行强力结构解构。
+`case ... in` 读取用户的角色并选择访问级别。示例也查询当前进程的 YJIT 状态，若当前构建没有提供该接口，会显示 `unavailable`。
 
-```ruby
-access_level = case user
-in { role: "admin" }
-  "Full Administrator"
-else
-  "Guest"
-end
-```
+<<< ../../../../demos/ruby/ruby3_demo.rb
 
 <DockerOutput
   image="ruby:3.3-alpine"
