@@ -14,5 +14,4 @@ fun main() {
     check(sorted == listOf(11, 12, 22, 25, 64)) { "Sort failed" }
 
     println("Sorted: $sorted")
-    println("Kotlin QuickSort tests passed successfully.")
 }

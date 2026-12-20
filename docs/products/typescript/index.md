@@ -26,7 +26,7 @@ console.log("TypeScript 5.x User Role:", dev.role);
 ```
 
 <DockerOutput
-  image="node:20-alpine"
+  image="hello-lang-typescript:5.9.3-node20"
   sourceFile="demos/js/typescript_demo.ts"
 />
 

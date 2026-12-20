@@ -8,7 +8,7 @@ Lisp 源码主要由原子与列表组成。`quote` 阻止求值，函数调用�
 
 <<< ../../../demos/lisp/basic_demo.lisp
 
-<DockerOutput image="clfoundation/sbcl:2.6.8" sourceFile="demos/lisp/basic_demo.lisp" />
+<DockerOutput image="clfoundation/sbcl:2.6.8-bookworm-slim" sourceFile="demos/lisp/basic_demo.lisp" />
 
 ## REPL 使用原则
 

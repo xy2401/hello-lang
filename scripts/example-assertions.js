@@ -19,6 +19,31 @@ const expected = {
   'ruby/basic_demo.rb': basic('Ruby', 'Rails Blocks Metaprogramming'),
   'csharp/BasicDemo.cs': basic('C#', 'LINQ ASP.NET Core Entity Framework'),
   'python/basic_demo.py': basic('Python', 'Dynamic Typing List Comprehension GIL'),
+  'kotlin/basic_demo.kt': basic('Kotlin', 'Coroutines Null Safety Extension Functions'),
+  'kotlin/kotlin2_demo.kt': ['Kotlin 2.0 Runtime Output:', 'User: Alice (ID: 101) -> Active since 2026-08-05'],
+  'kotlin/dsa/linear/DynamicArrayDemo.kt': ['Kotlin List: [10, 20, 30], Deque: [first, last]'],
+  'kotlin/dsa/sorting/QuickSortDemo.kt': [sorted],
+  'kotlin/dsa/dp/KnapsackDemo.kt': [knapsack],
+
+  'js/typescript_demo.ts': ['TypeScript 5.x Type System Result:', 'User: TypeScript Developer (Architect)'],
+  'typescript/dsa/linear/dynamic_array.ts': ['TypeScript Array elements: [10,20,30]'],
+  'typescript/dsa/sorting/quick_sort.ts': ['Sorted result: [11,12,22,25,64]'],
+
+  'lisp/basic_demo.lisp': ['family=Common Lisp', 'reader=(+ 2 3)', 'evaluator=5', 'macro=code-is-data'],
+  'lisp/common_lisp_demo.lisp': ['clos=Ada:42', 'restart=7', 'package=COMMON-LISP-USER'],
+  'lisp/dsa/linear/dynamic_array.lisp': ['Vector length: 3, elements: 10 20 30'],
+  'lisp/dsa/sorting/quick_sort.lisp': ['Sorted list: (11 12 22 25 64)'],
+  'lisp/clojure_demo.clj': [
+    'persistent={:language "Clojure", :runtime "JVM"}', 'atom=2', 'sequence=[1 9 25]', 'interop=JVM',
+  ],
+  'lisp/scheme_demo.scm': ['tail-sum=15', 'macro=hygienic-macro', 'lexical-scope=15'],
+  'lisp/racket_demo.rkt': ['lang=racket', 'struct=#(struct:point 3 4)', 'contract=25', 'syntax-object=#t'],
+
+  'lua/basic_demo.lua': ['table=user:Ada', 'closure=12,15', 'module=integer'],
+  'lua/lua55_demo.lua': ['global=Lua 5.5', 'named-varargs=alpha,beta,gamma', 'previous-gc-mode=incremental'],
+  'lua/dsa/linear/dynamic_array.lua': ['Lua Table len=2, elements=[10, 20]'],
+  'lua/dsa/sorting/quick_sort.lua': ['Sorted: 11, 12, 22, 25, 64'],
+  'lua/dsa/dp/knapsack.lua': ['Max Knapsack Value for W=5: 7'],
 
   'java/dsa/linear/DynamicArrayDemo.java': ['Java ArrayList size=3, sum=60'],
   'java/dsa/linear/LinkedListDemo.java': ['Java LinkedList elements: [first, last]'],

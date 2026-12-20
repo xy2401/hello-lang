@@ -10,8 +10,8 @@ export const demoConfigs = [
   { lang: 'csharp', image: 'mcr.microsoft.com/dotnet/sdk:8.0-alpine', file: 'csharp/BasicDemo.cs' },
   { lang: 'ruby', image: 'ruby:3.3-alpine', file: 'ruby/basic_demo.rb' },
   { lang: 'kotlin', image: 'hello-lang-kotlin:2.0.10', file: 'kotlin/basic_demo.kt' },
-  { lang: 'common-lisp', image: 'clfoundation/sbcl:2.6.8', file: 'lisp/basic_demo.lisp' },
-  { lang: 'common-lisp', image: 'clfoundation/sbcl:2.6.8', file: 'lisp/common_lisp_demo.lisp' },
+  { lang: 'common-lisp', image: 'clfoundation/sbcl:2.6.8-bookworm-slim', file: 'lisp/basic_demo.lisp' },
+  { lang: 'common-lisp', image: 'clfoundation/sbcl:2.6.8-bookworm-slim', file: 'lisp/common_lisp_demo.lisp' },
   { lang: 'scheme', image: 'hello-lang-guile:3.0.11', file: 'lisp/scheme_demo.scm' },
   { lang: 'clojure', image: 'hello-lang-clojure:1.12.5', file: 'lisp/clojure_demo.clj' },
   { lang: 'racket', image: 'hello-lang-racket:9.3', file: 'lisp/racket_demo.rkt' },
@@ -52,8 +52,8 @@ export const demoConfigs = [
   { lang: 'rust', image: 'rust:1.75-alpine', file: 'rust/dsa/trees/heap.rs' },
   { lang: 'rust', image: 'rust:1.75-alpine', file: 'rust/dsa/sorting/quick_sort.rs' },
   { lang: 'rust', image: 'rust:1.75-alpine', file: 'rust/dsa/dp/knapsack.rs' },
-  { lang: 'js', image: 'node:20-alpine', file: 'typescript/dsa/linear/dynamic_array.ts' },
-  { lang: 'js', image: 'node:20-alpine', file: 'typescript/dsa/sorting/quick_sort.ts' },
+  { lang: 'js', image: 'hello-lang-typescript:5.9.3-node20', file: 'typescript/dsa/linear/dynamic_array.ts' },
+  { lang: 'js', image: 'hello-lang-typescript:5.9.3-node20', file: 'typescript/dsa/sorting/quick_sort.ts' },
   { lang: 'js', image: 'node:22-alpine', file: 'javascript/dsa/linear/dynamic_array.js' },
   { lang: 'js', image: 'node:22-alpine', file: 'javascript/dsa/trees/bst.js' },
   { lang: 'js', image: 'node:22-alpine', file: 'javascript/dsa/sorting/quick_sort.js' },
@@ -75,8 +75,8 @@ export const demoConfigs = [
   { lang: 'lua', image: 'hello-lang-lua:5.5.1', file: 'lua/dsa/linear/dynamic_array.lua' },
   { lang: 'lua', image: 'hello-lang-lua:5.5.1', file: 'lua/dsa/sorting/quick_sort.lua' },
   { lang: 'lua', image: 'hello-lang-lua:5.5.1', file: 'lua/dsa/dp/knapsack.lua' },
-  { lang: 'common-lisp', image: 'clfoundation/sbcl:2.6.8', file: 'lisp/dsa/linear/dynamic_array.lisp' },
-  { lang: 'common-lisp', image: 'clfoundation/sbcl:2.6.8', file: 'lisp/dsa/sorting/quick_sort.lisp' },
+  { lang: 'common-lisp', image: 'clfoundation/sbcl:2.6.8-bookworm-slim', file: 'lisp/dsa/linear/dynamic_array.lisp' },
+  { lang: 'common-lisp', image: 'clfoundation/sbcl:2.6.8-bookworm-slim', file: 'lisp/dsa/sorting/quick_sort.lisp' },
 
   // Java LTS Environment Demos
   { lang: 'java', image: 'eclipse-temurin:8-jdk-alpine', file: 'java/jdk8/env', probe: true },
@@ -165,7 +165,7 @@ export const demoConfigs = [
   { lang: 'java', image: 'eclipse-temurin:25-jdk-alpine', file: 'java/jdk25/JEP521_GenerationalShenandoah.java' },
 
   // TypeScript requires compilation; browser JavaScript runs in the Live sandbox.
-  { lang: 'js', image: 'node:20-alpine', file: 'js/typescript_demo.ts' },
+  { lang: 'js', image: 'hello-lang-typescript:5.9.3-node20', file: 'js/typescript_demo.ts' },
 
   // Node.js LTS Feature Demos
   { lang: 'js', image: 'node:14-alpine', file: 'js/node14_demo.js' },

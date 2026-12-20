@@ -11,5 +11,4 @@ fun main() {
     check(deque.first() == "first" && deque.last() == "last")
 
     println("Kotlin List: $list, Deque: $deque")
-    println("Kotlin Dynamic Array tests passed successfully.")
 }

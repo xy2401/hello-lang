@@ -23,4 +23,4 @@ TypeScript 在底层 JavaScript 运行时数据结构之上，赋予了强大的
 
 <<< ../../../demos/typescript/dsa/linear/dynamic_array.ts
 
-<DockerOutput image="node:20-alpine" sourceFile="demos/typescript/dsa/linear/dynamic_array.ts" />
+<DockerOutput image="hello-lang-typescript:5.9.3-node20" sourceFile="demos/typescript/dsa/linear/dynamic_array.ts" />

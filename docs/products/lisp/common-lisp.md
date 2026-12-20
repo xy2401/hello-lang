@@ -11,7 +11,7 @@ Common Lisp 是大型、多范式的 ANSI 标准语言。它不仅有列表处�
 
 <<< ../../../demos/lisp/common_lisp_demo.lisp
 
-<DockerOutput image="clfoundation/sbcl:2.6.8" sourceFile="demos/lisp/common_lisp_demo.lisp" />
+<DockerOutput image="clfoundation/sbcl:2.6.8-bookworm-slim" sourceFile="demos/lisp/common_lisp_demo.lisp" />
 
 标准定义语言语义，实现提供编译器、GC、调试器与扩展。生产代码应明确哪些部分属于 ANSI Common Lisp，哪些依赖 SBCL。
 

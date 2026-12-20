@@ -5,5 +5,4 @@
   (vector-push-extend 30 vec)
   (assert (= (length vec) 3))
   (assert (= (aref vec 1) 20))
-  (format t "Vector length: ~a, elements: ~a ~a ~a~%" (length vec) (aref vec 0) (aref vec 1) (aref vec 2))
-  (format t "Common Lisp Dynamic Array tests passed successfully.~%"))
+  (format t "Vector length: ~a, elements: ~a ~a ~a~%" (length vec) (aref vec 0) (aref vec 1) (aref vec 2)))

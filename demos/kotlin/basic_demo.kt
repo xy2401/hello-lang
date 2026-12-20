@@ -29,7 +29,7 @@ fun main() {
 
     // 3.1 函数调用
     val bonus = calculateBonus(salary, 0.1)
-    println("Calculated Bonus: $${String.format("%.2f", bonus)}")
+    println("Calculated Bonus: $${String.format(java.util.Locale.ROOT, "%.2f", bonus)}")
 
     // 4.1 实例化类
     val p = Person("Alice", age)

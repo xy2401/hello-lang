@@ -42,7 +42,15 @@ export function parseDemoEvidence(raw) {
 function pythonReview(root, task) {
   const review = JSON.parse(fs.readFileSync(path.join(root, 'demos/python/docker-pilot/review.json'), 'utf8'));
   verifyReviewLock(review, 'python-basic');
-  for (const [file, hash] of Object.entries(review.sourceHashes)) verifyTextInput(root, file, hash);
+  for (const [file, hash] of Object.entries(review.sourceHashes)) {
+    // The pilot hashed the whole lockfile, including unrelated language images.
+    const input = file === '.env.versions' ? 'demos/python/docker-pilot/image-locks.txt' : file;
+    verifyTextInput(root, input, hash);
+  }
+  const current = fs.readFileSync(path.join(root, '.env.versions'), 'utf8');
+  const key = task.imageKey;
+  const pinned = current.split(/\r?\n/).filter(line => line.startsWith(key + '='));
+  assert.deepEqual(pinned, [key + '=' + review.images.runtime.ref.replace(/^docker\.io\/library\//, '')]);
   const { command } = JSON.parse(fs.readFileSync(path.join(root, 'support/docker/python-basic.json'), 'utf8'));
   const original = fs.readFileSync(path.join(root, task.sourceFile + '.out.txt'), 'utf8');
   const snapshot = parseDemoEvidence(original);

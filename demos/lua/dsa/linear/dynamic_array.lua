@@ -8,4 +8,3 @@ local popped = table.remove(arr)
 assert(popped == 30, "Remove assertion failed")
 
 print(string.format("Lua Table len=%d, elements=[%d, %d]", #arr, arr[1], arr[2]))
-print("Lua Dynamic Array tests passed successfully.")

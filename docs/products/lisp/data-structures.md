@@ -19,4 +19,4 @@ Lisp 家族（Common Lisp, Scheme, Clojure, Racket）在数据结构上以**同�
 
 <<< ../../../demos/lisp/dsa/linear/dynamic_array.lisp
 
-<DockerOutput image="clfoundation/sbcl:2.6.8" sourceFile="demos/lisp/dsa/linear/dynamic_array.lisp" />
+<DockerOutput image="clfoundation/sbcl:2.6.8-bookworm-slim" sourceFile="demos/lisp/dsa/linear/dynamic_array.lisp" />

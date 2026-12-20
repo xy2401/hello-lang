@@ -16,7 +16,9 @@ const runtime = {
   go: ['go', 'version'], php: ['php', '-v'], ruby: ['ruby', '-v'], lua: ['lua', '-v'],
   csharp: ['dotnet', '--version'], kotlin: ['kotlinc', '-version'],
   'common-lisp': ['sbcl', '--version'], scheme: ['guile', '--version'],
-  racket: ['racket', '--version'], clojure: ['sh', '-ec', "cd /opt/hello-lang && exec clojure -M -e '(println (clojure-version))'"],
+  racket: ['racket', '--version'],
+  clojure: ['clojure', '-M', '-e', '(println (clojure-version))'],
+  typescript: ['sh', '-ec', 'tsc --version && node -v'],
 };
 
 // 仅在演示相关功能时开启 VM 参数。命令和参数一并写入证据。
@@ -61,7 +63,7 @@ function program({ lang, file, probe }) {
     case 'kotlin': return compile('kotlinc "$1" -include-runtime -d /tmp/demo.jar && exec java -jar /tmp/demo.jar');
     case 'common-lisp': return ['sbcl', '--script', src];
     case 'scheme': return ['guile', '-s', src];
-    case 'clojure': return compile('cd /opt/hello-lang && exec clojure -M "$1"');
+    case 'clojure': return ['clojure', '-M', src];
     case 'python': case 'php': case 'ruby': case 'lua': case 'racket': return [lang, src];
     default: throw new Error('未配置执行方式 ' + lang);
   }
@@ -74,37 +76,42 @@ const versionFields = {
   python: /^Python (\d+\.\d+)\.\d+$/, go: /^go version go(\d+\.\d+)(?:\.\d+)? /,
   rust: /^rustc (\d+\.\d+)\.\d+\b/, php: /^PHP (\d+\.\d+)\.\d+\b/,
   csharp: /^(\d+\.\d+)\.\d+$/, ruby: /^ruby (\d+\.\d+)\.\d+\b/,
+  lua: /^Lua (\d+\.\d+\.\d+)\b/, 'common-lisp': /^SBCL (\d+\.\d+\.\d+)\b/,
+  racket: /^Welcome to Racket v(\d+\.\d+)\b/, scheme: /^guile \(GNU Guile\) (\d+\.\d+\.\d+)\b/,
+  clojure: /^(\d+\.\d+\.\d+)$/, kotlin: /^info: kotlinc-jvm (\d+\.\d+\.\d+)\b/,
+  typescript: /^Version (\d+\.\d+\.\d+)$/,
 };
 
 function taskFor(sourceFile, conf) {
   const { lang, file, image } = conf;
   const version = image.split(':').at(-1).split('-')[0];
-  const versionArgv = runtime[lang];
+  const language = lang === 'js' ? (file.endsWith('.ts') ? 'typescript' : 'javascript') : lang;
+  const versionArgv = runtime[language === 'typescript' ? language : lang];
   assert(versionArgv, '缺少运行版本命令 ' + file);
   const argv = program(conf);
-  const language = lang === 'js' ? (file.endsWith('.ts') ? 'typescript' : 'javascript') : lang;
   const result = outputCheck(file);
-  const test = new RegExp('(?:^|[^0-9.])' + version.replaceAll('.', '\\.') + '(?:[._+-]|\\b)');
+  assert(!argv || result, '缺少示例结果断言 ' + file);
   return {
     repository: 'hello-lang', sourceFile, language, version, versionArgv, argv,
     imageKey: image.replace(/[^A-Za-z0-9]+/g, '_').toUpperCase() + '_IMAGE',
     extraFiles: lang === 'csharp' ? [{ file: 'scripts/csharp-demo.csproj', mount: 'src/Demo.csproj' }] : [],
-    assertion: !argv ? 'runtime-version' : result ? 'expected-program-value' : 'program-output-only',
+    assertion: argv ? 'expected-program-value' : 'runtime-version',
     assertVersion(text) {
       if (lang === 'java') {
         const observed = text.match(/^(?:openjdk|java) version "(?:1\.)?(\d+)(?:[."+_-])/m)?.[1];
         assert.equal(observed, version, 'JDK 主版本不符');
-      } else if (versionFields[lang]) {
-        const first = text.split(/\r?\n/, 1)[0];
-        assert.equal(first.match(versionFields[lang])?.[1], version, '工具版本不符 ' + version);
       } else {
-        assert.match(text.split('\n').find(line => line.includes('kotlinc-jvm')) ?? text.split('\n')[0], test, '工具版本不符 ' + version);
+        const lines = text.split(/\r?\n/);
+        const field = versionFields[language === 'typescript' ? language : lang];
+        const observed = lines[0].match(field)?.[1];
+        assert.equal(observed, version, '工具版本不符 ' + version);
+        if (language === 'typescript') assert.match(lines[1], /^v20\.\d+\.\d+$/, 'Node 版本不符');
       }
     },
     assertOutput(stdout, stderr) {
       assert(stdout.trim() && !isPlaceholder(stdout), '拒绝空输出或固定成功文案');
       assert.doesNotMatch(stderr, /Assertion failed|AssertionError|ERR_ASSERTION|^FAIL\b|^Traceback \(|^PHP Fatal error:|^panic:/m, '示例断言失败');
-      if (result) result(stdout);
+      result(stdout);
     },
   };
 }

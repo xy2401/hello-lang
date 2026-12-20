@@ -29,8 +29,7 @@ function main() {
     throw new Error("Assertion failed");
   }
 
-  console.log("TypeScript Array elements:", arr.toArray());
-  console.log("TypeScript Dynamic Array tests passed successfully.");
+  console.log("TypeScript Array elements:", JSON.stringify(arr.toArray()));
 }
 
 main();

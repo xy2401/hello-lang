@@ -18,4 +18,4 @@ Lisp 的算法实现充分展现了**函数式递归与一等函数（First-Clas
 
 <<< ../../../demos/lisp/dsa/sorting/quick_sort.lisp
 
-<DockerOutput image="clfoundation/sbcl:2.6.8" sourceFile="demos/lisp/dsa/sorting/quick_sort.lisp" />
+<DockerOutput image="clfoundation/sbcl:2.6.8-bookworm-slim" sourceFile="demos/lisp/dsa/sorting/quick_sort.lisp" />

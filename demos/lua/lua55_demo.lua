@@ -7,5 +7,8 @@ end
 local first, rest = named_varargs("alpha", "beta", "gamma")
 print("global=" .. release_line)
 print("named-varargs=" .. first .. "," .. table.concat(rest, ","))
-print("gc-mode=" .. collectgarbage("incremental"))
+collectgarbage("incremental")
+local previous = collectgarbage("generational")
+assert(previous == "incremental")
+print("previous-gc-mode=" .. previous)
 

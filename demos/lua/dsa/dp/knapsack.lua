@@ -22,4 +22,3 @@ local max_val = knapsack(5, weights, values)
 assert(max_val == 7, "Knapsack assertion failed")
 
 print("Max Knapsack Value for W=5: " .. max_val)
-print("Lua Knapsack DP tests passed successfully.")

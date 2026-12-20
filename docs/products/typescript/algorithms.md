@@ -22,4 +22,4 @@ TypeScript 的算法实现充分利用了**高阶函数（Higher-Order Functions
 
 <<< ../../../demos/typescript/dsa/sorting/quick_sort.ts
 
-<DockerOutput image="node:20-alpine" sourceFile="demos/typescript/dsa/sorting/quick_sort.ts" />
+<DockerOutput image="hello-lang-typescript:5.9.3-node20" sourceFile="demos/typescript/dsa/sorting/quick_sort.ts" />

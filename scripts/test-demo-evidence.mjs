@@ -73,10 +73,8 @@ test('不能以零退出码替代教学断言', () => {
   assert.throws(() => languageExamples.get('demos/javascript/dsa/trees/bst.js').assertOutput('ok', 'Assertion failed: missing'));
 });
 
-test('十种语言的程序必须校验结果，版本号必须来自对应工具', () => {
-  const languages = new Set(['java', 'javascript', 'python', 'c', 'cpp', 'go', 'rust', 'php', 'ruby', 'csharp']);
+test('所有已登记程序必须校验结果，版本号必须来自对应工具', () => {
   for (const task of languageExamples.values()) {
-    if (!languages.has(task.language)) continue;
     assert.throws(() => task.assertVersion('other tool ' + task.version + '.0'), /版本不符/);
     if (!task.argv) {
       assert.equal(task.assertion, 'runtime-version');

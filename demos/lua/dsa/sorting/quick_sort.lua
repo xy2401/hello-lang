@@ -18,6 +18,5 @@ print("=== Lua In-Place QuickSort ===")
 local data = {64, 25, 12, 22, 11}
 quick_sort(data, 1, #data)
 
-assert(data[1] == 11 and data[5] == 64, "Sort assertion failed")
+assert(table.concat(data, ",") == "11,12,22,25,64", "Sort assertion failed")
 print(string.format("Sorted: %d, %d, %d, %d, %d", data[1], data[2], data[3], data[4], data[5]))
-print("Lua QuickSort tests passed successfully.")

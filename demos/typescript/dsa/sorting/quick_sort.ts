@@ -16,8 +16,7 @@ function main() {
     throw new Error("Sort failed");
   }
 
-  console.log("Sorted result:", sorted);
-  console.log("TypeScript QuickSort tests passed successfully.");
+  console.log("Sorted result:", JSON.stringify(sorted));
 }
 
 main();

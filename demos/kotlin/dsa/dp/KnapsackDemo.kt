@@ -18,5 +18,4 @@ fun main() {
     check(maxVal == 7) { "Knapsack failed" }
 
     println("Max Knapsack Value: $maxVal")
-    println("Kotlin Knapsack DP tests passed successfully.")
 }
