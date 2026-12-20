@@ -20,4 +20,4 @@ Kotlin 在 JVM 集合生态之上，提供了**不可变性优先（Read-Only vs
 
 <<< ../../../demos/kotlin/dsa/linear/DynamicArrayDemo.kt
 
-<DockerOutput image="hello-lang-kotlin:2.0.10" sourceFile="demos/kotlin/dsa/linear/DynamicArrayDemo.kt" />
+<DockerOutput image="gradle:8.11.1-jdk21-alpine" sourceFile="demos/kotlin/dsa/linear/DynamicArrayDemo.kt" />

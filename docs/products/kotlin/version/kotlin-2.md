@@ -7,10 +7,10 @@
 
 ## 🐳 容器运行环境 (Runtime Environment)
 
-当前采集器在 `hello-lang-kotlin:2.0.10` 镜像中执行 `kotlinc -version`。已保存的环境快照只记录了 JVM 信息。
+容器内直接调用 Gradle 8.11.1 随附的 K2 编译器，校验 Kotlin 2.0.20 和 JVM 版本。示例使用本地标准库编译，再通过 Java 启动生成的主类，全程无需连接插件仓库。
 
 <DockerOutput
-  image="hello-lang-kotlin:2.0.10"
+  image="gradle:8.11.1-jdk21-alpine"
   sourceFile="demos/kotlin/env"
 />
 
@@ -33,7 +33,7 @@ val statusMsg = when (val s = user.status) {
 ```
 
 <DockerOutput
-  image="hello-lang-kotlin:2.0.10"
+  image="gradle:8.11.1-jdk21-alpine"
   sourceFile="demos/kotlin/kotlin2_demo.kt"
 />
 

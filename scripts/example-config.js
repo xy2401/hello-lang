@@ -14,7 +14,8 @@ const runtime = {
   java: ['java', '-version'], python: ['python', '--version'], js: ['node', '-v'],
   c: ['gcc', '--version'], cpp: ['gcc', '--version'], rust: ['rustc', '--version'],
   go: ['go', 'version'], php: ['php', '-v'], ruby: ['ruby', '-v'], lua: ['lua', '-v'],
-  csharp: ['dotnet', '--version'], kotlin: ['kotlinc', '-version'],
+  csharp: ['dotnet', '--version'],
+  kotlin: ['java', '-cp', '/opt/gradle/lib/*', 'org.jetbrains.kotlin.cli.jvm.K2JVMCompiler', '-no-stdlib', '-no-reflect', '-version'],
   'common-lisp': ['sbcl', '--version'], scheme: ['guile', '--version'],
   racket: ['racket', '--version'],
   clojure: ['clojure', '-M', '-e', '(println (clojure-version))'],
@@ -60,7 +61,11 @@ function program({ lang, file, probe }) {
       'dotnet restore --source /tmp/empty -p:NuGetAudit=false --verbosity quiet',
       'exec dotnet run --no-restore',
     ].join(' && '));
-    case 'kotlin': return compile('kotlinc "$1" -include-runtime -d /tmp/demo.jar && exec java -jar /tmp/demo.jar');
+    case 'kotlin': return compile([
+      'stdlib=/opt/gradle/lib/kotlin-stdlib-2.0.20.jar',
+      'java -cp "/opt/gradle/lib/*" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler -no-stdlib -no-reflect -classpath "$stdlib" -d /tmp/classes "$1"',
+      'exec java -cp "/tmp/classes:$stdlib" "$2"',
+    ].join(' && '), name[0].toUpperCase() + name.slice(1, -3) + 'Kt');
     case 'common-lisp': return ['sbcl', '--script', src];
     case 'scheme': return ['guile', '-s', src];
     case 'clojure': return ['clojure', '-M', src];
@@ -84,7 +89,7 @@ const versionFields = {
 
 function taskFor(sourceFile, conf) {
   const { lang, file, image } = conf;
-  const version = lang === 'clojure' ? '1.12.5' : image.split(':').at(-1).split('-')[0];
+  const version = ({ clojure: '1.12.5', kotlin: '2.0.20' })[lang] ?? image.split(':').at(-1).split('-')[0];
   const language = lang === 'js' ? (file.endsWith('.ts') ? 'typescript' : 'javascript') : lang;
   const versionArgv = runtime[language === 'typescript' ? language : lang];
   assert(versionArgv, '缺少运行版本命令 ' + file);

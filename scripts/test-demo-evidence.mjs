@@ -49,6 +49,14 @@ test('Java 探针严格校验版本、工作流来源和当前命令，拒绝宿
   assert.throws(() => verifyRecord(root, probe, { ...record, outputSha256: 'a'.repeat(64) }));
 });
 
+test('Kotlin 校验随发行包提供的编译器版本和文件主类名', () => {
+  const demo = languageExamples.get('demos/kotlin/basic_demo.kt');
+  demo.assertVersion('info: kotlinc-jvm 2.0.20 (JRE 21.0.5)');
+  assert.throws(() => demo.assertVersion('info: kotlinc-jvm 2.0.10 (JRE 21.0.5)'));
+  assert.equal(demo.argv.at(-1), 'Basic_demoKt');
+  assert.equal(languageExamples.get('demos/kotlin/dsa/dp/KnapsackDemo.kt').argv.at(-1), 'KnapsackDemoKt');
+});
+
 test('旧文本按原始状态归档，固定文案和无来源记录都不授予实测状态', () => {
   assert.equal(parseDemoEvidence(snapshot('snapshot', 'old')).status, 'snapshot');
   assert.equal(parseDemoEvidence(snapshot('snapshot', 'missing', -1)).status, 'missing');

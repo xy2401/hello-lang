@@ -47,6 +47,6 @@ fun main() {
 ```
 
 <DockerOutput
-  image="hello-lang-kotlin:2.0.10"
+  image="gradle:8.11.1-jdk21-alpine"
   sourceFile="demos/kotlin/basic_demo.kt"
 />

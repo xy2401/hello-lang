@@ -19,7 +19,7 @@ Kotlin 的算法实现兼具**函数式表达与高性能原地计算**：
 
 <<< ../../../demos/kotlin/dsa/sorting/QuickSortDemo.kt
 
-<DockerOutput image="hello-lang-kotlin:2.0.10" sourceFile="demos/kotlin/dsa/sorting/QuickSortDemo.kt" />
+<DockerOutput image="gradle:8.11.1-jdk21-alpine" sourceFile="demos/kotlin/dsa/sorting/QuickSortDemo.kt" />
 
 ---
 
@@ -27,4 +27,4 @@ Kotlin 的算法实现兼具**函数式表达与高性能原地计算**：
 
 <<< ../../../demos/kotlin/dsa/dp/KnapsackDemo.kt
 
-<DockerOutput image="hello-lang-kotlin:2.0.10" sourceFile="demos/kotlin/dsa/dp/KnapsackDemo.kt" />
+<DockerOutput image="gradle:8.11.1-jdk21-alpine" sourceFile="demos/kotlin/dsa/dp/KnapsackDemo.kt" />

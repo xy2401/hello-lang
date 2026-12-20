@@ -9,7 +9,7 @@ export const demoConfigs = [
   { lang: 'php', image: 'php:8.3-alpine', file: 'php/basic_demo.php' },
   { lang: 'csharp', image: 'mcr.microsoft.com/dotnet/sdk:8.0-alpine', file: 'csharp/BasicDemo.cs' },
   { lang: 'ruby', image: 'ruby:3.3-alpine', file: 'ruby/basic_demo.rb' },
-  { lang: 'kotlin', image: 'hello-lang-kotlin:2.0.10', file: 'kotlin/basic_demo.kt' },
+  { lang: 'kotlin', image: 'gradle:8.11.1-jdk21-alpine', file: 'kotlin/basic_demo.kt' },
   { lang: 'common-lisp', image: 'clfoundation/sbcl:2.6.8-bookworm-slim', file: 'lisp/basic_demo.lisp' },
   { lang: 'common-lisp', image: 'clfoundation/sbcl:2.6.8-bookworm-slim', file: 'lisp/common_lisp_demo.lisp' },
   { lang: 'scheme', image: 'hello-lang-guile:3.0.11', file: 'lisp/scheme_demo.scm' },
@@ -62,9 +62,9 @@ export const demoConfigs = [
   { lang: 'csharp', image: 'mcr.microsoft.com/dotnet/sdk:8.0-alpine', file: 'csharp/dsa/trees/HeapDemo.cs' },
   { lang: 'csharp', image: 'mcr.microsoft.com/dotnet/sdk:8.0-alpine', file: 'csharp/dsa/sorting/QuickSortDemo.cs' },
   { lang: 'csharp', image: 'mcr.microsoft.com/dotnet/sdk:8.0-alpine', file: 'csharp/dsa/dp/KnapsackDemo.cs' },
-  { lang: 'kotlin', image: 'hello-lang-kotlin:2.0.10', file: 'kotlin/dsa/linear/DynamicArrayDemo.kt' },
-  { lang: 'kotlin', image: 'hello-lang-kotlin:2.0.10', file: 'kotlin/dsa/sorting/QuickSortDemo.kt' },
-  { lang: 'kotlin', image: 'hello-lang-kotlin:2.0.10', file: 'kotlin/dsa/dp/KnapsackDemo.kt' },
+  { lang: 'kotlin', image: 'gradle:8.11.1-jdk21-alpine', file: 'kotlin/dsa/linear/DynamicArrayDemo.kt' },
+  { lang: 'kotlin', image: 'gradle:8.11.1-jdk21-alpine', file: 'kotlin/dsa/sorting/QuickSortDemo.kt' },
+  { lang: 'kotlin', image: 'gradle:8.11.1-jdk21-alpine', file: 'kotlin/dsa/dp/KnapsackDemo.kt' },
   { lang: 'php', image: 'php:8.3-alpine', file: 'php/dsa/linear/dynamic_array.php' },
   { lang: 'php', image: 'php:8.3-alpine', file: 'php/dsa/trees/heap.php' },
   { lang: 'php', image: 'php:8.3-alpine', file: 'php/dsa/sorting/quick_sort.php' },
@@ -119,8 +119,8 @@ export const demoConfigs = [
   { lang: 'ruby', image: 'ruby:3.3-alpine', file: 'ruby/ruby3_demo.rb' },
 
   // Kotlin Environment Demos
-  { lang: 'kotlin', image: 'hello-lang-kotlin:2.0.10', file: 'kotlin/env', probe: true },
-  { lang: 'kotlin', image: 'hello-lang-kotlin:2.0.10', file: 'kotlin/kotlin2_demo.kt' },
+  { lang: 'kotlin', image: 'gradle:8.11.1-jdk21-alpine', file: 'kotlin/env', probe: true },
+  { lang: 'kotlin', image: 'gradle:8.11.1-jdk21-alpine', file: 'kotlin/kotlin2_demo.kt' },
 
   // JDK 8 Features
   { lang: 'java', image: 'eclipse-temurin:8-jdk-alpine', file: 'java/jdk8/JEP126_Lambda.java' },

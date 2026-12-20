@@ -72,7 +72,7 @@ const entries = [
   inventory('go', ['go/basic_demo.go'], ['DEBIAN_BOOKWORM_SLIM_IMAGE']),
   inventory('rust', ['rust/ownership_demo.rs'], ['DEBIAN_BOOKWORM_SLIM_IMAGE']),
   inventory('csharp', ['csharp/BasicDemo.cs'], ['MCR_MICROSOFT_COM_DOTNET_RUNTIME_8_0_ALPINE_IMAGE']),
-  inventory('kotlin', ['kotlin/kotlin2_demo.kt'], ['ECLIPSE_TEMURIN_21_JRE_IMAGE'], ['/opt/kotlinc/bin', '/opt/java/openjdk/bin']),
+  { ...inventory('kotlin', ['kotlin/kotlin2_demo.kt'], [], ['/opt/gradle/bin', '/opt/java/openjdk/bin']), required: ['gradle', 'java'] },
   inventory('typescript', ['js/typescript_demo.ts']),
   inventory('javascript', ['js/node22_demo.js']),
   inventory('python', ['python/basic_demo.py']),

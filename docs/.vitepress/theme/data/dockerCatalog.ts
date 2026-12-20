@@ -36,10 +36,12 @@ export const dockerCatalog: DockerCatalogEntry[] = [
   builderRuntime('go', 'Go', 'golang:1.22-alpine', 'debian:bookworm-slim', ['go', 'gofmt'], 'CGO_ENABLED=0 go build -o /out/app main.go', '/app/app'),
   builderRuntime('rust', 'Rust', 'rust:1.75-alpine', 'debian:bookworm-slim', ['rustc', 'cargo', 'rustdoc', 'rustfmt', 'clippy-driver'], 'rustc -O main.rs -o /out/app', '/app/app'),
   builderRuntime('csharp', 'C#', 'mcr.microsoft.com/dotnet/sdk:8.0-alpine', 'mcr.microsoft.com/dotnet/runtime:8.0-alpine', ['dotnet'], 'dotnet publish -c Release -o /out', 'dotnet /app/Demo.dll'),
-  { id: 'kotlin', name: 'Kotlin', mode: 'custom-image', status: 'documented', images: [
-    { role: 'builder', tag: 'hello-lang-kotlin:2.0.10', digestKey: 'KOTLIN_BUILDER_IMAGE', source: 'custom-official-base' },
-    { role: 'runtime', tag: 'eclipse-temurin:21-jre', digestKey: 'ECLIPSE_TEMURIN_21_JRE_IMAGE', source: 'official' },
-  ], toolRoots: ['/opt/kotlin/bin', '/opt/java/openjdk/bin', '/usr/local/bin', '/usr/bin'], keyTools: ['kotlinc', 'kotlin', 'java', 'javac', 'jar'], buildCommand: 'kotlinc Main.kt -include-runtime -d /out/app.jar', runCommand: 'java -jar /app/app.jar', note: 'Kotlin 编译器固定版本安装在 Temurin 官方基础镜像中，不再使用社区成品镜像。' },
+  { id: 'kotlin', name: 'Kotlin', mode: 'container', status: 'documented', images: [
+    { role: 'builder', tag: 'gradle:8.11.1-jdk21-alpine', digestKey: 'GRADLE_8_11_1_JDK21_ALPINE_IMAGE', source: 'official' },
+  ], toolRoots: ['/opt/gradle/bin', '/opt/gradle/lib', '/opt/java/openjdk/bin'], keyTools: ['java', 'gradle', 'javac', 'jar'],
+    buildCommand: 'java -cp "/opt/gradle/lib/*" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler -no-stdlib -no-reflect -classpath /opt/gradle/lib/kotlin-stdlib-2.0.20.jar -d /tmp/classes Main.kt',
+    runCommand: 'java -cp /tmp/classes:/opt/gradle/lib/kotlin-stdlib-2.0.20.jar MainKt',
+    note: '使用 Gradle 发行包内的 Kotlin 2.0.20 编译器和标准库，在同一 JDK 21 环境执行。' },
   { id: 'groovy', name: 'Groovy', mode: 'container', status: 'documented', images: [
     { role: 'builder', tag: 'groovy:5.1.0-jdk21-alpine', digestKey: 'GROOVY_IMAGE', source: 'official' },
   ], toolRoots: ['/opt/java/openjdk/bin', '/usr/local/bin', '/usr/bin'], keyTools: ['groovy', 'groovyc', 'groovysh', 'java'],
