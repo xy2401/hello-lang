@@ -15,4 +15,4 @@
 | Python / Ruby / PHP | 官方语言镜像 | 同一解释器环境 | 解释器、包管理器、文档/交互工具 | 语法检查 → 运行 |
 | HTML / CSS | Node 工具链 | Nginx | `html-validate` / `stylelint` / `nginx` | 校验 → 静态服务 → HTTP 断言 |
 
-完整 PATH 与 vendor bin 清单、命令原文和断言位于各产品页的“Docker 验证证据”。首次真实采集由手动 `collect-docker-outputs` 工作流完成。
+完整 PATH 与 vendor bin 清单、命令原文和断言位于各产品页的“Docker 验证证据”。工具盘点使用 `npm run collect:tools -- --lang java --plan` 查看所需镜像与前置示例。教学示例由 `collect:examples` 单独选择。

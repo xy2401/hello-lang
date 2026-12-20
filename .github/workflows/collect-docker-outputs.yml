@@ -1,62 +1,88 @@
-name: collect-docker-outputs
-
+name: Collect teaching examples
 on:
   workflow_dispatch:
-
-concurrency:
-  group: docker-evidence-main
-  cancel-in-progress: false
-
+    inputs:
+      tool_sha:
+        description: Published 40-character hello-docker commit SHA
+        type: string
+        required: true
+      example:
+        description: Single registered path, including demos/
+        type: string
+      lang:
+        description: Language or runtime ID (required when example is empty)
+        type: string
+      version:
+        description: Optional toolchain version filter
+        type: string
+      image:
+        description: Override one image family with a local ID or pinned repository digest
+        type: string
+      engine:
+        type: choice
+        options: [docker, podman]
+        default: docker
+      prepare:
+        description: Explicitly fetch only the selected digest references on this runner
+        type: boolean
+        default: false
+permissions:
+  contents: read
 jobs:
-  collect-and-build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-
-    permissions:
-      contents: write
-
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      HELLO_DOCKER_TOOL_SHA: ${{ inputs.tool_sha }}
+      HELLO_DOCKER_HOME: ${{ github.workspace }}/hello-docker
+      EXAMPLE: ${{ inputs.example }}
+      LANG_ID: ${{ inputs.lang }}
+      VERSION: ${{ inputs.version }}
+      IMAGE: ${{ inputs.image }}
+      ENGINE: ${{ inputs.engine }}
+      PREPARE: ${{ inputs.prepare }}
     steps:
-      - name: 📥 检出项目代码
-        uses: actions/checkout@v4
+      - name: Validate tool and selection
+        run: |
+          [[ "$HELLO_DOCKER_TOOL_SHA" =~ ^[a-f0-9]{40}$ ]]
+          [[ -n "$EXAMPLE" || -n "$LANG_ID" ]]
+          [[ "$ENGINE" == docker || "$ENGINE" == podman ]]
+      - uses: actions/checkout@v4
         with:
-          ref: main
-
-      - name: 🟢 配置 Node.js 环境
-        uses: actions/setup-node@v4
+          path: product
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: xy2401/hello-docker
+          ref: ${{ inputs.tool_sha }}
+          path: hello-docker
+          persist-credentials: false
+      - uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
-
-      - name: 📦 安装依赖
-        run: npm ci
-
-      - name: 🔐 检查高危依赖漏洞
-        run: npm audit --audit-level=high
-
-      - name: 🐳 运行 Docker 代码输出自动化收集
-        run: npm run collect:docker
-
-      - name: 🏗️ 验证项目与 VitePress 生产构建
-        run: npm run check
-
-      - name: 💾 提交采集证据到 main
+      - name: Capture registered examples
+        working-directory: product
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- .env.versions ':(glob)demos/**/*.out.txt'
-          if git diff --cached --quiet; then
-            echo "Docker evidence is unchanged."
-            exit 0
+          args=("--engine=$ENGINE")
+          if [[ -n "$EXAMPLE" ]]; then args+=("--example=$EXAMPLE"); fi
+          if [[ -n "$LANG_ID" ]]; then args+=("--lang=$LANG_ID"); fi
+          if [[ -n "$VERSION" ]]; then args+=("--version=$VERSION"); fi
+          if [[ -n "$IMAGE" ]]; then args+=("--image=$IMAGE"); fi
+          plan="$RUNNER_TEMP/examples.json"
+          node scripts/run-docker-demos.js "${args[@]}" --plan > "$plan"
+          if [[ "$PREPARE" == true ]]; then
+            while IFS= read -r ref; do
+              "$ENGINE" pull "$ref"
+            done < <(jq -r '.[].imageRef | select(contains("@sha256:"))' "$plan" | sort -u)
           fi
-          git commit -m "chore: update Docker evidence (run $GITHUB_RUN_ID)"
-          git push origin HEAD:main
-
-      - name: 📦 上传镜像锁与证据快照备份
-        uses: actions/upload-artifact@v4
+          node scripts/run-docker-demos.js "${args[@]}"
+          mkdir ../evidence
+          while IFS= read -r src; do
+            cp --parents -- "$src.example.json" ../evidence/
+          done < <(jq -r '.[].sourceFile' "$plan")
+      - uses: actions/upload-artifact@v4
         with:
-          name: hello-lang-docker-evidence-${{ github.run_id }}
-          path: |
-            .env.versions
-            demos/**/*.out.txt
-          include-hidden-files: true
+          name: teaching-examples-${{ github.run_id }}
+          path: evidence/
           if-no-files-found: error
+          retention-days: 14

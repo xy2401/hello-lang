@@ -1,22 +1,10 @@
-import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { demosBySource } from './docker-demo-configs.js';
-
-// Git checkouts use both LF and CRLF. Keep all other source/output bytes significant.
-const normalize = text => text.replace(/\r\n/g, '\n');
-const hash = text => createHash('sha256').update(normalize(text)).digest('hex');
-
-function demoSource(root, sourceFile) {
-  const demo = demosBySource.get(sourceFile);
-  if (!demo) throw new Error(`示例未登记：${sourceFile}`);
-  // Environment probes such as java -version have no separate source file.
-  const source = demo.cmd ?? fs.readFileSync(path.join(root, sourceFile), 'utf8');
-  return { image: demo.image, sha256: hash(source) };
-}
+import { readExample } from './shared-capture/examples/record.mjs';
+import { isPlaceholder, languageExamples } from './example-config.js';
 
 function parseRecord(raw) {
-  const match = normalize(raw).match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  const match = raw.replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if (!match) return null;
   const meta = Object.create(null);
   for (const line of match[1].split('\n')) {
@@ -27,14 +15,8 @@ function parseRecord(raw) {
   return { meta, output: match[2] };
 }
 
-// Known synthetic success messages must never appear as the output of a program.
-function isPlaceholder(output) {
-  return /^=== (C#|Kotlin|Lua|Common Lisp|Rust) .+ ===\n\1 DSA tests passed successfully\.$/.test(output.trim())
-    || /^=== Executed .+ ===\nOutput verification completed\.$/.test(output.trim());
-}
-
 /** The site, offline checks and workspace reports all use these effective statuses. */
-export function parseDemoEvidence(raw, root, sourceFile) {
+export function parseDemoEvidence(raw) {
   const notice = (status, message) => ({ status, output: '', message });
   if (!raw) return notice('missing', '尚未采集该示例。');
   const parsed = parseRecord(raw);
@@ -50,54 +32,22 @@ export function parseDemoEvidence(raw, root, sourceFile) {
   }
   if (meta.status === 'snapshot') return { status: 'snapshot', output, message: '历史示例输出，尚未核验。' };
   if (meta.status !== 'verified') return notice('error', '快照状态无效。');
-  if (!meta.execution) return { status: 'unverified', output, message: '执行来源未记录，结果仅供参考。' };
-
-  const source = demoSource(root, sourceFile);
-  if (meta.sourceFile !== sourceFile || source.sha256 !== meta.sourceSha256 || hash(output) !== meta.outputSha256) {
-    return notice('error', '来源、源码或输出与采集记录不一致，请重新采集。');
-  }
-  if (!Number.isFinite(Date.parse(meta.capturedAt)) || !/^\d+$/.test(meta.timeMs)) {
-    return notice('error', '采集时间或耗时无效。');
-  }
-  const result = { output, exitCode: 0, timeMs: Number(meta.timeMs), capturedAt: meta.capturedAt };
-  if (meta.execution === 'local' && meta.runtime?.trim()) {
-    return { ...result, status: 'local', runtime: meta.runtime };
-  }
-  if (meta.execution === 'docker' && meta.dockerImage === source.image && /^sha256:[0-9a-f]{64}$/.test(meta.imageId)) {
-    return { ...result, status: 'docker', runtime: meta.imageId };
-  }
-  return notice('error', '采集环境或镜像标识缺失，无法核对执行来源。');
+  if (meta.execution) return notice('error', '仅接受可核验的容器示例记录。');
+  return { status: 'unverified', output, message: '执行来源未记录，结果仅供参考。' };
 }
 
 export function readDemoEvidence(root, sourceFile) {
+  const task = languageExamples.get(sourceFile);
+  if (!task) throw new Error('示例未登记：' + sourceFile);
+  try {
+    const record = readExample(root, task);
+    if (record) {
+      if (task.illustration) record.message = '此程序包含示意性输出，运行成功无法证明其中的性能数据或环境状态。';
+      return record;
+    }
+  } catch {
+    return { status: 'error', output: '', message: '容器示例与当前源码、命令、镜像来源或断言不一致。' };
+  }
   const file = path.join(root, sourceFile + '.out.txt');
-  return parseDemoEvidence(fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '', root, sourceFile);
-}
-
-// A failing command throws before a record can be staged. The caller publishes a
-// complete batch only after all demos have finished successfully.
-export function captureDockerDemo(root, sourceFile, imageId, run) {
-  const source = demoSource(root, sourceFile);
-  const capturedAt = new Date().toISOString();
-  const start = Date.now();
-  const { output, exitCode } = run();
-  if (exitCode !== 0) throw new Error(`${sourceFile} 执行失败，退出码 ${exitCode}`);
-  const timeMs = Date.now() - start;
-  const text = normalize(output);
-  const raw = `---
-status: verified
-execution: docker
-sourceFile: ${sourceFile}
-sourceSha256: ${source.sha256}
-outputSha256: ${hash(text)}
-capturedAt: "${capturedAt}"
-dockerImage: "${source.image}"
-imageId: "${imageId}"
-timeMs: ${timeMs}
-exitCode: ${exitCode}
----
-${text}`;
-  const result = parseDemoEvidence(raw, root, sourceFile);
-  if (result.status !== 'docker') throw new Error(`${sourceFile} 采集失败：${result.message}`);
-  return { raw, timeMs };
+  return parseDemoEvidence(fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '');
 }

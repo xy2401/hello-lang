@@ -79,47 +79,47 @@ export const demoConfigs = [
   { lang: 'common-lisp', image: 'clfoundation/sbcl:2.6.8', file: 'lisp/dsa/sorting/quick_sort.lisp' },
 
   // Java LTS Environment Demos
-  { lang: 'java', image: 'eclipse-temurin:8-jdk-alpine', file: 'java/jdk8/env', cmd: 'docker run --rm eclipse-temurin:8-jdk-alpine java -version 2>&1' },
-  { lang: 'java', image: 'eclipse-temurin:11-jdk-alpine', file: 'java/jdk11/env', cmd: 'docker run --rm eclipse-temurin:11-jdk-alpine java -version 2>&1' },
-  { lang: 'java', image: 'eclipse-temurin:17-jdk-alpine', file: 'java/jdk17/env', cmd: 'docker run --rm eclipse-temurin:17-jdk-alpine java -version 2>&1' },
-  { lang: 'java', image: 'eclipse-temurin:21-jdk-alpine', file: 'java/jdk21/env', cmd: 'docker run --rm eclipse-temurin:21-jdk-alpine java -version 2>&1' },
-  { lang: 'java', image: 'eclipse-temurin:25-jdk-alpine', file: 'java/jdk25/env', cmd: 'docker run --rm eclipse-temurin:25-jdk-alpine java -version 2>&1' },
+  { lang: 'java', image: 'eclipse-temurin:8-jdk-alpine', file: 'java/jdk8/env', probe: true },
+  { lang: 'java', image: 'eclipse-temurin:11-jdk-alpine', file: 'java/jdk11/env', probe: true },
+  { lang: 'java', image: 'eclipse-temurin:17-jdk-alpine', file: 'java/jdk17/env', probe: true },
+  { lang: 'java', image: 'eclipse-temurin:21-jdk-alpine', file: 'java/jdk21/env', probe: true },
+  { lang: 'java', image: 'eclipse-temurin:25-jdk-alpine', file: 'java/jdk25/env', probe: true },
 
   // Node.js LTS Environment Demos
-  { lang: 'js', image: 'node:14-alpine', file: 'js/node14_env', cmd: 'docker run --rm node:14-alpine node -v' },
-  { lang: 'js', image: 'node:16-alpine', file: 'js/node16_env', cmd: 'docker run --rm node:16-alpine node -v' },
-  { lang: 'js', image: 'node:18-alpine', file: 'js/node18_env', cmd: 'docker run --rm node:18-alpine node -v' },
-  { lang: 'js', image: 'node:20-alpine', file: 'js/node20_env', cmd: 'docker run --rm node:20-alpine node -v' },
-  { lang: 'js', image: 'node:22-alpine', file: 'js/node22_env', cmd: 'docker run --rm node:22-alpine node -v' },
+  { lang: 'js', image: 'node:14-alpine', file: 'js/node14_env', probe: true },
+  { lang: 'js', image: 'node:16-alpine', file: 'js/node16_env', probe: true },
+  { lang: 'js', image: 'node:18-alpine', file: 'js/node18_env', probe: true },
+  { lang: 'js', image: 'node:20-alpine', file: 'js/node20_env', probe: true },
+  { lang: 'js', image: 'node:22-alpine', file: 'js/node22_env', probe: true },
 
   // Python Environment Demos
-  { lang: 'python', image: 'python:3.10-slim', file: 'python/py310_env', cmd: 'docker run --rm python:3.10-slim python --version' },
-  { lang: 'python', image: 'python:3.12-slim', file: 'python/py312_env', cmd: 'docker run --rm python:3.12-slim python --version' },
+  { lang: 'python', image: 'python:3.10-slim', file: 'python/py310_env', probe: true },
+  { lang: 'python', image: 'python:3.12-slim', file: 'python/py312_env', probe: true },
 
   // C++ Environment Demos
-  { lang: 'cpp', image: 'gcc:13', file: 'cpp/gcc13_env', cmd: 'docker run --rm gcc:13 gcc --version' },
-  { lang: 'cpp', image: 'gcc:14', file: 'cpp/gcc14_env', cmd: 'docker run --rm gcc:14 gcc --version' },
+  { lang: 'cpp', image: 'gcc:13', file: 'cpp/gcc13_env', probe: true },
+  { lang: 'cpp', image: 'gcc:14', file: 'cpp/gcc14_env', probe: true },
 
   // Rust Environment Demos
-  { lang: 'rust', image: 'rust:1.75-alpine', file: 'rust/rust175_env', cmd: 'docker run --rm rust:1.75-alpine rustc --version' },
+  { lang: 'rust', image: 'rust:1.75-alpine', file: 'rust/rust175_env', probe: true },
 
   // Go Environment Demos
-  { lang: 'go', image: 'golang:1.22-alpine', file: 'go/go122_env', cmd: 'docker run --rm golang:1.22-alpine go version' },
+  { lang: 'go', image: 'golang:1.22-alpine', file: 'go/go122_env', probe: true },
 
   // PHP Environment Demos
-  { lang: 'php', image: 'php:8.3-alpine', file: 'php/env', cmd: 'docker run --rm php:8.3-alpine php -v' },
+  { lang: 'php', image: 'php:8.3-alpine', file: 'php/env', probe: true },
   { lang: 'php', image: 'php:8.3-alpine', file: 'php/php8_demo.php' },
 
   // C# / .NET Environment Demos
-  { lang: 'csharp', image: 'mcr.microsoft.com/dotnet/sdk:8.0-alpine', file: 'csharp/env', cmd: 'docker run --rm mcr.microsoft.com/dotnet/sdk:8.0-alpine dotnet --version' },
+  { lang: 'csharp', image: 'mcr.microsoft.com/dotnet/sdk:8.0-alpine', file: 'csharp/env', probe: true },
   { lang: 'csharp', image: 'mcr.microsoft.com/dotnet/sdk:8.0-alpine', file: 'csharp/dotnet8_demo.cs' },
 
   // Ruby Environment Demos
-  { lang: 'ruby', image: 'ruby:3.3-alpine', file: 'ruby/env', cmd: 'docker run --rm ruby:3.3-alpine ruby -v' },
+  { lang: 'ruby', image: 'ruby:3.3-alpine', file: 'ruby/env', probe: true },
   { lang: 'ruby', image: 'ruby:3.3-alpine', file: 'ruby/ruby3_demo.rb' },
 
   // Kotlin Environment Demos
-  { lang: 'kotlin', image: 'hello-lang-kotlin:2.0.10', file: 'kotlin/env', cmd: 'docker run --rm hello-lang-kotlin:2.0.10 kotlinc -version 2>&1' },
+  { lang: 'kotlin', image: 'hello-lang-kotlin:2.0.10', file: 'kotlin/env', probe: true },
   { lang: 'kotlin', image: 'hello-lang-kotlin:2.0.10', file: 'kotlin/kotlin2_demo.kt' },
 
   // JDK 8 Features
@@ -192,55 +192,6 @@ export const demoConfigs = [
 
 export const demosBySource = new Map(demoConfigs.map(conf => [`demos/${conf.file}`, conf]));
 
-export function demoCommand(conf, rootDir) {
-  if (conf.cmd) return conf.cmd;
-  const parts = conf.file.split('/');
-  const fileName = parts.pop();
-  const dirRelative = 'demos/' + parts.join('/');
-  const className = fileName.replace('.java', '');
-  const mount = `-v "${rootDir}:/app:ro" -w "/app/${dirRelative}"`;
-  let command = '';
-
-  if (conf.lang === 'java') {
-    const preview = conf.file.includes('jdk25') ? '--enable-preview --source 25' : '';
-    const runPreview = conf.file.includes('jdk25') ? '--enable-preview' : '';
-    command = `docker run --rm ${mount} ${conf.image} sh -c "mkdir -p /tmp/classes && javac ${preview} -d /tmp/classes ${fileName} && java ${runPreview} -cp /tmp/classes ${className}"`;
-  } else if (conf.lang === 'python') {
-    command = `docker run --rm ${mount} ${conf.image} python ${fileName}`;
-  } else if (conf.lang === 'js') {
-    command = fileName.endsWith('.ts')
-      ? `docker run --rm ${mount} ${conf.image} sh -c "/app/node_modules/.bin/tsc --target ES2020 --module commonjs --outDir /tmp/ts ${fileName} && node /tmp/ts/${fileName.replace('.ts', '.js')}"`
-      : `docker run --rm ${mount} ${conf.image} node ${fileName}`;
-  } else if (conf.lang === 'cpp') {
-    const standard = fileName.includes('cpp11') ? 'c++11' : fileName.includes('cpp23') ? 'c++23' : 'c++20';
-    command = `docker run --rm ${mount} ${conf.image} sh -c "g++ -std=${standard} ${fileName} -o /tmp/demo && /tmp/demo"`;
-  } else if (conf.lang === 'c') {
-    command = `docker run --rm ${mount} ${conf.image} sh -c "gcc -std=c11 -Wall -Wextra -Wpedantic ${fileName} -o /tmp/demo && /tmp/demo"`;
-  } else if (conf.lang === 'rust') {
-    const edition = fileName.includes('async') ? '2018' : '2021';
-    command = `docker run --rm ${mount} ${conf.image} sh -c "rustc --edition ${edition} ${fileName} -o /tmp/demo && /tmp/demo"`;
-  } else if (conf.lang === 'go') {
-    command = `docker run --rm ${mount} ${conf.image} go run ${fileName}`;
-  } else if (conf.lang === 'php') {
-    command = `docker run --rm ${mount} ${conf.image} php ${fileName}`;
-  } else if (conf.lang === 'ruby') {
-    command = `docker run --rm ${mount} ${conf.image} ruby ${fileName}`;
-  } else if (conf.lang === 'csharp') {
-    command = `docker run --rm ${mount} ${conf.image} sh -c "mkdir -p /tmp/demo && cp ${fileName} /tmp/demo/Program.cs && cp /app/scripts/csharp-demo.csproj /tmp/demo/Demo.csproj && dotnet run --project /tmp/demo/Demo.csproj"`;
-  } else if (conf.lang === 'kotlin') {
-    command = `docker run --rm ${mount} ${conf.image} sh -c "kotlinc ${fileName} -include-runtime -d /tmp/demo.jar && java -jar /tmp/demo.jar"`;
-  } else if (conf.lang === 'common-lisp') {
-    command = `docker run --rm ${mount} ${conf.image} sbcl --script ${fileName}`;
-  } else if (conf.lang === 'scheme') {
-    command = `docker run --rm ${mount} ${conf.image} guile -s ${fileName}`;
-  } else if (conf.lang === 'clojure') {
-    command = `docker run --rm ${mount} ${conf.image} clojure -M ${fileName}`;
-  } else if (conf.lang === 'racket') {
-    command = `docker run --rm ${mount} ${conf.image} racket ${fileName}`;
-  } else if (conf.lang === 'lua') {
-    command = `docker run --rm ${mount} ${conf.image} lua ${fileName}`;
-  }
-
-  if (!command) throw new Error(`未配置 ${conf.lang} 的执行器`);
-  return command;
+export function demoCommand(conf) {
+  return 'npm run collect:examples -- --example demos/' + conf.file;
 }

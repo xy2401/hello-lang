@@ -5,7 +5,19 @@ import { readDemoEvidence } from '../../../../scripts/demo-evidence.js';
 const root = fileURLToPath(new URL('../../../../', import.meta.url));
 
 interface DemoOutput {
-  status: 'docker' | 'local' | 'snapshot' | 'unverified' | 'placeholder' | 'missing' | 'error';
+  status: 'container' | 'snapshot' | 'unverified' | 'placeholder' | 'missing' | 'error';
+  execution?: 'local-wsl' | 'github-actions';
+  engine?: { name: 'podman' | 'docker'; version: string; rootless: boolean };
+  imageId?: string;
+  imageRef?: string;
+  workflowUrl?: string | null;
+  sourceRepository?: string;
+  sourceSha?: string;
+  sourceDirty?: boolean;
+  toolSha?: string;
+  toolDirty?: boolean;
+  command?: string;
+  stderr?: string;
   output: string;
   message?: string;
   exitCode?: number;

@@ -69,11 +69,13 @@ function checkOutputReferences(file, content) {
     }
     const demo = demosBySource.get(source);
     if (!demo) errors.push(`${relative(file)} 引用了未在采集器登记的示例: ${source}`);
-    else if (demo.image !== image || !demoCommand(demo, '$(pwd)').includes(image)) {
+    else if (demo.image !== image || demoCommand(demo) !== 'npm run collect:examples -- --example ' + source) {
       errors.push(`${relative(file)} 的 ${source} 镜像与采集器不一致: ${image}`);
     }
     const output = path.join(rootDir, `${source}.out.txt`);
-    if (!fs.existsSync(output)) errors.push(`${relative(file)} 缺少输出快照: ${relative(output)}`);
+    if (!fs.existsSync(output) && !fs.existsSync(path.join(rootDir, source + '.example.json'))) {
+      errors.push(`${relative(file)} 缺少示例记录: ${source}`);
+    }
   }
 }
 
@@ -157,7 +159,7 @@ for (const file of generatedFiles) errors.push(`不应提交编译产物: ${rela
 // Product inventory/session/assert records have their own check:docker-catalog.
 const counts = {};
 for (const [source, demo] of demosBySource) {
-  if (!demo.cmd && !fs.existsSync(path.join(rootDir, source))) {
+  if (!demo.probe && !fs.existsSync(path.join(rootDir, source))) {
     errors.push(`已登记示例缺少源码：${source}`);
     continue;
   }

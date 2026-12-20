@@ -1,73 +1,73 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { captureDockerDemo, parseDemoEvidence } from './demo-evidence.js';
+import { parseDemoEvidence } from './demo-evidence.js';
+import { languageExamples } from './example-config.js';
+import { demoCommand, demosBySource } from './docker-demo-configs.js';
+import { makeRecord, sources, verifyRecord } from './shared-capture/examples/record.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const source = 'demos/csharp/dsa/dp/KnapsackDemo.cs';
-const imageId = 'sha256:' + 'a'.repeat(64);
-const result = () => ({ output: 'Max Value: 7\n', exitCode: 0 });
-const capture = (run = result) => captureDockerDemo(root, source, imageId, run).raw;
-const parse = raw => parseDemoEvidence(raw, root, source);
 const snapshot = (status, body, exitCode = 0) => `---\nstatus: ${status}\nexitCode: ${exitCode}\n---\n${body}\n`;
+const imageId = 'sha256:' + 'a'.repeat(64);
+const runtime = version => ({ stdout: '', stderr: 'openjdk version "' + version + '"\n', exitCode: 0, timeMs: 5 });
 
-test('只给有采集来源且输入输出匹配的 Docker 记录标记实测', () => {
-  const raw = capture();
-  const record = parse(raw.replaceAll('\n', '\r\n'));
-  assert.equal(record.status, 'docker');
-  assert.equal(record.runtime, imageId);
-  assert.equal(record.exitCode, 0);
-  assert.equal(record.output, result().output);
-  for (const altered of [
-    raw.replace('Max Value: 7', 'Max Value: 6'),
-    raw.replace(/sourceSha256: .+/, 'sourceSha256: bad'),
-    raw.replace(/sourceFile: .+/, 'sourceFile: demos/elsewhere'),
-    raw.replace(/dockerImage: .+/, 'dockerImage: other'),
-    raw.replace(/capturedAt: .+/, 'capturedAt: null'),
-    raw.replace(imageId, 'none'),
-    raw.replace('exitCode: 0', 'exitCode: 1'),
-    raw.replace('status: verified', 'status: verified\nstatus: snapshot'),
-  ]) assert.equal(parse(altered).status, 'error');
-  assert.throws(() => captureDockerDemo(root, source, 'unresolved', result), /镜像标识/);
-});
-
-test('执行异常或非零退出时不会生成成功记录', () => {
-  assert.throws(() => capture(() => { throw new Error('compiler failed'); }), /compiler failed/);
-  assert.throws(() => capture(() => ({ exitCode: 2, output: 'failed' })), /退出码 2/);
-  const failed = parse(snapshot('error', 'compiler failed', 2));
-  assert.equal(failed.status, 'error');
-  assert.equal(failed.exitCode, 2);
-  assert.match(failed.output, /compiler failed/);
-});
-
-test('固定通过文案和异常占位都不会渲染成程序输出', () => {
-  for (const language of ['C#', 'Kotlin', 'Lua', 'Common Lisp', 'Rust']) {
-    const text = `=== ${language} KnapsackDemo ===\n${language} DSA tests passed successfully.`;
-    const parsed = parse(snapshot('verified', text));
-    assert.equal(parsed.status, 'placeholder');
-    assert.equal(parsed.output, '');
-    assert.equal(parsed.exitCode, undefined);
-    assert.throws(() => capture(() => ({ output: text, exitCode: 0 })), /固定成功文案/);
+test('Java 41 份源码和 5 条版本探针分开登记，镜像不由页面参数决定', () => {
+  assert.equal(languageExamples.size, demosBySource.size);
+  const java = [...languageExamples.values()].filter(x => x.language === 'java');
+  const probes = java.filter(x => !x.argv);
+  assert.equal(java.length - probes.length, 41);
+  assert.deepEqual(probes.map(x => x.version), ['8', '11', '17', '21', '25']);
+  for (const task of java) {
+    assert.deepEqual(task.versionArgv, ['java', '-version']);
+    assert.match(demoCommand(demosBySource.get(task.sourceFile)), /^npm run collect:examples -- --example demos\/java\//);
+    if (task.argv) assert(task.argv.some(arg => arg.startsWith('/src/')));
   }
-  const caught = parse(snapshot('verified', '=== Executed example.cpp ===\nOutput verification completed.'));
-  assert.equal(caught.status, 'placeholder');
-  assert.equal(caught.output, '');
+  assert.equal(languageExamples.get('demos/java/jdk11/SingleFileApp.java').argv[0], 'java');
+  assert.match(languageExamples.get('demos/java/jdk25/JEP507_PrimitivePatterns.java').argv.join(' '), /--enable-preview/);
 });
 
-test('区分本机实测、来源待核验、历史快照与缺失记录', () => {
-  const local = capture().replace('execution: docker', 'execution: local\nruntime: dotnet 8')
-    .replace(/^dockerImage: .+\nimageId: .+\n/m, '');
-  assert.equal(parse(local).status, 'local');
-  assert.equal(parse(snapshot('verified', 'sample')).status, 'unverified');
-  assert.equal(parse(snapshot('snapshot', 'sample')).status, 'snapshot');
-  assert.equal(parse(snapshot('snapshot', '尚未采集', -1)).status, 'missing');
-  assert.equal(parse('').status, 'missing');
-  assert.equal(parse('invalid').status, 'error');
+test('Java 探针严格校验版本、工作流来源和当前命令，拒绝宿主机和模拟来源', () => {
+  const probe = languageExamples.get('demos/java/jdk8/env');
+  const origin = {
+    engine: { name: 'podman', rootless: true, version: '5.7.0' }, execution: 'local-wsl',
+    sourceRepository: 'https://github.com/xy2401/hello-lang', sourceSha: '1'.repeat(40), sourceDirty: false,
+    toolSha: '2'.repeat(40), toolDirty: false, workflowUrl: null,
+  };
+  const build = change => makeRecord(probe, sources(root, probe), {
+    origin, imageRef: imageId, imageId, capturedAt: '2026-12-20T00:00:00.000Z',
+    versionResult: runtime('1.8.0_492'), programResult: null, ...change,
+  });
+  const record = build();
+  assert.equal(verifyRecord(root, probe, record).status, 'container');
+  assert.throws(() => build({ versionResult: runtime('11.0.32') }), /JDK/);
+  assert.throws(() => build({ origin: { ...origin, engine: { ...origin.engine, rootless: false } } }));
+  for (const execution of ['local', 'fixture', 'github-actions']) {
+    assert.throws(() => build({ origin: { ...origin, execution } }));
+  }
+  assert.throws(() => verifyRecord(root, { ...probe, versionArgv: ['java', '--version'] }, record));
+  assert.throws(() => verifyRecord(root, probe, { ...record, outputSha256: 'a'.repeat(64) }));
 });
 
-test('环境查询以注册命令为输入，输出不能跨示例复用', () => {
-  const probe = 'demos/cpp/gcc14_env';
-  const { raw } = captureDockerDemo(root, probe, imageId, result);
-  assert.equal(parseDemoEvidence(raw, root, probe).status, 'docker');
-  assert.equal(parse(raw).status, 'error');
+test('旧文本按原始状态归档，固定文案和无来源记录都不授予实测状态', () => {
+  assert.equal(parseDemoEvidence(snapshot('snapshot', 'old')).status, 'snapshot');
+  assert.equal(parseDemoEvidence(snapshot('snapshot', 'missing', -1)).status, 'missing');
+  assert.equal(parseDemoEvidence(snapshot('verified', 'old')).status, 'unverified');
+  assert.equal(parseDemoEvidence(snapshot('error', 'failed', 2)).status, 'error');
+  assert.equal(parseDemoEvidence(snapshot('verified\nexecution: local', 'host')).status, 'error');
+  assert.equal(parseDemoEvidence('').status, 'missing');
+  assert.equal(parseDemoEvidence('invalid').status, 'error');
+  for (const language of ['C#', 'Kotlin', 'Lua', 'Common Lisp', 'Rust']) {
+    const text = '=== ' + language + ' Test ===\n' + language + ' DSA tests passed successfully.';
+    assert.equal(parseDemoEvidence(snapshot('verified', text)).status, 'placeholder');
+    assert.throws(() => languageExamples.get('demos/csharp/BasicDemo.cs').assertOutput(text, ''), /固定成功文案/);
+  }
+});
+
+test('不能以零退出码替代教学断言', () => {
+  const basic = languageExamples.get('demos/python/basic_demo.py');
+  basic.assertVersion('Python 3.12.5');
+  assert.throws(() => basic.assertVersion('Python 3.11.9'));
+  basic.assertOutput('Calculated Bonus: $850.05\nPerson Info: Alice (25 years old)', '');
+  assert.throws(() => basic.assertOutput('ok', ''), /程序结果/);
+  assert.throws(() => languageExamples.get('demos/javascript/dsa/trees/bst.js').assertOutput('ok', 'Assertion failed: missing'));
 });

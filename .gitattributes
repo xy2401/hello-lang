@@ -2,3 +2,8 @@
 /support/capture/** text eol=lf
 # These bytes are addressed by SHA-256; checkout must not rewrite newlines.
 /docs/public/docker-data/** -text
+/.env.versions text eol=lf
+/support/docker/** text eol=lf
+/demos/python/basic_demo.py text eol=lf
+/demos/*/docker-pilot/** -text
+/demos/**/*.example.json -text

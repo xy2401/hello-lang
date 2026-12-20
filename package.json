@@ -10,7 +10,8 @@
     "docs:dev": "vitepress dev docs --host 127.0.0.1 --port 24042 --strictPort",
     "docs:build": "vitepress build docs",
     "docs:preview": "vitepress preview docs --host 127.0.0.1 --port 24042 --strictPort",
-    "collect:docker": "node scripts/initialize-docker-evidence.js && node scripts/run-docker-demos.js",
+    "collect:examples": "node scripts/run-docker-demos.js",
+    "collect:tools": "node scripts/collect-tooling.js",
     "check:docker-catalog": "node scripts/check-docker-catalog.js",
     "check:web": "html-validate --config scripts/htmlvalidate.json demos/html/basic_demo.html demos/html/html5_demo.html demos/html/data_structures_demo.html demos/html/algorithms_demo.html demos/css/data_structures_fixture.html demos/css/algorithms_fixture.html && stylelint demos/css/basic_demo.css demos/css/modern_css_demo.css demos/css/data_structures_demo.css demos/css/algorithms_demo.css --config scripts/stylelint.config.mjs",
     "check:versions": "node scripts/check-version-docs.js",
@@ -24,8 +25,11 @@
     "test:evidence": "node --test scripts/test-demo-evidence.mjs",
     "test": "npm run test:runner && npm run test:keyboard && npm run test:evidence",
     "check": "npm run check:versions && npm run check:installs && npm run check:cli && npm run check:packages && npm run check:c2w && npm run check:project && npm run check:docker-catalog && npm run check:web && npm test && npm run docs:build",
-    "docker:plan": "node scripts/docker-pilot.mjs plan",
-    "docker:check": "node scripts/docker-pilot.mjs check-manifest"
+    "docker:plan": "node scripts/shared-capture/project.mjs plan --manifest support/docker/python-basic.json",
+    "docker:check": "node scripts/shared-capture/project.mjs check-manifest --manifest support/docker/python-basic.json",
+    "docker:run": "node scripts/shared-capture/project.mjs run --manifest support/docker/python-basic.json",
+    "docker:verify": "node scripts/shared-capture/project.mjs check-evidence --manifest support/docker/python-basic.json",
+    "docker:import": "node scripts/shared-capture/project.mjs import-evidence --manifest support/docker/python-basic.json"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

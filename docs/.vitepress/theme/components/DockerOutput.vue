@@ -1,16 +1,20 @@
 <template>
   <div class="hw-console">
-    <!-- Compact Minimalist Metadata Bar -->
     <div class="hw-console-header">
       <div class="header-left">
         <span :class="['status-badge', statusBadgeClass]">{{ statusLabel }}</span>
-        <span class="image-tag">复现镜像 <code>{{ image }}</code></span>
+        <span v-if="parsedData.engine" class="image-tag">
+          {{ parsedData.execution === 'local-wsl' ? 'WSL' : 'GitHub Actions' }} ·
+          {{ parsedData.engine.name === 'podman' ? 'Podman' : 'Docker' }} {{ parsedData.engine.version }}
+          {{ parsedData.engine.rootless ? ' · Rootless' : '' }}
+        </span>
+        <span v-else class="image-tag">参考镜像 <code>{{ image }}</code></span>
       </div>
       <div class="header-right">
         <span v-if="parsedData.timeMs !== undefined">耗时 {{ parsedData.timeMs }} ms</span>
         <span v-if="parsedData.exitCode !== undefined">退出码 {{ parsedData.exitCode }}</span>
-        <button v-if="copyableDockerCmd" type="button" class="hw-tag-docker" @click="copyDockerCmd">
-          {{ copied ? '✓ 已复制' : '复制 Docker 命令' }}
+        <button v-if="captureCommand" type="button" class="hw-tag-docker" @click="copyCaptureCommand">
+          {{ copied ? '✓ 已复制' : '复制采集命令' }}
         </button>
       </div>
     </div>
@@ -19,7 +23,14 @@
     <details v-if="parsedData.runtime" class="evidence-note">
       <summary>采集信息</summary>
       <div>采集时间 {{ parsedData.capturedAt }}</div>
-      <div>{{ parsedData.status === 'docker' ? '镜像 ID' : '运行环境' }} <code>{{ parsedData.runtime }}</code></div>
+      <div>实际环境 <code>{{ parsedData.runtime }}</code></div>
+      <div v-if="parsedData.command">执行命令 <code>{{ parsedData.command }}</code></div>
+      <div>镜像 ID <code>{{ parsedData.imageId }}</code></div>
+      <div>项目提交 <code>{{ parsedData.sourceSha }}</code></div>
+      <div>工具提交 <code>{{ parsedData.toolSha }}</code></div>
+      <div v-if="parsedData.sourceDirty || parsedData.toolDirty">采集时工作区含未提交修改，请一并核对批次源码摘要。</div>
+      <a v-if="parsedData.workflowUrl" :href="parsedData.workflowUrl" target="_blank" rel="noopener noreferrer">查看采集工作流</a>
+      <pre v-if="parsedData.stderr">{{ parsedData.stderr }}</pre>
     </details>
     <div class="console-output" v-if="parsedData.output">
       <pre><code>{{ parsedData.output }}</code></pre>
@@ -41,8 +52,7 @@ const copied = ref(false);
 
 const parsedData = computed(() => data[props.sourceFile]);
 const statusLabel = computed(() => ({
-  docker: 'Docker 实测通过',
-  local: '本机实测通过',
+  container: '容器实测通过',
   snapshot: '历史快照',
   unverified: '来源待核验',
   placeholder: '未采集 · 占位记录',
@@ -52,18 +62,20 @@ const statusLabel = computed(() => ({
 
 const statusBadgeClass = computed(() => {
   if (parsedData.value.status === 'error') return 'error';
-  return ['docker', 'local'].includes(parsedData.value.status) ? 'success' : 'neutral';
+  return parsedData.value.status === 'container' ? 'success' : 'neutral';
 });
 
-const copyableDockerCmd = computed(() => {
+const captureCommand = computed(() => {
   const demo = demosBySource.get(props.sourceFile);
-  return demo ? demoCommand(demo, '$(pwd)') : '';
+  if (!demo) return '';
+  const ref = parsedData.value.imageRef;
+  return demoCommand(demo) + (ref ? ' --image ' + ref : '');
 });
 
-async function copyDockerCmd() {
-  if (!copyableDockerCmd.value) return;
+async function copyCaptureCommand() {
+  if (!captureCommand.value) return;
   try {
-    await navigator.clipboard.writeText(copyableDockerCmd.value);
+    await navigator.clipboard.writeText(captureCommand.value);
     copied.value = true;
     setTimeout(() => {
       copied.value = false;

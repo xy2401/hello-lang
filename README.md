@@ -90,7 +90,24 @@ npm run check:project
 npm run test:evidence
 ```
 
-文档开发和以上检查都不会启动 Docker。真实采集使用手动工作流 `collect-docker-outputs`，其中的 `npm run collect:docker` 会拉取镜像并执行示例。采集成功后保存镜像锁、示例与工具快照。示例执行失败时保留失败日志，停止提交本批快照。
+文档开发和以上检查不会启动容器。
+
+## 按示例采集
+
+使用已有 `hello-docker` 工具检出目录，默认位于同级 `../hello-docker`，也可设置 `HELLO_DOCKER_HOME`。以下命令只生成计划。
+
+```bash
+npm run collect:examples -- --lang java --version 21 --plan
+npm run collect:examples -- --example demos/java/jdk11/env --plan
+npm run collect:examples -- --example demos/python/basic_demo.py --plan
+npm run collect:tools -- --lang java --plan
+```
+
+去掉 `--plan` 后，WSL 只使用 rootless Podman 与本地镜像。默认按 `.env.versions` 查找，已有镜像也可传 `--image` 加完整 `sha256:` ID 或仓库摘要。没有本地镜像时停止。教学执行禁用网络，仅挂载所选示例的输入。TypeScript 需要已带 `tsc` 的镜像，缺工具时停止。
+
+每个选中案例写入独立的 `*.example.json`，版本命令、实际来源、镜像身份和断言都在读取时核验。旧 `*.out.txt` 作为原始记录保留。仅验证程序输出时，不能推导示意数据的性能结论。`collect:tools` 按产品执行 PATH 与工具盘点，读取同一镜像已有案例，HTML 和 CSS 另外核对验证器与 HTTP 响应。
+
+手动 `collect-docker-outputs` 需要提供已发布的 40 位工具提交号。仅显式勾选 `prepare` 时才在云端预取所选镜像摘要，结果通过 Actions artifact 提供审阅，不写入主分支。
 
 ### 4. 启动 VitePress 开发服务器
 ```bash
