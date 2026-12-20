@@ -105,7 +105,11 @@ npm run collect:tools -- --lang java --plan
 
 去掉 `--plan` 后，WSL 只使用 rootless Podman 与本地镜像。默认按 `.env.versions` 查找，已有镜像也可传 `--image` 加完整 `sha256:` ID 或仓库摘要。没有本地镜像时停止。教学执行禁用网络，仅挂载所选示例的输入。TypeScript 需要已带 `tsc` 的镜像，缺工具时停止。
 
-每个选中案例写入独立的 `*.example.json`，版本命令、实际来源、镜像身份和断言都在读取时核验。旧 `*.out.txt` 作为原始记录保留。仅验证程序输出时，不能推导示意数据的性能结论。`collect:tools` 按产品执行 PATH 与工具盘点，读取同一镜像已有案例，HTML 和 CSS 另外核对验证器与 HTTP 响应。
+每个选中案例写入独立的 `*.example.json`，版本命令、实际来源、镜像身份和断言都在读取时核验。旧 `*.out.txt` 作为原始记录保留。新增教学程序时，在 `scripts/example-assertions.js` 登记预期结果，使用实际计算值或可检验的范围。运行 `npm run test:evidence` 和 `npm run check:project` 可离线复核。各批次的运行版本和断言范围见[验证说明](docs/reference/docker-validation.md)。
+
+同一份工作区同时供 Windows 与 WSL 使用时，先核对两个仓库的 `git status --porcelain`。如果 Windows 按 `core.autocrlf=true` 检出，WSL 可在当前终端用 `export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.autocrlf GIT_CONFIG_VALUE_0=true` 对齐换行规则，再确认实际修改。采集时记录源码与工具的提交和工作区状态。
+
+`collect:tools` 按产品执行 PATH 与工具盘点，读取同一镜像已有案例，HTML 和 CSS 另外核对验证器与 HTTP 响应。
 
 手动 `collect-docker-outputs` 需要提供已发布的 40 位工具提交号。仅显式勾选 `prepare` 时才在云端预取所选镜像摘要，结果通过 Actions artifact 提供审阅，不写入主分支。
 

@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { parseDemoEvidence } from './demo-evidence.js';
 import { languageExamples } from './example-config.js';
 import { demoCommand, demosBySource } from './docker-demo-configs.js';
-import { makeRecord, sources, verifyRecord } from './shared-capture/examples/record.mjs';
+import { evidencePath, makeRecord, sources, verifyRecord } from './shared-capture/examples/record.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const snapshot = (status, body, exitCode = 0) => `---\nstatus: ${status}\nexitCode: ${exitCode}\n---\n${body}\n`;
@@ -103,4 +104,31 @@ test('拒绝输出缺行、伪成功、越界随机数和矛盾的内存用量',
     assert.throws(() => task.assertOutput(bad, ''), /程序结果/);
     assert.throws(() => task.assertOutput(good + '\nFAIL', ''), /程序结果/);
   }
+});
+
+test('回读已保存的采集记录，用原始命令结果检查错值和错误版本能否被拦截', t => {
+  let programs = 0;
+  let probes = 0;
+  for (const task of languageExamples.values()) {
+    const file = evidencePath(root, task);
+    if (!existsSync(file)) continue;
+    const record = JSON.parse(readFileSync(file, 'utf8'));
+    const view = verifyRecord(root, task, record);
+    assert.equal(view.status, 'container', task.sourceFile);
+    // 直接调用断言，避免仅因改动后的记录哈希不匹配而让反向测试通过。
+    assert.throws(() => task.assertVersion('other tool ' + task.version + '.0'), task.sourceFile);
+    if (task.argv) {
+      assert.deepEqual(record.assertions, ['runtime-version', 'expected-program-value'], task.sourceFile);
+      const wrong = view.output.trimEnd() + ' [wrong]';
+      assert.throws(() => task.assertOutput(wrong, view.stderr), /程序结果/, task.sourceFile);
+      assert.throws(() => task.assertOutput('Tests passed successfully.', ''), /程序结果/, task.sourceFile);
+      programs++;
+    } else {
+      assert.deepEqual(record.assertions, ['runtime-version'], task.sourceFile);
+      assert.equal(record.programResult, null, task.sourceFile);
+      probes++;
+    }
+  }
+  assert(programs > 0 && probes > 0);
+  t.diagnostic('已核对 ' + programs + ' 个程序，' + probes + ' 条独立版本查询');
 });

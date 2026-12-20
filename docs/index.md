@@ -5,7 +5,7 @@ title: "Hello Lang"
 hero:
   name: "🚀 Hello Lang"
   text: "按统一维度理解常用编程语言。"
-  tagline: "18 个语言与 Web 技术产品 · 统一语法骨架 · 版本演进矩阵 · Docker 验证"
+  tagline: "18 个语言与 Web 技术产品 · 统一语法骨架 · 版本演进矩阵 · 容器实测"
   image: /favicon.svg
   alt: Hello Lang - 编程语言学习平台
   actions:
@@ -27,8 +27,8 @@ features:
     title: 版本演进追踪
     details: 精确对比多版本 LTS 语法差异：Java 8→25, Python 3.8→3.14, Rust 2018→2024，理解技术演进脉络与设计哲学。
   - icon: 🐳
-    title: Docker 验证
-    details: 查看示例的输出快照和验证状态，复制对应命令在容器中复现结果。
+    title: 容器实测
+    details: 对照源码、输出与采集环境，复制带有镜像引用的命令复现结果。
   - icon: 💻
     title: 浏览器即时体验
     details: HTML/CSS/JS 支持 Live Edit、源码高亮切换、实时预览，所见即所得的交互式学习体验。

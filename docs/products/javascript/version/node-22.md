@@ -36,23 +36,23 @@
 
 ---
 
-## 5. 📂 目录高阶搜索与 `fs.readdir` 性能重构
-`fs.readdir` 与 `fs.readdirSync` 原生支持 `recursive: true` 递归文件遍历选项，性能比社区 Node 库快 3 倍。
+## 5. 📂 遍历子目录
+`fs.readdir` 与 `fs.readdirSync` 可通过 `recursive: true` 遍历子目录。练习时先用小目录对照返回的相对路径。
 
 ---
 
-## 6. 命令行模式支持文件 Glob 通配符 (`--glob`)
-运行命令行时原生支持文件名通配符匹配（例如 `node --test "src/**/*.test.js"`），避免因操作系统 Shell 通配符展开差异导致的差异。
+## 6. 选择测试文件
+使用 `node --test "src/**/*.test.js"` 选择测试文件时，用引号保留匹配模式，避免命令行提前展开通配符。
 
 ---
 
-## 7. ⏱️ 增强型 AsyncLocalStorage 性能
-对异步上下文跟踪模块 `node:async_hooks` 的 `AsyncLocalStorage` 进行了基于 C++ 内存布局的彻底重构，在微服务与 APM 链路追踪场景中开销降低 50%。
+## 7. ⏱️ 异步上下文
+可对照 [AsyncLocalStorage 示例](./node-14)，检查异步回调能否读到各自的请求标识。性能开销还取决于实际调用链和并发负载。
 
 ---
 
-## 8. 🛡️ 默认更新到 OpenSSL 3.2
-支持最新的 TLS 加密扩展与算法，增强了对基于 HTTP/3 和 QUIC 底层数据包的处理能力。
+## 8. 🛡️ 查询 OpenSSL 版本
+不同构建所用的 OpenSSL 版本可能不同。用 `node -p "process.versions.openssl"` 查看当前进程的版本。
 
 ## 运行示例
 

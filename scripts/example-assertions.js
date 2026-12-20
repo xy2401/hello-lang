@@ -94,7 +94,7 @@ const expected = {
   'java/jdk25/JEP506_ScopedValues.java': ['Outer: Alice', 'Inner: Bob', 'Restored: Alice', 'Bound after scope: false'],
   'java/jdk25/JEP519_CompactObjectHeaders.java': ['UseCompactObjectHeaders: true', 'Option origin: VM_CREATION'],
   'java/jdk25/JEP521_GenerationalShenandoah.java': [
-    'UseShenandoahGC: true', 'ShenandoahGCMode: generational', /^Collectors: Shenandoah[\w ,()-]+$/,
+    'UseShenandoahGC: true', 'ShenandoahGCMode: generational', 'Collectors: Shenandoah Cycles, Shenandoah Pauses',
   ],
 
   'js/node14_demo.js': [/^Report Node: v14\.\d+\.\d+$/, v8, 'Async contexts: A,B'],
