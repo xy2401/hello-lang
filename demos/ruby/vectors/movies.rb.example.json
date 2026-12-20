@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/ruby/vectors/movies.rb",
+    "language": "ruby",
+    "version": "3.3",
+    "versionArgv": [
+      "ruby",
+      "-v"
+    ],
+    "argv": [
+      "ruby",
+      "/src/movies.rb"
+    ],
+    "files": [
+      {
+        "file": "demos/ruby/vectors/movies.rb",
+        "mount": "src/movies.rb",
+        "sha256": "104101674ba894616274e6408d817c2b39dfb50b81a7d192bf7e6c7636ba9c65"
+      },
+      {
+        "file": "demos/vectors/movie-reference.json",
+        "mount": "fixtures/movie-reference.json",
+        "sha256": "d1851bc84196047131ddba279ff821d0bbe3539a71ce46eb7594c7246a99e9af"
+      }
+    ],
+    "sourceSha256": "104101674ba894616274e6408d817c2b39dfb50b81a7d192bf7e6c7636ba9c65"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "8b938ef0e2cfef1a420553f90eae33d450851ac5",
+    "sourceDirty": false,
+    "toolSha": "05815c2944152977e311bf58172eb3ed7513a5a5",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "ruby@sha256:2f763b37070564bb00b736f1d4dba6e8f8d203b5f93b94463879fd8d79966f28",
+  "imageId": "sha256:e66f2696efe0d811c4342d505f8cd0d5f7b4249c43475604694df856c1a692ac",
+  "capturedAt": "2026-12-20T08:41:09.744Z",
+  "versionResult": {
+    "stdout": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux-musl]\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1182
+  },
+  "programResult": {
+    "stdout": "3403 3278\n492 0.951646392\n2437 0.925649832\n3130 0.919992678\n2735 0.917618405\n1102 0.914156683\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1851
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "a21ede2c66d0d3e002e551a185a81c5dfc46ae8835e0fc93c56acd0e0dc16a24",
+  "recordSha256": "bc25713eeef199a160a6cecc9f3c5469b2079cd9079be1c08873674cb66e209c"
+}

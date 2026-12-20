@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/lisp/vectors/movies.lisp",
+    "language": "common-lisp",
+    "version": "2.6.8",
+    "versionArgv": [
+      "sbcl",
+      "--version"
+    ],
+    "argv": [
+      "sbcl",
+      "--script",
+      "/src/movies.lisp"
+    ],
+    "files": [
+      {
+        "file": "demos/lisp/vectors/movies.lisp",
+        "mount": "src/movies.lisp",
+        "sha256": "17c4a888bc84e6fec0c8d713d8ae2a1d3ec6a9a528357a9af1d99d7388761507"
+      },
+      {
+        "file": "demos/vectors/movie-reference.json",
+        "mount": "fixtures/movie-reference.json",
+        "sha256": "d1851bc84196047131ddba279ff821d0bbe3539a71ce46eb7594c7246a99e9af"
+      }
+    ],
+    "sourceSha256": "17c4a888bc84e6fec0c8d713d8ae2a1d3ec6a9a528357a9af1d99d7388761507"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "8b938ef0e2cfef1a420553f90eae33d450851ac5",
+    "sourceDirty": false,
+    "toolSha": "05815c2944152977e311bf58172eb3ed7513a5a5",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "docker.io/clfoundation/sbcl@sha256:a0df581bf5c492b56f1953d2d778e7d44b31d36c4ab2822bce99e3dc2a3993cd",
+  "imageId": "sha256:a114d2309d10ebb0c670b8968485b76ee672fa49211f2f78d889d768e1120fcb",
+  "capturedAt": "2026-12-20T08:41:46.175Z",
+  "versionResult": {
+    "stdout": "SBCL 2.6.8\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1186
+  },
+  "programResult": {
+    "stdout": "3403 3278\n492 0.951646392\n2437 0.925649832\n3130 0.919992678\n2735 0.917618405\n1102 0.914156683\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1612
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "a21ede2c66d0d3e002e551a185a81c5dfc46ae8835e0fc93c56acd0e0dc16a24",
+  "recordSha256": "45bacdbd11bfffbbb202d7fab1cfd55581afbaf4f0806c6b7b6e200ab9482de9"
+}

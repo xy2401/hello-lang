@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/rust/vectors/movies.rs",
+    "language": "rust",
+    "version": "1.75",
+    "versionArgv": [
+      "rustc",
+      "--version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "rustc --edition \"$2\" \"$1\" -o /tmp/demo && exec /tmp/demo",
+      "example",
+      "/src/movies.rs",
+      "2021"
+    ],
+    "files": [
+      {
+        "file": "demos/rust/vectors/movies.rs",
+        "mount": "src/movies.rs",
+        "sha256": "3be18a0617d486cde9fafc228b7aebedeb169742adccd1af7466249db56bb0fa"
+      },
+      {
+        "file": "demos/vectors/movie-reference.json",
+        "mount": "fixtures/movie-reference.json",
+        "sha256": "d1851bc84196047131ddba279ff821d0bbe3539a71ce46eb7594c7246a99e9af"
+      }
+    ],
+    "sourceSha256": "3be18a0617d486cde9fafc228b7aebedeb169742adccd1af7466249db56bb0fa"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "8b938ef0e2cfef1a420553f90eae33d450851ac5",
+    "sourceDirty": false,
+    "toolSha": "05815c2944152977e311bf58172eb3ed7513a5a5",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "rust@sha256:65aa0b28d02612a3811a7fd0c65b56e4ba766c35cef71965f1cacae7555771a0",
+  "imageId": "sha256:6f0d56f91c538a0ed2c771f2f7cc3572c8b4bc10401d094983da43814b5fde3d",
+  "capturedAt": "2026-12-20T08:40:49.944Z",
+  "versionResult": {
+    "stdout": "rustc 1.75.0 (82e1608df 2023-12-21)\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1084
+  },
+  "programResult": {
+    "stdout": "3403 3278\n492 0.951646392\n2437 0.925649832\n3130 0.919992678\n2735 0.917618405\n1102 0.914156683\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1719
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "a21ede2c66d0d3e002e551a185a81c5dfc46ae8835e0fc93c56acd0e0dc16a24",
+  "recordSha256": "93ed16180ab0f85ecbac8916bf32963a30102b4b0a0affb898e31b51cb977f6d"
+}

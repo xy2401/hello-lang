@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/lisp/vectors/movies.scm",
+    "language": "scheme",
+    "version": "3.0.9",
+    "versionArgv": [
+      "guile",
+      "--version"
+    ],
+    "argv": [
+      "guile",
+      "--no-auto-compile",
+      "-s",
+      "/src/movies.scm"
+    ],
+    "files": [
+      {
+        "file": "demos/lisp/vectors/movies.scm",
+        "mount": "src/movies.scm",
+        "sha256": "895db5c0a721fa10e760f0f354fb3503d1e33c691154df8e38f1288f97a4eee3"
+      },
+      {
+        "file": "demos/vectors/movie-reference.json",
+        "mount": "fixtures/movie-reference.json",
+        "sha256": "d1851bc84196047131ddba279ff821d0bbe3539a71ce46eb7594c7246a99e9af"
+      }
+    ],
+    "sourceSha256": "895db5c0a721fa10e760f0f354fb3503d1e33c691154df8e38f1288f97a4eee3"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "8b938ef0e2cfef1a420553f90eae33d450851ac5",
+    "sourceDirty": false,
+    "toolSha": "05815c2944152977e311bf58172eb3ed7513a5a5",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "docker.io/xgqt/ci-alpine-guile@sha256:d0e6c69c0aa7604e55f3637a7353d975aa67bc1aa8b4233e129194f12914fd91",
+  "imageId": "sha256:8954dcedbfe495b95b4c8b1d94bbc6d24dcff14bd48d94cff5aa6f325a7a5726",
+  "capturedAt": "2026-12-20T08:41:50.158Z",
+  "versionResult": {
+    "stdout": "guile (GNU Guile) 3.0.9\nCopyright (C) 2023 Free Software Foundation, Inc.\n\nLicense LGPLv3+: GNU LGPL 3 or later <http://gnu.org/licenses/lgpl.html>.\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1186
+  },
+  "programResult": {
+    "stdout": "3403 3278\n492 0.951646392\n2437 0.925649832\n3130 0.919992678\n2735 0.917618405\n1102 0.914156683\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 4322
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "a21ede2c66d0d3e002e551a185a81c5dfc46ae8835e0fc93c56acd0e0dc16a24",
+  "recordSha256": "4d27ccdae9dadbc5bbef271e5b23b32c77f31feb5f04c37571aed20b36f5a400"
+}

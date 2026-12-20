@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/cpp/vectors/movies.c",
+    "language": "c",
+    "version": "14",
+    "versionArgv": [
+      "gcc",
+      "--version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "gcc -std=c11 -O2 -Wall -Wextra \"$1\" -lm -o /tmp/demo && exec /tmp/demo",
+      "example",
+      "/src/movies.c"
+    ],
+    "files": [
+      {
+        "file": "demos/cpp/vectors/movies.c",
+        "mount": "src/movies.c",
+        "sha256": "5a06cfc82de340ffdb32c8c5936fbaf330740727e180ff299462e783fa2544b9"
+      },
+      {
+        "file": "demos/vectors/movie-reference.json",
+        "mount": "fixtures/movie-reference.json",
+        "sha256": "d1851bc84196047131ddba279ff821d0bbe3539a71ce46eb7594c7246a99e9af"
+      }
+    ],
+    "sourceSha256": "5a06cfc82de340ffdb32c8c5936fbaf330740727e180ff299462e783fa2544b9"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "8b938ef0e2cfef1a420553f90eae33d450851ac5",
+    "sourceDirty": false,
+    "toolSha": "05815c2944152977e311bf58172eb3ed7513a5a5",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "gcc@sha256:468b5b959b5f4025724d8549f45550c6ad38a32474733cbf130f8f2c1bc80805",
+  "imageId": "sha256:1f35160f6a548f99d7226e438f3fdf6bc0f887a7ec0f3f925d57a08dc4d3630b",
+  "capturedAt": "2026-12-20T08:40:39.647Z",
+  "versionResult": {
+    "stdout": "gcc (GCC) 14.4.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1186
+  },
+  "programResult": {
+    "stdout": "3403 3278\n492 0.951646392\n2437 0.925649832\n3130 0.919992678\n2735 0.917618405\n1102 0.914156683\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 852
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "a21ede2c66d0d3e002e551a185a81c5dfc46ae8835e0fc93c56acd0e0dc16a24",
+  "recordSha256": "c9cf20b13519c1f45d933bc1c75420c9b92ff81291454db9f00581edc5e38771"
+}

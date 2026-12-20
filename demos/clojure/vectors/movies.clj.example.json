@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/clojure/vectors/movies.clj",
+    "language": "clojure",
+    "version": "1.12.5",
+    "versionArgv": [
+      "clojure",
+      "-M",
+      "-e",
+      "(println (clojure-version))"
+    ],
+    "argv": [
+      "clojure",
+      "-M",
+      "/src/movies.clj"
+    ],
+    "files": [
+      {
+        "file": "demos/clojure/vectors/movies.clj",
+        "mount": "src/movies.clj",
+        "sha256": "aafdc0a34c1a999456b309c782c11c488186791d0baa2a10dbb6c8fd76c6a051"
+      },
+      {
+        "file": "demos/vectors/movie-reference.json",
+        "mount": "fixtures/movie-reference.json",
+        "sha256": "d1851bc84196047131ddba279ff821d0bbe3539a71ce46eb7594c7246a99e9af"
+      }
+    ],
+    "sourceSha256": "aafdc0a34c1a999456b309c782c11c488186791d0baa2a10dbb6c8fd76c6a051"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "8b938ef0e2cfef1a420553f90eae33d450851ac5",
+    "sourceDirty": false,
+    "toolSha": "05815c2944152977e311bf58172eb3ed7513a5a5",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "docker.io/library/clojure@sha256:b8573a9ec59eeefed983993469d7cd77bbf2c6d6f0423f3020f02b4fb99c7653",
+  "imageId": "sha256:091ac3587936001f8f31b20efd009bac355191aef9e81292025ba83862a5a84c",
+  "capturedAt": "2026-12-20T08:41:41.718Z",
+  "versionResult": {
+    "stdout": "1.12.5\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1565
+  },
+  "programResult": {
+    "stdout": "3403 3278\n492 0.9516463924773064\n2437 0.9256498319376898\n3130 0.9199926780187819\n2735 0.9176184053540746\n1102 0.9141566828904393\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1700
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "a44474fc26c7c5477eedcee955a455a1361364e3b374caf9dce02903b4a82ab7",
+  "recordSha256": "57bcc266028d64be03912b00dba6e051b5a9a589cb50b5f06873b6e298694860"
+}

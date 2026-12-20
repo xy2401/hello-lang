@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/kotlin/vectors/MovieVectors.kt",
+    "language": "kotlin",
+    "version": "2.0.20",
+    "versionArgv": [
+      "java",
+      "-cp",
+      "/opt/gradle/lib/*",
+      "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler",
+      "-no-stdlib",
+      "-no-reflect",
+      "-version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "stdlib=/opt/gradle/lib/kotlin-stdlib-2.0.20.jar && java -cp \"/opt/gradle/lib/*\" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler -no-stdlib -no-reflect -classpath \"$stdlib\" -d /tmp/classes \"$1\" && exec java -cp \"/tmp/classes:$stdlib\" \"$2\"",
+      "example",
+      "/src/MovieVectors.kt",
+      "MovieVectorsKt"
+    ],
+    "files": [
+      {
+        "file": "demos/kotlin/vectors/MovieVectors.kt",
+        "mount": "src/MovieVectors.kt",
+        "sha256": "7b206c81dad9e0a57169fa40895957096c92cee1fc4cb803217b07ed07cbd4f0"
+      },
+      {
+        "file": "demos/vectors/movie-reference.json",
+        "mount": "fixtures/movie-reference.json",
+        "sha256": "d1851bc84196047131ddba279ff821d0bbe3539a71ce46eb7594c7246a99e9af"
+      }
+    ],
+    "sourceSha256": "7b206c81dad9e0a57169fa40895957096c92cee1fc4cb803217b07ed07cbd4f0"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "8b938ef0e2cfef1a420553f90eae33d450851ac5",
+    "sourceDirty": false,
+    "toolSha": "05815c2944152977e311bf58172eb3ed7513a5a5",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "docker.io/library/gradle@sha256:4596bafca2c2854a94c6017e25922e64151cb788133e07307e7c8c41d02756b0",
+  "imageId": "sha256:9f026d2370223eefe73db3f3e8af9f366e89fd87187f9632804e86f629eff2aa",
+  "capturedAt": "2026-12-20T08:41:13.880Z",
+  "versionResult": {
+    "stdout": "",
+    "stderr": "info: kotlinc-jvm 2.0.20 (JRE 21.0.5+11-LTS)\n",
+    "exitCode": 0,
+    "timeMs": 2128
+  },
+  "programResult": {
+    "stdout": "3403 3278\n492 0.951646392\n2437 0.925649832\n3130 0.919992678\n2735 0.917618405\n1102 0.914156683\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 4082
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "a21ede2c66d0d3e002e551a185a81c5dfc46ae8835e0fc93c56acd0e0dc16a24",
+  "recordSha256": "4a07004b6a3ef55126bab0a3bf301934efd40245c40ba4102fed6e646955f739"
+}

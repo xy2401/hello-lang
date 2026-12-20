@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/typescript/vectors/movies.ts",
+    "language": "typescript",
+    "version": "5.9.3",
+    "versionArgv": [
+      "sh",
+      "-ec",
+      "tsc --version && node -v"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "tsc --target ES2020 --module commonjs --outDir /tmp \"$1\" && exec node \"$2\"",
+      "example",
+      "/src/movies.ts",
+      "/tmp/movies.js"
+    ],
+    "files": [
+      {
+        "file": "demos/typescript/vectors/movies.ts",
+        "mount": "src/movies.ts",
+        "sha256": "0eed3caf7cb5027af27413104fb9609f93ded71ab01765eb5038e335d26c96bb"
+      },
+      {
+        "file": "demos/vectors/movie-reference.json",
+        "mount": "fixtures/movie-reference.json",
+        "sha256": "d1851bc84196047131ddba279ff821d0bbe3539a71ce46eb7594c7246a99e9af"
+      }
+    ],
+    "sourceSha256": "0eed3caf7cb5027af27413104fb9609f93ded71ab01765eb5038e335d26c96bb"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "8b938ef0e2cfef1a420553f90eae33d450851ac5",
+    "sourceDirty": false,
+    "toolSha": "05815c2944152977e311bf58172eb3ed7513a5a5",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "localhost/hello-capture/typescript@sha256:6f9f6f9ea811640240057ae1731784b860f86fe2e55ffee14e5cef31262c5286",
+  "imageId": "sha256:2629b375d8f063722b91751b7ee0cc9ef7b584a57619b22a6a301098401b807c",
+  "capturedAt": "2026-12-20T08:41:24.886Z",
+  "versionResult": {
+    "stdout": "Version 5.9.3\nv20.20.2\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1343
+  },
+  "programResult": {
+    "stdout": "3403 3278\n492 0.951646392\n2437 0.925649832\n3130 0.919992678\n2735 0.917618405\n1102 0.914156683\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 2138
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "a21ede2c66d0d3e002e551a185a81c5dfc46ae8835e0fc93c56acd0e0dc16a24",
+  "recordSha256": "7883c1a3e1daa41f84238c0d1a2807b2bd8b2c90f40dbc27abadb2fb07c84ffc"
+}

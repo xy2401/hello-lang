@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/csharp/vectors/MovieVectors.cs",
+    "language": "csharp",
+    "version": "8.0",
+    "versionArgv": [
+      "dotnet",
+      "--version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE=1 && mkdir /tmp/demo /tmp/empty && cp \"$1\" /tmp/demo/Program.cs && cp /src/Demo.csproj /tmp/demo && cd /tmp/demo && dotnet restore --source /tmp/empty -p:NuGetAudit=false --verbosity quiet && exec dotnet run --no-restore",
+      "example",
+      "/src/MovieVectors.cs"
+    ],
+    "files": [
+      {
+        "file": "demos/csharp/vectors/MovieVectors.cs",
+        "mount": "src/MovieVectors.cs",
+        "sha256": "6f3f07eb6a7ae8ad2a10f5230e4203b506d7d667d1896a4cabe33285f9678bf7"
+      },
+      {
+        "file": "scripts/csharp-demo.csproj",
+        "mount": "src/Demo.csproj",
+        "sha256": "26ba39e8cc50a79f586b38796197a96b9a8096ce0b80bc79f708a57688dac4da"
+      },
+      {
+        "file": "demos/vectors/movie-reference.json",
+        "mount": "fixtures/movie-reference.json",
+        "sha256": "d1851bc84196047131ddba279ff821d0bbe3539a71ce46eb7594c7246a99e9af"
+      }
+    ],
+    "sourceSha256": "6f3f07eb6a7ae8ad2a10f5230e4203b506d7d667d1896a4cabe33285f9678bf7"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "8b938ef0e2cfef1a420553f90eae33d450851ac5",
+    "sourceDirty": false,
+    "toolSha": "05815c2944152977e311bf58172eb3ed7513a5a5",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "mcr.microsoft.com/dotnet/sdk@sha256:8a80a27ddac789b4cb6d09d244f9c8d840da599c5ad22f7233c04be470e55261",
+  "imageId": "sha256:99de34970db06f83694ed10f56433cf4b47f3bf023e1e03e2ac4f8cbe02756ff",
+  "capturedAt": "2026-12-20T08:41:03.482Z",
+  "versionResult": {
+    "stdout": "8.0.424\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1308
+  },
+  "programResult": {
+    "stdout": "3403 3278\n492 0.951646392\n2437 0.925649832\n3130 0.919992678\n2735 0.917618405\n1102 0.914156683\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 3787
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "a21ede2c66d0d3e002e551a185a81c5dfc46ae8835e0fc93c56acd0e0dc16a24",
+  "recordSha256": "5743b4693b1742293a035d612d8ae5fc22343091036ce654d408ca1506285ea0"
+}
