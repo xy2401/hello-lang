@@ -7,7 +7,7 @@
 
 ## 🐳 容器运行环境 (Runtime Environment)
 
-在标准 Docker 镜像 `mcr.microsoft.com/dotnet/sdk:8.0-alpine` 中执行控制台诊断指令 `dotnet --version`：
+WSL 上的 Rootless Podman 使用 .NET 8 SDK 镜像。`dotnet --version` 显示 SDK 的版本，程序里的 `Environment.Version` 显示 .NET 运行时版本。
 
 <DockerOutput
   image="mcr.microsoft.com/dotnet/sdk:8.0-alpine"
@@ -16,23 +16,15 @@
 
 ---
 
-## 1. 🏗️ Primary Constructors & Records (主构造函数与 Record)
-允许在普通 Class 和 Struct 上直接声明主构造函数，大幅减少繁琐的成员变量赋值模板代码。
-
-```csharp
-// 关联源码: demos/csharp/dotnet8_demo.cs
-public record UserProfile(int Id, string Username, string Role);
-```
+## 1. 🏗️ 位置记录与属性模式匹配
+示例定义一个位置记录，构造时传入 ID、用户名和角色，再用属性模式匹配计算权限。
 
 ---
 
 ## 2. 🧩 Collection Expressions (集合表达式 `[1, 2, 3]`)
-C# 12 统一了数组、`List<T>`、`Span<T>` 的初始化语法，全部使用精炼的方括号 `[...]`。
+示例分别用集合表达式创建整数数组和角色列表，核对数组长度、列表元素个数和用户的权限。
 
-```csharp
-int[] numbers = [1, 2, 3, 4, 5];
-List<string> roles = ["Admin", "Developer"];
-```
+<<< ../../../../demos/csharp/dotnet8_demo.cs
 
 <DockerOutput
   image="mcr.microsoft.com/dotnet/sdk:8.0-alpine"

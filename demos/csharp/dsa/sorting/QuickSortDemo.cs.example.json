@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/csharp/dsa/sorting/QuickSortDemo.cs",
+    "language": "csharp",
+    "version": "8.0",
+    "versionArgv": [
+      "dotnet",
+      "--version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE=1 && mkdir /tmp/demo /tmp/empty && cp \"$1\" /tmp/demo/Program.cs && cp /src/Demo.csproj /tmp/demo && cd /tmp/demo && dotnet restore --source /tmp/empty -p:NuGetAudit=false --verbosity quiet && exec dotnet run --no-restore",
+      "example",
+      "/src/QuickSortDemo.cs"
+    ],
+    "files": [
+      {
+        "file": "demos/csharp/dsa/sorting/QuickSortDemo.cs",
+        "mount": "src/QuickSortDemo.cs",
+        "sha256": "52d7226338e240ea9046f1abd2164276613d1294fd8789672a3054f34d8cf6df"
+      },
+      {
+        "file": "scripts/csharp-demo.csproj",
+        "mount": "src/Demo.csproj",
+        "sha256": "26ba39e8cc50a79f586b38796197a96b9a8096ce0b80bc79f708a57688dac4da"
+      }
+    ],
+    "sourceSha256": "52d7226338e240ea9046f1abd2164276613d1294fd8789672a3054f34d8cf6df"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "0e1606da333e15ec38006a6090ee6c187e482ec9",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "mcr.microsoft.com/dotnet/sdk@sha256:8a80a27ddac789b4cb6d09d244f9c8d840da599c5ad22f7233c04be470e55261",
+  "imageId": "sha256:99de34970db06f83694ed10f56433cf4b47f3bf023e1e03e2ac4f8cbe02756ff",
+  "capturedAt": "2026-12-20T02:57:37.846Z",
+  "versionResult": {
+    "stdout": "8.0.424\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1330
+  },
+  "programResult": {
+    "stdout": "=== C# Span<T> In-Place QuickSort ===\nSorted: 11, 12, 22, 25, 64\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 3245
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "84691811e06a7189f8b522dcee051ff8ae9755cf70c24bf95c2c12592d9ffbaa",
+  "recordSha256": "aedb12356f7d734f5d3b6d74ee67d6de158efbf431e3c430489d7b69aeae398e"
+}

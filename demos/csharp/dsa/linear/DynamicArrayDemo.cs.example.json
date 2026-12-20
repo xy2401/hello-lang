@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/csharp/dsa/linear/DynamicArrayDemo.cs",
+    "language": "csharp",
+    "version": "8.0",
+    "versionArgv": [
+      "dotnet",
+      "--version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE=1 && mkdir /tmp/demo /tmp/empty && cp \"$1\" /tmp/demo/Program.cs && cp /src/Demo.csproj /tmp/demo && cd /tmp/demo && dotnet restore --source /tmp/empty -p:NuGetAudit=false --verbosity quiet && exec dotnet run --no-restore",
+      "example",
+      "/src/DynamicArrayDemo.cs"
+    ],
+    "files": [
+      {
+        "file": "demos/csharp/dsa/linear/DynamicArrayDemo.cs",
+        "mount": "src/DynamicArrayDemo.cs",
+        "sha256": "f53a3ae8ddd9f83a3a8c1df8d5bef1b787145380b5b9093d476f4208694a8376"
+      },
+      {
+        "file": "scripts/csharp-demo.csproj",
+        "mount": "src/Demo.csproj",
+        "sha256": "26ba39e8cc50a79f586b38796197a96b9a8096ce0b80bc79f708a57688dac4da"
+      }
+    ],
+    "sourceSha256": "f53a3ae8ddd9f83a3a8c1df8d5bef1b787145380b5b9093d476f4208694a8376"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "0e1606da333e15ec38006a6090ee6c187e482ec9",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "mcr.microsoft.com/dotnet/sdk@sha256:8a80a27ddac789b4cb6d09d244f9c8d840da599c5ad22f7233c04be470e55261",
+  "imageId": "sha256:99de34970db06f83694ed10f56433cf4b47f3bf023e1e03e2ac4f8cbe02756ff",
+  "capturedAt": "2026-12-20T02:57:31.054Z",
+  "versionResult": {
+    "stdout": "8.0.424\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1330
+  },
+  "programResult": {
+    "stdout": "=== C# List<T> & Span<T> Demo ===\nC# List size=2, sum=30\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 3423
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "4e8810c752cae4a405b905784bcb9e02c076cacdc58132ae097034bf41d29ff6",
+  "recordSha256": "55761a8a6f6cc3aa00a968bd24ab960e151f892ec4c9c9b8666432099a77bba2"
+}

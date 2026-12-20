@@ -27,6 +27,8 @@
 
 ## 2. 优先队列：`PriorityQueue<TElement, TPriority>`
 
+三个任务的优先级分别为 30、10、20。数值最小的任务首先出队，程序会检查三次出队的完整次序。
+
 <<< ../../../demos/csharp/dsa/trees/HeapDemo.cs
 
 <DockerOutput image="mcr.microsoft.com/dotnet/sdk:8.0-alpine" sourceFile="demos/csharp/dsa/trees/HeapDemo.cs" />

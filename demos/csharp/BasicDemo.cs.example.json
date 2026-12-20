@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/csharp/BasicDemo.cs",
+    "language": "csharp",
+    "version": "8.0",
+    "versionArgv": [
+      "dotnet",
+      "--version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE=1 && mkdir /tmp/demo /tmp/empty && cp \"$1\" /tmp/demo/Program.cs && cp /src/Demo.csproj /tmp/demo && cd /tmp/demo && dotnet restore --source /tmp/empty -p:NuGetAudit=false --verbosity quiet && exec dotnet run --no-restore",
+      "example",
+      "/src/BasicDemo.cs"
+    ],
+    "files": [
+      {
+        "file": "demos/csharp/BasicDemo.cs",
+        "mount": "src/BasicDemo.cs",
+        "sha256": "fce11c7a52b8739d767879afda57d6b5c67fa4ac449a17a462b05181db99d049"
+      },
+      {
+        "file": "scripts/csharp-demo.csproj",
+        "mount": "src/Demo.csproj",
+        "sha256": "26ba39e8cc50a79f586b38796197a96b9a8096ce0b80bc79f708a57688dac4da"
+      }
+    ],
+    "sourceSha256": "fce11c7a52b8739d767879afda57d6b5c67fa4ac449a17a462b05181db99d049"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "0e1606da333e15ec38006a6090ee6c187e482ec9",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "mcr.microsoft.com/dotnet/sdk@sha256:8a80a27ddac789b4cb6d09d244f9c8d840da599c5ad22f7233c04be470e55261",
+  "imageId": "sha256:99de34970db06f83694ed10f56433cf4b47f3bf023e1e03e2ac4f8cbe02756ff",
+  "capturedAt": "2026-12-20T02:57:26.090Z",
+  "versionResult": {
+    "stdout": "8.0.424\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1330
+  },
+  "programResult": {
+    "stdout": "Language: C#\nStatus: Active Worker\nSkills: LINQ ASP.NET Core Entity Framework\nCalculated Bonus: $850.05\nPerson Info: Alice (25 years old)\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 3610
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "a0a9c463c69d3b3941e7a05a71dc628ecf13c8bbfbcf597fe08669ee26b8de68",
+  "recordSha256": "22adeeaeaf30bcf1b8744f4c38d11adc1bb63593f9658a7205e4612a4d66dd3e"
+}

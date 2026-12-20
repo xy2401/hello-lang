@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/csharp/dotnet8_demo.cs",
+    "language": "csharp",
+    "version": "8.0",
+    "versionArgv": [
+      "dotnet",
+      "--version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE=1 && mkdir /tmp/demo /tmp/empty && cp \"$1\" /tmp/demo/Program.cs && cp /src/Demo.csproj /tmp/demo && cd /tmp/demo && dotnet restore --source /tmp/empty -p:NuGetAudit=false --verbosity quiet && exec dotnet run --no-restore",
+      "example",
+      "/src/dotnet8_demo.cs"
+    ],
+    "files": [
+      {
+        "file": "demos/csharp/dotnet8_demo.cs",
+        "mount": "src/dotnet8_demo.cs",
+        "sha256": "939a777b7d57c88c2f214ff764221fd2668e3f3942727e06e592554dfcaa2023"
+      },
+      {
+        "file": "scripts/csharp-demo.csproj",
+        "mount": "src/Demo.csproj",
+        "sha256": "26ba39e8cc50a79f586b38796197a96b9a8096ce0b80bc79f708a57688dac4da"
+      }
+    ],
+    "sourceSha256": "939a777b7d57c88c2f214ff764221fd2668e3f3942727e06e592554dfcaa2023"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "0e1606da333e15ec38006a6090ee6c187e482ec9",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "mcr.microsoft.com/dotnet/sdk@sha256:8a80a27ddac789b4cb6d09d244f9c8d840da599c5ad22f7233c04be470e55261",
+  "imageId": "sha256:99de34970db06f83694ed10f56433cf4b47f3bf023e1e03e2ac4f8cbe02756ff",
+  "capturedAt": "2026-12-20T02:57:44.473Z",
+  "versionResult": {
+    "stdout": "8.0.424\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1330
+  },
+  "programResult": {
+    "stdout": ".NET Version: 8.0.30\nUser: Alice (Role: Admin) -> Full Access Granted\nCollection Expression count: 5, roles count: 3\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 3337
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "d622e6906f1caf74dd68bf8856c1f4f25e026758673bf20d2b3af2cb26012a2f",
+  "recordSha256": "bd0c4c727f869a9efc03088de383cf004b47800e2abf54981c52a4c695315593"
+}
