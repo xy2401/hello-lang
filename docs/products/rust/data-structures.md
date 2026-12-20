@@ -18,9 +18,9 @@ Rust 的数据结构体系不仅描述内存布局，还与**所有权（Ownersh
 
 ---
 
-## 1. 动态数组与双端队列 (`Vec` / `VecDeque`)
+## 1. 动态数组 `Vec`
 
-展示 Rust `Vec` 的容量预分配、借用切片与求和迭代器：
+以初始容量 2 创建向量，压入 10、20、30，再弹出 30。检查剩余元素的个数和总和。
 
 <<< ../../../demos/rust/dsa/linear/dynamic_array.rs
 
@@ -30,7 +30,7 @@ Rust 的数据结构体系不仅描述内存布局，还与**所有权（Ownersh
 
 ## 2. 优先队列与二叉堆 (`BinaryHeap`)
 
-展示 Rust 标准库 `BinaryHeap` 的最大值优先弹出与安全 `Option` 模式：
+`BinaryHeap` 默认先弹出最大值。示例一直调用 `pop()` 直到堆为空，再核对完整顺序。
 
 <<< ../../../demos/rust/dsa/trees/heap.rs
 

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/rust/dsa/linear/dynamic_array.rs",
+    "language": "rust",
+    "version": "1.75",
+    "versionArgv": [
+      "rustc",
+      "--version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "rustc --edition \"$2\" \"$1\" -o /tmp/demo && exec /tmp/demo",
+      "example",
+      "/src/dynamic_array.rs",
+      "2021"
+    ],
+    "files": [
+      {
+        "file": "demos/rust/dsa/linear/dynamic_array.rs",
+        "mount": "src/dynamic_array.rs",
+        "sha256": "0a2c536301c6f88471e3531125d74052883918abe7a380f7987be50e002870c1"
+      }
+    ],
+    "sourceSha256": "0a2c536301c6f88471e3531125d74052883918abe7a380f7987be50e002870c1"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "eef6e473240d26af4b5fc83219f93906f0ae635f",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "rust@sha256:65aa0b28d02612a3811a7fd0c65b56e4ba766c35cef71965f1cacae7555771a0",
+  "imageId": "sha256:6f0d56f91c538a0ed2c771f2f7cc3572c8b4bc10401d094983da43814b5fde3d",
+  "capturedAt": "2026-12-20T02:56:14.051Z",
+  "versionResult": {
+    "stdout": "rustc 1.75.0 (82e1608df 2023-12-21)\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1245
+  },
+  "programResult": {
+    "stdout": "=== Rust Vec ===\nRust Vec len=2, sum=30\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1316
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "4ac3651459d67e4158d946db4b66b3151240cd54037afc6f90c47350d567fb52",
+  "recordSha256": "2bf3d7bed6e7985e4f572d82c7c4eb043a12cb247a4d49533d637cba4ee2a752"
+}

@@ -7,7 +7,7 @@
 
 ## 🐳 容器运行环境 (Runtime Environment)
 
-在标准 Docker 镜像 `rust:1.75-alpine` 中执行控制台诊断指令 `rustc --version`：
+使用 WSL 上的 Rootless Podman 执行 `rustc --version`，下方程序通过 `--edition 2021` 指定语言版本。
 
 <DockerOutput
   image="rust:1.75-alpine"
@@ -17,15 +17,9 @@
 ---
 
 ## 1. 🔒 Disjoint Capture in Closures (闭包不相交属性捕获)
-闭包现在只精准捕获它内部用到的结构体具体字段，而不是强制借用整个结构体实例。
+先读取字符串长度并追加文本，再观察 `User` 的两个字段。闭包只借用 `user.age`，因此在调用闭包前可以把 `user.name` 的所有权转移给 `name`。程序会检查移动后的名字和闭包返回的年龄。
 
-```rust
-// 关联源码: demos/rust/ownership_demo.rs
-struct User { name: String, age: u32 }
-
-let u = User { name: "Alice".into(), age: 30 };
-let get_age = || u.age; // 仅借用 u.age，u.name 仍可被独立使用！
-```
+<<< ../../../../demos/rust/ownership_demo.rs
 
 <DockerOutput
   image="rust:1.75-alpine"
