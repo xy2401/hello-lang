@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/go/go122_env",
+    "language": "go",
+    "version": "1.22",
+    "versionArgv": [
+      "go",
+      "version"
+    ],
+    "argv": null,
+    "files": [],
+    "sourceSha256": "1f08859ffb81237f7ef17f33e34ee532d1621c5a562ca6f6bba07b9b292e9413"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "af5a8415a47d69a97c4e2ac677cacb20ca4780e1",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "golang@sha256:1699c10032ca2582ec89a24a1312d986a3f094aed3d5c1147b19880afe40e052",
+  "imageId": "sha256:4129f51f28c9ae5de799b958ba2aaa8f92f26cc7bf47c107891673fe4b516c03",
+  "capturedAt": "2026-12-20T02:55:00.250Z",
+  "versionResult": {
+    "stdout": "go version go1.22.12 linux/amd64\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 2251
+  },
+  "programResult": null,
+  "assertions": [
+    "runtime-version"
+  ],
+  "outputSha256": "f66f764266a207f89be149a6263cadec7120260dd0f54ef3a5f82824a0d2b290",
+  "recordSha256": "b70c7736f44dda331c8b54e0e44974abee83675f622de094159c508d6e454e76"
+}

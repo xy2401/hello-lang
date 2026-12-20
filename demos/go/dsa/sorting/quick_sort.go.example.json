@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/go/dsa/sorting/quick_sort.go",
+    "language": "go",
+    "version": "1.22",
+    "versionArgv": [
+      "go",
+      "version"
+    ],
+    "argv": [
+      "env",
+      "GOTOOLCHAIN=local",
+      "GOPROXY=off",
+      "go",
+      "run",
+      "/src/quick_sort.go"
+    ],
+    "files": [
+      {
+        "file": "demos/go/dsa/sorting/quick_sort.go",
+        "mount": "src/quick_sort.go",
+        "sha256": "d5aa0eb521bbace660d8d30dadb155d1cfce7a87571bf8c9c1ee7e6cff07dc33"
+      }
+    ],
+    "sourceSha256": "d5aa0eb521bbace660d8d30dadb155d1cfce7a87571bf8c9c1ee7e6cff07dc33"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "af5a8415a47d69a97c4e2ac677cacb20ca4780e1",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "golang@sha256:1699c10032ca2582ec89a24a1312d986a3f094aed3d5c1147b19880afe40e052",
+  "imageId": "sha256:4129f51f28c9ae5de799b958ba2aaa8f92f26cc7bf47c107891673fe4b516c03",
+  "capturedAt": "2026-12-20T02:54:57.481Z",
+  "versionResult": {
+    "stdout": "go version go1.22.12 linux/amd64\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 2251
+  },
+  "programResult": {
+    "stdout": "=== Go Generic QuickSort & slices.IsSorted ===\nSorted: [11 12 22 25 64]\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 2760
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "e252fc01cca6946890914c74ccac3e777d564efbed4bedcb002e789c70f5c3b7",
+  "recordSha256": "bc5fec7ed2ca331f00cb98b01a2c306c559f719c935ad49d5456168f475c5590"
+}

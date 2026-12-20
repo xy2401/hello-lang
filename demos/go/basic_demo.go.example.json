@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/go/basic_demo.go",
+    "language": "go",
+    "version": "1.22",
+    "versionArgv": [
+      "go",
+      "version"
+    ],
+    "argv": [
+      "env",
+      "GOTOOLCHAIN=local",
+      "GOPROXY=off",
+      "go",
+      "run",
+      "/src/basic_demo.go"
+    ],
+    "files": [
+      {
+        "file": "demos/go/basic_demo.go",
+        "mount": "src/basic_demo.go",
+        "sha256": "0b87918a8a4e30408de43d2a9847fe35cc1c6b91144f14501e6b851505058ab1"
+      }
+    ],
+    "sourceSha256": "0b87918a8a4e30408de43d2a9847fe35cc1c6b91144f14501e6b851505058ab1"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "af5a8415a47d69a97c4e2ac677cacb20ca4780e1",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "golang@sha256:1699c10032ca2582ec89a24a1312d986a3f094aed3d5c1147b19880afe40e052",
+  "imageId": "sha256:4129f51f28c9ae5de799b958ba2aaa8f92f26cc7bf47c107891673fe4b516c03",
+  "capturedAt": "2026-12-20T02:54:46.016Z",
+  "versionResult": {
+    "stdout": "go version go1.22.12 linux/amd64\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 2251
+  },
+  "programResult": {
+    "stdout": "Language: Go\nStatus: Active Worker\nSkills: Goroutines Channels Interfaces\nCalculated Bonus: $850.05\nPerson Info: Alice (25 years old)\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 3051
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "49cccfb599b20bd62371ae985bed260641dc75990a83b585423bcd13a2bf8be5",
+  "recordSha256": "7ae7ebc62c1e24d5a228908d03769dbc1199a580aca9265a873eb185fa1900c6"
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/go/dsa/linear/dynamic_array.go",
+    "language": "go",
+    "version": "1.22",
+    "versionArgv": [
+      "go",
+      "version"
+    ],
+    "argv": [
+      "env",
+      "GOTOOLCHAIN=local",
+      "GOPROXY=off",
+      "go",
+      "run",
+      "/src/dynamic_array.go"
+    ],
+    "files": [
+      {
+        "file": "demos/go/dsa/linear/dynamic_array.go",
+        "mount": "src/dynamic_array.go",
+        "sha256": "55a09491a9b2ca1492838de1a7338482206f7c629802c946d01308a539129fe6"
+      }
+    ],
+    "sourceSha256": "55a09491a9b2ca1492838de1a7338482206f7c629802c946d01308a539129fe6"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "af5a8415a47d69a97c4e2ac677cacb20ca4780e1",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "golang@sha256:1699c10032ca2582ec89a24a1312d986a3f094aed3d5c1147b19880afe40e052",
+  "imageId": "sha256:4129f51f28c9ae5de799b958ba2aaa8f92f26cc7bf47c107891673fe4b516c03",
+  "capturedAt": "2026-12-20T02:54:51.341Z",
+  "versionResult": {
+    "stdout": "go version go1.22.12 linux/amd64\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 2251
+  },
+  "programResult": {
+    "stdout": "=== Go Slice Growth ===\nSlice len=3, cap=4, elements=[10 20 30]\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 3099
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "933666ee695f5662a7a8d1ace0a765a1019c9099e44c3fb921d6fad44c4cf133",
+  "recordSha256": "2fc57ef9ccd5a1c58f9ee3f7766aae0a808e4d97b17a807fa7994be94e470488"
+}

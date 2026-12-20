@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/go/generics_demo.go",
+    "language": "go",
+    "version": "1.22",
+    "versionArgv": [
+      "go",
+      "version"
+    ],
+    "argv": [
+      "env",
+      "GOTOOLCHAIN=local",
+      "GOPROXY=off",
+      "go",
+      "run",
+      "/src/generics_demo.go"
+    ],
+    "files": [
+      {
+        "file": "demos/go/generics_demo.go",
+        "mount": "src/generics_demo.go",
+        "sha256": "c57b6b8c4c58a8b7fe1a747f3ce2fc7e5e7061fafa8721d40c0f1b05876d7b1d"
+      }
+    ],
+    "sourceSha256": "c57b6b8c4c58a8b7fe1a747f3ce2fc7e5e7061fafa8721d40c0f1b05876d7b1d"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "af5a8415a47d69a97c4e2ac677cacb20ca4780e1",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "golang@sha256:1699c10032ca2582ec89a24a1312d986a3f094aed3d5c1147b19880afe40e052",
+  "imageId": "sha256:4129f51f28c9ae5de799b958ba2aaa8f92f26cc7bf47c107891673fe4b516c03",
+  "capturedAt": "2026-12-20T02:55:00.261Z",
+  "versionResult": {
+    "stdout": "go version go1.22.12 linux/amd64\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 2251
+  },
+  "programResult": {
+    "stdout": "Go 1.18+ Generics Demo:\nSum Ints: 60\nSum Floats: 9.99\nGeneric Map Keys: [go java rust]\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 2744
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "55f6faa4eecbcfa18c6f0d9c1bb5b8f8596df422a99aa7e67da2fe4b5af014f9",
+  "recordSha256": "1000764677b23be2de6895f43575ba0e2a1111e000d988f1576d707953b48708"
+}

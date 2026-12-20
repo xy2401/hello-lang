@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/go/loop_scope_demo.go",
+    "language": "go",
+    "version": "1.22",
+    "versionArgv": [
+      "go",
+      "version"
+    ],
+    "argv": [
+      "env",
+      "GOTOOLCHAIN=local",
+      "GOPROXY=off",
+      "go",
+      "run",
+      "/src/loop_scope_demo.go"
+    ],
+    "files": [
+      {
+        "file": "demos/go/loop_scope_demo.go",
+        "mount": "src/loop_scope_demo.go",
+        "sha256": "aa6a0b8d2d949ce776726a9079daa2decfa86e428254b67e9ef5745c53477b51"
+      }
+    ],
+    "sourceSha256": "aa6a0b8d2d949ce776726a9079daa2decfa86e428254b67e9ef5745c53477b51"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "af5a8415a47d69a97c4e2ac677cacb20ca4780e1",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "golang@sha256:1699c10032ca2582ec89a24a1312d986a3f094aed3d5c1147b19880afe40e052",
+  "imageId": "sha256:4129f51f28c9ae5de799b958ba2aaa8f92f26cc7bf47c107891673fe4b516c03",
+  "capturedAt": "2026-12-20T02:55:03.017Z",
+  "versionResult": {
+    "stdout": "go version go1.22.12 linux/amd64\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 2251
+  },
+  "programResult": {
+    "stdout": "Captured values: [a b c]\nRange over 5: [0 1 2 3 4]\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 2792
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "7070aef7c988d396437075a726d59e5cbd815d68201ed0346041965c026f0d07",
+  "recordSha256": "a1e5be39c334b83267cd209db3759843f8bfdc4996f23d1d4c725748ac179eca"
+}
