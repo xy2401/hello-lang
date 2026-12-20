@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/kotlin/dsa/dp/KnapsackDemo.kt",
+    "language": "kotlin",
+    "version": "2.0.20",
+    "versionArgv": [
+      "java",
+      "-cp",
+      "/opt/gradle/lib/*",
+      "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler",
+      "-no-stdlib",
+      "-no-reflect",
+      "-version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "stdlib=/opt/gradle/lib/kotlin-stdlib-2.0.20.jar && java -cp \"/opt/gradle/lib/*\" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler -no-stdlib -no-reflect -classpath \"$stdlib\" -d /tmp/classes \"$1\" && exec java -cp \"/tmp/classes:$stdlib\" \"$2\"",
+      "example",
+      "/src/KnapsackDemo.kt",
+      "KnapsackDemoKt"
+    ],
+    "files": [
+      {
+        "file": "demos/kotlin/dsa/dp/KnapsackDemo.kt",
+        "mount": "src/KnapsackDemo.kt",
+        "sha256": "c3e1522151c59dc6c81a2fdc9d1363449adc5f545319fae1b2169b62e9fd2d33"
+      }
+    ],
+    "sourceSha256": "c3e1522151c59dc6c81a2fdc9d1363449adc5f545319fae1b2169b62e9fd2d33"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "d4ba1f17c5203b0ccfd3020a2118068cfe184d4e",
+    "sourceDirty": false,
+    "toolSha": "9ddf41300b29842a0a94bbb33f6f39c5befeb963",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "docker.io/library/gradle@sha256:4596bafca2c2854a94c6017e25922e64151cb788133e07307e7c8c41d02756b0",
+  "imageId": "sha256:9f026d2370223eefe73db3f3e8af9f366e89fd87187f9632804e86f629eff2aa",
+  "capturedAt": "2026-12-20T06:22:27.704Z",
+  "versionResult": {
+    "stdout": "",
+    "stderr": "info: kotlinc-jvm 2.0.20 (JRE 21.0.5+11-LTS)\n",
+    "exitCode": 0,
+    "timeMs": 2185
+  },
+  "programResult": {
+    "stdout": "=== Kotlin 0/1 Knapsack DP ===\nMax Knapsack Value: 7\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 3594
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "6dc7d97b5576ba853a0dd3d9dedb76fb75d86bcfd7a98f715dbc90f55094bcf9",
+  "recordSha256": "dd30b32784220906661deb6d9c54dd4d71853340a89326e1c8832469b8388dab"
+}

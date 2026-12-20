@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/kotlin/basic_demo.kt",
+    "language": "kotlin",
+    "version": "2.0.20",
+    "versionArgv": [
+      "java",
+      "-cp",
+      "/opt/gradle/lib/*",
+      "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler",
+      "-no-stdlib",
+      "-no-reflect",
+      "-version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "stdlib=/opt/gradle/lib/kotlin-stdlib-2.0.20.jar && java -cp \"/opt/gradle/lib/*\" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler -no-stdlib -no-reflect -classpath \"$stdlib\" -d /tmp/classes \"$1\" && exec java -cp \"/tmp/classes:$stdlib\" \"$2\"",
+      "example",
+      "/src/basic_demo.kt",
+      "Basic_demoKt"
+    ],
+    "files": [
+      {
+        "file": "demos/kotlin/basic_demo.kt",
+        "mount": "src/basic_demo.kt",
+        "sha256": "ebd15741ea6c82ddd4a9dfe35dba465b53c585262fa60348a027b2405198ac68"
+      }
+    ],
+    "sourceSha256": "ebd15741ea6c82ddd4a9dfe35dba465b53c585262fa60348a027b2405198ac68"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "d4ba1f17c5203b0ccfd3020a2118068cfe184d4e",
+    "sourceDirty": false,
+    "toolSha": "9ddf41300b29842a0a94bbb33f6f39c5befeb963",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "docker.io/library/gradle@sha256:4596bafca2c2854a94c6017e25922e64151cb788133e07307e7c8c41d02756b0",
+  "imageId": "sha256:9f026d2370223eefe73db3f3e8af9f366e89fd87187f9632804e86f629eff2aa",
+  "capturedAt": "2026-12-20T06:22:14.549Z",
+  "versionResult": {
+    "stdout": "",
+    "stderr": "info: kotlinc-jvm 2.0.20 (JRE 21.0.5+11-LTS)\n",
+    "exitCode": 0,
+    "timeMs": 2185
+  },
+  "programResult": {
+    "stdout": "Language: Kotlin\nStatus: Active Worker\nSkills: Coroutines Null Safety Extension Functions\nCalculated Bonus: $850.05\nPerson Info: Alice (25 years old)\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 3670
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "f8a06766b6b5f531ba796f7162a8bb9f5529019afab5b5af6fef1faac6eb9298",
+  "recordSha256": "3c6f7712d5ed5bd789ef37e20f50dce0c936d978749dd56cf107022f15399b73"
+}

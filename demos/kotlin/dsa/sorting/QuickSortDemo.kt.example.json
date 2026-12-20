@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/kotlin/dsa/sorting/QuickSortDemo.kt",
+    "language": "kotlin",
+    "version": "2.0.20",
+    "versionArgv": [
+      "java",
+      "-cp",
+      "/opt/gradle/lib/*",
+      "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler",
+      "-no-stdlib",
+      "-no-reflect",
+      "-version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "stdlib=/opt/gradle/lib/kotlin-stdlib-2.0.20.jar && java -cp \"/opt/gradle/lib/*\" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler -no-stdlib -no-reflect -classpath \"$stdlib\" -d /tmp/classes \"$1\" && exec java -cp \"/tmp/classes:$stdlib\" \"$2\"",
+      "example",
+      "/src/QuickSortDemo.kt",
+      "QuickSortDemoKt"
+    ],
+    "files": [
+      {
+        "file": "demos/kotlin/dsa/sorting/QuickSortDemo.kt",
+        "mount": "src/QuickSortDemo.kt",
+        "sha256": "8f11cc0a80a338530c2fd2cb409474c844f6b082c74050d2c81c5306a6e4b700"
+      }
+    ],
+    "sourceSha256": "8f11cc0a80a338530c2fd2cb409474c844f6b082c74050d2c81c5306a6e4b700"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "d4ba1f17c5203b0ccfd3020a2118068cfe184d4e",
+    "sourceDirty": false,
+    "toolSha": "9ddf41300b29842a0a94bbb33f6f39c5befeb963",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "docker.io/library/gradle@sha256:4596bafca2c2854a94c6017e25922e64151cb788133e07307e7c8c41d02756b0",
+  "imageId": "sha256:9f026d2370223eefe73db3f3e8af9f366e89fd87187f9632804e86f629eff2aa",
+  "capturedAt": "2026-12-20T06:22:23.958Z",
+  "versionResult": {
+    "stdout": "",
+    "stderr": "info: kotlinc-jvm 2.0.20 (JRE 21.0.5+11-LTS)\n",
+    "exitCode": 0,
+    "timeMs": 2185
+  },
+  "programResult": {
+    "stdout": "=== Kotlin Functional QuickSort ===\nSorted: [11, 12, 22, 25, 64]\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 3723
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "d0b4474b454b89c2e1c7c33f8e4e02f50e1bf12f5d0de454e22335e9bf58c4d4",
+  "recordSha256": "3b5f8d6bfd68401a18bd21874065ebee967528dc5e6289c0545551b707288193"
+}

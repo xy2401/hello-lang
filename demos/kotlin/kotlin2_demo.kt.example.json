@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/kotlin/kotlin2_demo.kt",
+    "language": "kotlin",
+    "version": "2.0.20",
+    "versionArgv": [
+      "java",
+      "-cp",
+      "/opt/gradle/lib/*",
+      "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler",
+      "-no-stdlib",
+      "-no-reflect",
+      "-version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "stdlib=/opt/gradle/lib/kotlin-stdlib-2.0.20.jar && java -cp \"/opt/gradle/lib/*\" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler -no-stdlib -no-reflect -classpath \"$stdlib\" -d /tmp/classes \"$1\" && exec java -cp \"/tmp/classes:$stdlib\" \"$2\"",
+      "example",
+      "/src/kotlin2_demo.kt",
+      "Kotlin2_demoKt"
+    ],
+    "files": [
+      {
+        "file": "demos/kotlin/kotlin2_demo.kt",
+        "mount": "src/kotlin2_demo.kt",
+        "sha256": "ca2093deea851009ba1ee36fd74a36d0b3623b2785af425292968fee3d3e14f5"
+      }
+    ],
+    "sourceSha256": "ca2093deea851009ba1ee36fd74a36d0b3623b2785af425292968fee3d3e14f5"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "d4ba1f17c5203b0ccfd3020a2118068cfe184d4e",
+    "sourceDirty": false,
+    "toolSha": "9ddf41300b29842a0a94bbb33f6f39c5befeb963",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "docker.io/library/gradle@sha256:4596bafca2c2854a94c6017e25922e64151cb788133e07307e7c8c41d02756b0",
+  "imageId": "sha256:9f026d2370223eefe73db3f3e8af9f366e89fd87187f9632804e86f629eff2aa",
+  "capturedAt": "2026-12-20T06:22:31.319Z",
+  "versionResult": {
+    "stdout": "",
+    "stderr": "info: kotlinc-jvm 2.0.20 (JRE 21.0.5+11-LTS)\n",
+    "exitCode": 0,
+    "timeMs": 2185
+  },
+  "programResult": {
+    "stdout": "Kotlin 2.0 Runtime Output:\nUser: Alice (ID: 101) -> Active since 2026-08-05\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 3557
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "df3f334d12218a01d75d70c873cb63bb59b44ec23e41516f47dcb1aa1eb508b8",
+  "recordSha256": "f965fc71474d8f63cd87cb0683408f21daa9fd6177a65ea3f4792aedf064e965"
+}

@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/kotlin/dsa/linear/DynamicArrayDemo.kt",
+    "language": "kotlin",
+    "version": "2.0.20",
+    "versionArgv": [
+      "java",
+      "-cp",
+      "/opt/gradle/lib/*",
+      "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler",
+      "-no-stdlib",
+      "-no-reflect",
+      "-version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "stdlib=/opt/gradle/lib/kotlin-stdlib-2.0.20.jar && java -cp \"/opt/gradle/lib/*\" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler -no-stdlib -no-reflect -classpath \"$stdlib\" -d /tmp/classes \"$1\" && exec java -cp \"/tmp/classes:$stdlib\" \"$2\"",
+      "example",
+      "/src/DynamicArrayDemo.kt",
+      "DynamicArrayDemoKt"
+    ],
+    "files": [
+      {
+        "file": "demos/kotlin/dsa/linear/DynamicArrayDemo.kt",
+        "mount": "src/DynamicArrayDemo.kt",
+        "sha256": "e93a6f604bda397b23d63b8618ee6e22e2bc98fbffe6b853eba8a347bb16fc5c"
+      }
+    ],
+    "sourceSha256": "e93a6f604bda397b23d63b8618ee6e22e2bc98fbffe6b853eba8a347bb16fc5c"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "d4ba1f17c5203b0ccfd3020a2118068cfe184d4e",
+    "sourceDirty": false,
+    "toolSha": "9ddf41300b29842a0a94bbb33f6f39c5befeb963",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "docker.io/library/gradle@sha256:4596bafca2c2854a94c6017e25922e64151cb788133e07307e7c8c41d02756b0",
+  "imageId": "sha256:9f026d2370223eefe73db3f3e8af9f366e89fd87187f9632804e86f629eff2aa",
+  "capturedAt": "2026-12-20T06:22:20.423Z",
+  "versionResult": {
+    "stdout": "",
+    "stderr": "info: kotlinc-jvm 2.0.20 (JRE 21.0.5+11-LTS)\n",
+    "exitCode": 0,
+    "timeMs": 2185
+  },
+  "programResult": {
+    "stdout": "=== Kotlin ArrayList & ArrayDeque ===\nKotlin List: [10, 20, 30], Deque: [first, last]\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 3511
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "28647d86788885f8188f058f415271a46441cbba75bf71570983679930bfe15d",
+  "recordSha256": "4dd68785923a74269c13b7a1859cc13fac3961262dd550ff7e68a51682840bd7"
+}
