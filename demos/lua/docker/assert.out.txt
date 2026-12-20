@@ -1,5 +1,11 @@
 ---
-status: documented
+status: verified
+capturedAt: 2026-12-20T06:13:00.446Z
+dockerImage: docker.io/nickblah/lua@sha256:65b919a9f2ab2f3b9fb0c1b8866878b4263225fc8981fc30abd3141aa60abbf9
+imageId: sha256:94da66fb03d71d7e2462d32a2a07f69765ca5a402abad3dbb80e345f00b000b1
+origin: {"engine":{"name":"podman","version":"5.7.0","rootless":true},"execution":"local-wsl","sourceRepository":"https://github.com/xy2401/hello-lang","sourceSha":"f98f522f269b61045db11dede6e5fde518ee8c66","sourceDirty":false,"toolSha":"58eeb4206ab1d4cb2af1d87040e2942b7b3ca0b2","toolDirty":false,"workflowUrl":null}
 exitCode: 0
 ---
-PENDING: the Lua 5.5.1 container has not been executed on this host.
+PASS inventoryImages: 1
+PASS checkedSessions: 1
+RESULT: all assertions passed

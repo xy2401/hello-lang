@@ -1,7 +1,24 @@
 ---
-status: documented
-capturedAt: null
-dockerImage: "eclipse-temurin:25-jdk + scala-3.3.8"
-exitCode: -1
+status: verified
+capturedAt: 2026-12-20T06:13:14.606Z
+dockerImage: docker.io/sbtscala/scala-sbt@sha256:b8c61d100f687e404a1bec3c0de8830fe87095cd21f740b3f9556c26e3539893
+imageId: sha256:057b1fcaba769932a2d4c51581ef08cf8e83ef4005e7eabd5a1057254ba5ed76
+origin: {"engine":{"name":"podman","version":"5.7.0","rootless":true},"execution":"local-wsl","sourceRepository":"https://github.com/xy2401/hello-lang","sourceSha":"f98f522f269b61045db11dede6e5fde518ee8c66","sourceDirty":false,"toolSha":"58eeb4206ab1d4cb2af1d87040e2942b7b3ca0b2","toolDirty":false,"workflowUrl":null}
+exitCode: 0
 ---
-PENDING: scala、scalac 与 REPL 会话尚未执行；本文件不是伪造的验证输出。
+$ cache=/home/sbtuser/.cache/coursier
+cp=$(find "$cache" -type f -name "*.jar" | grep -E "/(scala3-.*-3\.3\.8|scala-library-2\.13\.[0-9]+|scala-asm-.*|tasty-core_3-3\.3\.8|compiler-interface-1\.10\.7|util-interface-.*|jline-.*-3\.29\.0)\.jar$" | sort | paste -sd:)
+java -cp "$cp" dotty.tools.dotc.Main -version 2>&1
+echo 'object Hello { def main(args: Array[String]): Unit = println(List(2,3,4).map(n => n*n).sum) }' > Hello.scala
+java -cp "$cp" dotty.tools.dotc.Main -classpath "$cp" -d . Hello.scala
+java -cp ".:$cp" Hello
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by scala.runtime.LazyVals$ (file:/home/sbtuser/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala3-library_3/3.3.8/scala3-library_3-3.3.8.jar)
+WARNING: Please consider reporting this to the maintainers of class scala.runtime.LazyVals$
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+Scala compiler version 3.3.8 -- Copyright 2002-2026, LAMP/EPFL
+29
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by scala.runtime.LazyVals$ (file:/home/sbtuser/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala3-library_3/3.3.8/scala3-library_3-3.3.8.jar)
+WARNING: Please consider reporting this to the maintainers of class scala.runtime.LazyVals$
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release

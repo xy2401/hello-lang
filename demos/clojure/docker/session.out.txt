@@ -1,7 +1,14 @@
 ---
-status: documented
-capturedAt: null
-dockerImage: "eclipse-temurin:25-jdk + clojure-tools-1.12.5.1664"
-exitCode: -1
+status: verified
+capturedAt: 2026-12-20T06:13:03.327Z
+dockerImage: docker.io/library/clojure@sha256:b8573a9ec59eeefed983993469d7cd77bbf2c6d6f0423f3020f02b4fb99c7653
+imageId: sha256:091ac3587936001f8f31b20efd009bac355191aef9e81292025ba83862a5a84c
+origin: {"engine":{"name":"podman","version":"5.7.0","rootless":true},"execution":"local-wsl","sourceRepository":"https://github.com/xy2401/hello-lang","sourceSha":"f98f522f269b61045db11dede6e5fde518ee8c66","sourceDirty":false,"toolSha":"58eeb4206ab1d4cb2af1d87040e2942b7b3ca0b2","toolDirty":false,"workflowUrl":null}
+exitCode: 0
 ---
-PENDING: clojure 表达式、脚本与离线执行会话尚未采集；本文件不是伪造的验证输出。
+## demos/lisp/clojure_demo.clj · 2026-12-20T05:36:24.351Z · local-wsl
+clojure -M /src/clojure_demo.clj
+persistent={:language "Clojure", :runtime "JVM"}
+atom=2
+sequence=[1 9 25]
+interop=JVM
