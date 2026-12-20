@@ -49,6 +49,17 @@ test('Java 探针严格校验版本、工作流来源和当前命令，拒绝宿
   assert.throws(() => verifyRecord(root, probe, { ...record, outputSha256: 'a'.repeat(64) }));
 });
 
+test('电影检索独立验证 JDK 和 Scala 编译器，忽略 JVM 诊断中的版本号', () => {
+  const movies = [...languageExamples.values()].filter(task => task.dataset);
+  assert.equal(movies.length, 19);
+  const scala = movies.find(task => task.language === 'scala');
+  scala.assertVersion('WARNING: JVM 25\nScala compiler version 3.3.8 -- compiler');
+  assert.throws(() => scala.assertVersion('WARNING: 3.3.8\nScala compiler version 3.3.4'));
+  const java = movies.find(task => task.language === 'java');
+  java.assertVersion('openjdk version "21.0.5"');
+  assert.throws(() => java.assertVersion('openjdk version "8.11.1"'));
+});
+
 test('Kotlin 校验随发行包提供的编译器版本和文件主类名', () => {
   const demo = languageExamples.get('demos/kotlin/basic_demo.kt');
   demo.assertVersion('info: kotlinc-jvm 2.0.20 (JRE 21.0.5)');

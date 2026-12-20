@@ -3,7 +3,7 @@ export const demoConfigs = [
   // Independent movie ranking programs consume the same pinned float32 dataset.
   { lang: 'c', image: 'gcc:14', file: 'cpp/vectors/movies.c' },
   { lang: 'cpp', image: 'gcc:14', file: 'cpp/vectors/movies.cpp' },
-  { lang: 'java', image: 'eclipse-temurin:21-jdk-alpine', file: 'java/vectors/MovieVectors.java' },
+  { lang: 'java', image: 'gradle:8.11.1-jdk21-alpine', version: '21', file: 'java/vectors/MovieVectors.java' },
   { lang: 'python', image: 'python:3.12-slim', file: 'python/vectors/movies.py' },
   { lang: 'rust', image: 'rust:1.75-alpine', file: 'rust/vectors/movies.rs' },
   { lang: 'go', image: 'golang:1.22-alpine', file: 'go/vectors/movies.go' },

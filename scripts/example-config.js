@@ -101,7 +101,7 @@ const versionFields = {
 
 function taskFor(sourceFile, conf) {
   const { lang, file, image } = conf;
-  const version = ({ groovy: '5.1.0', scala: '3.3.8', clojure: '1.12.5', kotlin: '2.0.20', scheme: '3.0.9' })[lang] ?? image.split(':').at(-1).split('-')[0];
+  const version = conf.version ?? ({ groovy: '5.1.0', scala: '3.3.8', clojure: '1.12.5', kotlin: '2.0.20', scheme: '3.0.9' })[lang] ?? image.split(':').at(-1).split('-')[0];
   const language = lang === 'js' ? (file.endsWith('.ts') ? 'typescript' : 'javascript') : lang;
   const versionArgv = runtime[language === 'typescript' ? language : lang];
   assert(versionArgv, '缺少运行版本命令 ' + file);
@@ -126,7 +126,9 @@ function taskFor(sourceFile, conf) {
       } else {
         const lines = text.split(/\r?\n/);
         const field = versionFields[language === 'typescript' ? language : lang];
-        const observed = lines[0].match(field)?.[1];
+        // The Scala compiler on JDK 25 can print JVM warnings before its banner.
+        const banner = lang === 'scala' ? lines.find(line => field.test(line)) : lines[0];
+        const observed = banner?.match(field)?.[1];
         assert.equal(observed, version, '工具版本不符 ' + version);
         if (language === 'typescript') assert.match(lines[1], /^v20\.\d+\.\d+$/, 'Node 版本不符');
       }
