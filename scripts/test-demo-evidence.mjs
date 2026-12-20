@@ -12,11 +12,11 @@ const snapshot = (status, body, exitCode = 0) => `---\nstatus: ${status}\nexitCo
 const imageId = 'sha256:' + 'a'.repeat(64);
 const runtime = version => ({ stdout: '', stderr: 'openjdk version "' + version + '"\n', exitCode: 0, timeMs: 5 });
 
-test('Java 41 份源码和 5 条版本探针分开登记，镜像不由页面参数决定', () => {
+test('Java 42 份源码和 5 条版本探针分开登记，镜像不由页面参数决定', () => {
   assert.equal(languageExamples.size, demosBySource.size);
   const java = [...languageExamples.values()].filter(x => x.language === 'java');
   const probes = java.filter(x => !x.argv);
-  assert.equal(java.length - probes.length, 41);
+  assert.equal(java.length - probes.length, 42);
   assert.deepEqual(probes.map(x => x.version), ['8', '11', '17', '21', '25']);
   for (const task of java) {
     assert.deepEqual(task.versionArgv, ['java', '-version']);

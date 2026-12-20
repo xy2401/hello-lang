@@ -1,5 +1,26 @@
 // 采集器与文档校验共用的示例清单，导入时不执行 Docker 命令。
 export const demoConfigs = [
+  // Independent movie ranking programs consume the same pinned float32 dataset.
+  { lang: 'c', image: 'gcc:14', file: 'cpp/vectors/movies.c' },
+  { lang: 'cpp', image: 'gcc:14', file: 'cpp/vectors/movies.cpp' },
+  { lang: 'java', image: 'eclipse-temurin:21-jdk-alpine', file: 'java/vectors/MovieVectors.java' },
+  { lang: 'python', image: 'python:3.12-slim', file: 'python/vectors/movies.py' },
+  { lang: 'rust', image: 'rust:1.75-alpine', file: 'rust/vectors/movies.rs' },
+  { lang: 'go', image: 'golang:1.22-alpine', file: 'go/vectors/movies.go' },
+  { lang: 'php', image: 'php:8.3-alpine', file: 'php/vectors/movies.php' },
+  { lang: 'csharp', image: 'mcr.microsoft.com/dotnet/sdk:8.0-alpine', file: 'csharp/vectors/MovieVectors.cs' },
+  { lang: 'ruby', image: 'ruby:3.3-alpine', file: 'ruby/vectors/movies.rb' },
+  { lang: 'kotlin', image: 'gradle:8.11.1-jdk21-alpine', file: 'kotlin/vectors/MovieVectors.kt' },
+  { lang: 'js', image: 'node:22-alpine', file: 'javascript/vectors/movies.js' },
+  { lang: 'js', image: 'hello-lang-typescript:5.9.3-node20', file: 'typescript/vectors/movies.ts' },
+  { lang: 'groovy', image: 'groovy:5.1.0-jdk21-alpine', file: 'groovy/vectors/Movies.groovy' },
+  { lang: 'scala', image: 'sbtscala/scala-sbt:eclipse-temurin-alpine-25.0.4_7_1.13.0_3.3.8', file: 'scala/vectors/Movies.scala' },
+  { lang: 'lua', image: 'nickblah/lua:5.5.1-bookworm', file: 'lua/vectors/movies.lua' },
+  { lang: 'clojure', image: 'clojure:temurin-25-tools-deps-1.12.5.1664-bookworm-slim', file: 'clojure/vectors/movies.clj' },
+  { lang: 'common-lisp', image: 'clfoundation/sbcl:2.6.8-bookworm-slim', file: 'lisp/vectors/movies.lisp' },
+  { lang: 'scheme', image: 'xgqt/ci-alpine-guile:3.1.0.2025.02.19.21.03-alpine3.23.0', file: 'lisp/vectors/movies.scm' },
+  { lang: 'racket', image: 'racket/racket:9.3', file: 'lisp/vectors/movies.rkt' },
+
   // Container demo definitions. Verification requires a matching capture.
   { lang: 'java', image: 'eclipse-temurin:21-jdk-alpine', file: 'java/BasicDemo.java' },
   { lang: 'python', image: 'python:3.12-slim', file: 'python/basic_demo.py' },

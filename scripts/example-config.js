@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { scalaClasspath } from './scala-compiler.js';
+import { checkMovieOutput, datasetMount, datasetFile } from './shared-capture/vectors/validation.mjs';
 import { outputCheck } from './example-assertions.js';
 import { demosBySource } from './docker-demo-configs.js';
+
+const reference = JSON.parse(fs.readFileSync(new URL('../' + datasetFile, import.meta.url), 'utf8'));
 
 // Known synthetic success messages must never appear as the output of a program.
 export function isPlaceholder(output) {
@@ -11,6 +16,8 @@ export function isPlaceholder(output) {
 // Commands are data, never shell fragments supplied by the CLI. For recipes
 // requiring compilation, use positional arguments to keep filenames separate.
 const runtime = {
+  groovy: ['groovy', '--version'],
+  scala: ['sh', '-ec', scalaClasspath + '\nexec java -cp "$cp" dotty.tools.dotc.Main -version'],
   java: ['java', '-version'], python: ['python', '--version'], js: ['node', '-v'],
   c: ['gcc', '--version'], cpp: ['gcc', '--version'], rust: ['rustc', '--version'],
   go: ['go', 'version'], php: ['php', '-v'], ruby: ['ruby', '-v'], lua: ['lua', '-v'],
@@ -47,7 +54,11 @@ function program({ lang, file, probe }) {
     case 'js': return file.endsWith('.ts')
       ? compile('tsc --target ES2020 --module commonjs --outDir /tmp "$1" && exec node "$2"', '/tmp/' + name.slice(0, -3) + '.js')
       : compile('cp "$1" /tmp/demo.mjs && exec node /tmp/demo.mjs');
-    case 'c': return compile('gcc -std=c11 -Wall -Wextra -Wpedantic "$1" -o /tmp/demo && exec /tmp/demo');
+    case 'groovy': return ['groovy', src];
+    case 'scala': return compile(scalaClasspath + '\n' +
+      'java -cp "$cp" dotty.tools.dotc.Main -classpath "$cp" -d /tmp "$1" && exec java -cp "/tmp:$cp" Movies');
+    case 'c': if (file.includes('/vectors/')) return compile('gcc -std=c11 -O2 -Wall -Wextra "$1" -lm -o /tmp/demo && exec /tmp/demo');
+      return compile('gcc -std=c11 -Wall -Wextra -Wpedantic "$1" -o /tmp/demo && exec /tmp/demo');
     case 'cpp': return compile('g++ -std="$2" "$1" -o /tmp/demo && exec /tmp/demo',
       name.includes('cpp11') ? 'c++11' : name.includes('cpp23') ? 'c++23' : 'c++20');
     case 'rust': return compile('rustc --edition "$2" "$1" -o /tmp/demo && exec /tmp/demo', name.includes('async') ? '2018' : '2021');
@@ -77,6 +88,7 @@ function program({ lang, file, probe }) {
 // 只接受对应工具的版本字段，避免误把日期、构建号、其他工具的版本当成目标版本。
 const gcc = /^gcc (?:\([^)]+\) )?(\d+)\.\d+\.\d+\b/;
 const versionFields = {
+  groovy: /^Groovy Version: (\d+\.\d+\.\d+)\b/, scala: /^Scala compiler version (\d+\.\d+\.\d+)\b/,
   c: gcc, cpp: gcc, js: /^v(\d+)\.\d+\.\d+$/,
   python: /^Python (\d+\.\d+)\.\d+$/, go: /^go version go(\d+\.\d+)(?:\.\d+)? /,
   rust: /^rustc (\d+\.\d+)\.\d+\b/, php: /^PHP (\d+\.\d+)\.\d+\b/,
@@ -89,17 +101,23 @@ const versionFields = {
 
 function taskFor(sourceFile, conf) {
   const { lang, file, image } = conf;
-  const version = ({ clojure: '1.12.5', kotlin: '2.0.20', scheme: '3.0.9' })[lang] ?? image.split(':').at(-1).split('-')[0];
+  const version = ({ groovy: '5.1.0', scala: '3.3.8', clojure: '1.12.5', kotlin: '2.0.20', scheme: '3.0.9' })[lang] ?? image.split(':').at(-1).split('-')[0];
   const language = lang === 'js' ? (file.endsWith('.ts') ? 'typescript' : 'javascript') : lang;
   const versionArgv = runtime[language === 'typescript' ? language : lang];
   assert(versionArgv, '缺少运行版本命令 ' + file);
   const argv = program(conf);
-  const result = outputCheck(file);
+  const movies = file.includes('/vectors/');
+  const result = movies ? text => checkMovieOutput(text, reference) : outputCheck(file);
   assert(!argv || result, '缺少示例结果断言 ' + file);
   return {
     repository: 'hello-lang', sourceFile, language, version, versionArgv, argv,
-    imageKey: image.replace(/[^A-Za-z0-9]+/g, '_').toUpperCase() + '_IMAGE',
-    extraFiles: lang === 'csharp' ? [{ file: 'scripts/csharp-demo.csproj', mount: 'src/Demo.csproj' }] : [],
+    imageKey: ({ groovy: 'GROOVY_IMAGE', scala: 'SCALA_IMAGE' })[lang] ??
+      image.replace(/[^A-Za-z0-9]+/g, '_').toUpperCase() + '_IMAGE',
+    dataset: movies ? datasetMount : undefined,
+    extraFiles: [
+      ...(lang === 'csharp' ? [{ file: 'scripts/csharp-demo.csproj', mount: 'src/Demo.csproj' }] : []),
+      ...(movies ? [{ file: datasetFile, mount: datasetMount }] : []),
+    ],
     assertion: argv ? 'expected-program-value' : 'runtime-version',
     assertVersion(text) {
       if (lang === 'java') {

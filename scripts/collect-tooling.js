@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { scalaClasspath } from './scala-compiler.js'
 import { languageExamples } from './example-config.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -57,8 +58,7 @@ const groovy = compiled('groovy', 'GROOVY_IMAGE', ['groovy', 'groovyc', 'java'],
 
 const scala = compiled('scala', 'SCALA_IMAGE', ['java', 'sbt'], [
   // The sbt image caches Scala 3 artifacts, without a separate scalac launcher.
-  'cache=/home/sbtuser/.cache/coursier',
-  'cp=$(find "$cache" -type f -name "*.jar" | grep -E "/(scala3-.*-3\\.3\\.8|scala-library-2\\.13\\.[0-9]+|scala-asm-.*|tasty-core_3-3\\.3\\.8|compiler-interface-1\\.10\\.7|util-interface-.*|jline-.*-3\\.29\\.0)\\.jar$" | sort | paste -sd:)',
+  scalaClasspath,
   'java -cp "$cp" dotty.tools.dotc.Main -version 2>&1',
   'echo \'object Hello { def main(args: Array[String]): Unit = println(List(2,3,4).map(n => n*n).sum) }\' > Hello.scala',
   'java -cp "$cp" dotty.tools.dotc.Main -classpath "$cp" -d . Hello.scala',
