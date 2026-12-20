@@ -164,7 +164,10 @@ const expected = {
   'rust/dsa/sorting/quick_sort.rs': [sorted],
   'rust/dsa/dp/knapsack.rs': ['Knapsack result: 7'],
   'rust/async_demo.rs': ['Async sum: 60', 'After push: [10, 20, 30, 60]'],
-  'rust/ownership_demo.rs': ['Rust Ownership & Borrowing Demo:', 'Borrowed string length: 16', 'Mutated string: Hello, Rust 2021 World!'],
+  'rust/ownership_demo.rs': [
+    'Rust Ownership & Borrowing Demo:', 'Borrowed string length: 16', 'Mutated string: Hello, Rust 2021 World!',
+    'Moved name: Alice, captured age: 30',
+  ],
 
   'csharp/dsa/linear/DynamicArrayDemo.cs': ['C# List size=2, sum=30'],
   'csharp/dsa/trees/HeapDemo.cs': ['Dequeued: High Priority, Medium Priority, Low Priority'],

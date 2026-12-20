@@ -2,7 +2,7 @@ package main
 
 import (
 	"fmt"
-	"slices"
+	"sort"
 )
 
 type Number interface {
@@ -33,6 +33,6 @@ func main() {
 	fmt.Printf("Sum Ints: %d\n", Sum(ints))
 	fmt.Printf("Sum Floats: %.2f\n", Sum(floats))
 	keys := Keys(map[string]int{"go": 1, "rust": 2, "java": 3})
-	slices.Sort(keys)
+	sort.Strings(keys)
 	fmt.Println("Generic Map Keys:", keys)
 }
