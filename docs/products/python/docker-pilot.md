@@ -1,6 +1,8 @@
 # Python：公共 Docker 采集试点
 
-状态：**待采集**。此页不替代[原有 Docker 证据](./docker-tooling)。
+**WSL Podman 历史实测已复核**。2026-10-04 的批次 `local-20261004-e8ece368` 使用 Podman 5.7.0，在 Linux amd64 执行，退出码为 0。原始批次没有记录 Rootless 和工作区修改状态，保留为未知。此页只覆盖 [Python 基础程序](./basic)，工具盘点见[工具证据](./docker-tooling)。
+
+程序输出中的语言为 `Python`，奖金为 `$850.05`，对象信息为 `Alice (25 years old)`。三项断言均通过。导入时重新核对了场景定义、镜像锁、挂载源码、执行步骤、标准输出与清理记录。可在 `demos/python/docker-pilot/review.json` 中查阅镜像和原始产物摘要。
 
 ## 场景与边界
 

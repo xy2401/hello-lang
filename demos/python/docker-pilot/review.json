@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "kind": "podman-review",
+  "execution": "local-wsl",
+  "engine": {
+    "name": "podman",
+    "version": "5.7.0",
+    "rootless": null
+  },
+  "platform": "linux/amd64",
+  "workflowUrl": null,
+  "runId": "local-20261004-e8ece368",
+  "project": "hello-lang",
+  "scenarioId": "python-basic",
+  "status": "passed",
+  "sourceSha": "32fa930830cb652f91c2d78f48c3100b59fd8bb8",
+  "toolSha": "1532a7994c57a09ab80bf03efcb759e05e5ec26c",
+  "sourceHashes": {
+    ".env.versions": "9dccd1b114a29449bc771b191b975abacb076f19ac83e0a5b44c55fd387b271f",
+    "demos/python/basic_demo.py": "3b51b9361168c3658ac869487bede8b80dee295a291ee764b4d1edd0b3143176",
+    "support/docker/python-basic.json": "ccfb6825ad898d24edfa0e9682d0e56aab38af4dc17b4902eeacb2f0e5c9af33"
+  },
+  "sourceDirty": null,
+  "toolDirty": null,
+  "capturedAt": "2026-10-04T22:57:53.031Z",
+  "timeMs": 3776,
+  "exitCode": 0,
+  "images": {
+    "runtime": {
+      "ref": "docker.io/library/python@sha256:2c941e860699f878900b0edc2403613c234d4b32eda3cc9fa7036991a2a63c4a",
+      "id": "sha256:613c5454f914638dc2bfcab71c8630de0089f7ebff0a7239b54f34866c4b6051"
+    }
+  },
+  "builtImage": null,
+  "composeVersion": null,
+  "stdout": "Language: Python\nStatus: Active Worker\nSkills: Dynamic Typing List Comprehension GIL\nCalculated Bonus: $850.05\nPerson Info: Alice (25 years old)\n",
+  "stdoutScope": "complete",
+  "outputSha256": "7aa30197291efd2ef7cb9a025c9bf4a6f0b0e6b9c0387463956b6c25b6f2903b",
+  "stderr": "",
+  "assertions": [
+    {
+      "id": "language-name",
+      "stream": "stdout",
+      "op": "includes",
+      "value": "Language: Python",
+      "passed": true
+    },
+    {
+      "id": "calculated-bonus",
+      "stream": "stdout",
+      "op": "includes",
+      "value": "Calculated Bonus: $850.05",
+      "passed": true
+    },
+    {
+      "id": "person-info",
+      "stream": "stdout",
+      "op": "includes",
+      "value": "Person Info: Alice (25 years old)",
+      "passed": true
+    }
+  ],
+  "artifacts": {
+    "stdout.txt": "7aa30197291efd2ef7cb9a025c9bf4a6f0b0e6b9c0387463956b6c25b6f2903b",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "steps.json": "68011bbecbbaa30bbf21e2218b2b52aa166d35a095650fbe27fa66c298c3a8dd"
+  },
+  "archiveHashes": {
+    "run.mjs": "0ae3f8af8e094b923e8e0197ebf5debe72997abaa8b3edea7b22b52eb670a320",
+    "data/preflight.json": "3ece209eeb44aa9c6519a5f71208fd96657ea52f2cd081b7cb7190d3bcac3d1b",
+    "data/latest.json": "527f0d87501d10196593219827dd8f55251a91bb8d6bab732cb92dec1e4e7314",
+    "data/local-20261004-e8ece368/environment.json": "eaeeab2cd2ab33850fc47327b52445f612487dec23e14f727d5a967c06eb4941",
+    "data/local-20261004-e8ece368/summary.json": "5d7b8b3c3cee39cff08c15e5c5608894438e4bfa840848196c2fc8a8b040ee18",
+    "data/local-20261004-e8ece368/steps.json": "76982e8cfed6b1714b4ae91338ea763b585366b6c55b50e43c9e1e72adb57bcc",
+    "data/local-20261004-e8ece368/before.json": "7679645a06e81fda57c6de336c83d797b0ae71cb682f657c7caaa3e2770e1d68",
+    "data/local-20261004-e8ece368/after.json": "92f751e4f69ac851553ae3837616bd58c9243276d9c40c2f79933759774e9fe7",
+    "data/local-20261004-e8ece368/verification.json": "d61bde5d86805984ab742c1e999e90d5277574dadf1f907f9e49821a05e63378"
+  },
+  "reviewSha256": "7dcbefac49596090986dd3f9b769698e811168d99e8cdec3d881a4524c79b1d1"
+}

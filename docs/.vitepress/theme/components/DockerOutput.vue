@@ -22,6 +22,7 @@
     <p class="evidence-note" v-if="parsedData.message">{{ parsedData.message }}</p>
     <details v-if="parsedData.runtime" class="evidence-note">
       <summary>采集信息</summary>
+      <div v-if="parsedData.reviewId">复核批次 <code>{{ parsedData.reviewId }}</code></div>
       <div>采集时间 {{ parsedData.capturedAt }}</div>
       <div>实际环境 <code>{{ parsedData.runtime }}</code></div>
       <div v-if="parsedData.command">执行命令 <code>{{ parsedData.command }}</code></div>
@@ -52,7 +53,7 @@ const copied = ref(false);
 
 const parsedData = computed(() => data[props.sourceFile]);
 const statusLabel = computed(() => ({
-  container: '容器实测通过',
+  container: parsedData.value.reviewId ? '历史实测已复核' : '容器实测通过',
   snapshot: '历史快照',
   unverified: '来源待核验',
   placeholder: '未采集 · 占位记录',

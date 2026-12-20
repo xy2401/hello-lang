@@ -7,7 +7,9 @@
 
 ## 🐳 容器运行环境 (Runtime Environment)
 
-在标准 Docker 镜像 `eclipse-temurin:25-jdk-alpine` 中执行控制台诊断指令 `java -version`：
+以下 `java -version` 记录来自 WSL 上的 rootless Podman。镜像在 Ubuntu 26.04 基线上通过 SDKMAN 安装了 Temurin 25.0.3+9。这条记录只核对运行时版本，后续示例的执行状态随各自的证据单独显示。
+
+在[命令示例与结果](../docker-command-ops)中选择 **Temurin 25.0.3+9**，可对照同批次的 `javac -version` 和命令断言。
 
 <DockerOutput
   image="eclipse-temurin:25-jdk-alpine"

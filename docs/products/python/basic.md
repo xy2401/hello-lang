@@ -48,6 +48,8 @@ p = Person("Alice", age)
 print("Person Info:", p.get_info())
 ```
 
+这段程序有独立的 [WSL Podman 实测记录](./docker-pilot)，核对了语言名称、奖金和对象信息。下方显示该批次的标准输出。
+
 <DockerOutput
   image="python:3.12-slim"
   sourceFile="demos/python/basic_demo.py"

@@ -1,6 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import assert from 'node:assert/strict';
 import { readExample } from './shared-capture/examples/record.mjs';
+import { verifyReviewLock, verifyTextInput } from './shared-capture/lib/review-lock.mjs';
+import { readJavaVersionEvidence } from './java-version-evidence.mjs';
 import { isPlaceholder, languageExamples } from './example-config.js';
 
 function parseRecord(raw) {
@@ -36,6 +39,26 @@ export function parseDemoEvidence(raw) {
   return { status: 'unverified', output, message: '执行来源未记录，结果仅供参考。' };
 }
 
+function pythonReview(root, task) {
+  const review = JSON.parse(fs.readFileSync(path.join(root, 'demos/python/docker-pilot/review.json'), 'utf8'));
+  verifyReviewLock(review, 'python-basic');
+  for (const [file, hash] of Object.entries(review.sourceHashes)) verifyTextInput(root, file, hash);
+  const { command } = JSON.parse(fs.readFileSync(path.join(root, 'support/docker/python-basic.json'), 'utf8'));
+  const original = fs.readFileSync(path.join(root, task.sourceFile + '.out.txt'), 'utf8');
+  const snapshot = parseDemoEvidence(original);
+  assert.equal(snapshot.status, 'snapshot');
+  assert.equal(snapshot.output.trimEnd(), review.stdout.trimEnd());
+  task.assertOutput(review.stdout, review.stderr);
+  const { engine, execution, sourceSha, toolSha, workflowUrl, capturedAt, sourceDirty, toolDirty, timeMs, exitCode } = review;
+  return {
+    status: 'container', reviewId: review.runId, engine, execution, workflowUrl, capturedAt, timeMs, exitCode,
+    sourceRepository: 'https://github.com/xy2401/hello-lang', sourceSha, toolSha, sourceDirty, toolDirty,
+    output: review.stdout, stderr: review.stderr, runtime: 'Python 3.12 slim · ' + review.platform,
+    imageId: review.images.runtime.id, imageRef: review.images.runtime.ref, command: command.join(' '),
+    message: '已复核 WSL Podman 试点的三项断言。耗时包含容器准备、检查和清理。原始批次未记录 Rootless 和工作区状态。',
+  };
+}
+
 export function readDemoEvidence(root, sourceFile) {
   const task = languageExamples.get(sourceFile);
   if (!task) throw new Error('示例未登记：' + sourceFile);
@@ -45,6 +68,9 @@ export function readDemoEvidence(root, sourceFile) {
       if (task.illustration) record.message = '此程序包含示意性输出，运行成功无法证明其中的性能数据或环境状态。';
       return record;
     }
+    if (sourceFile === 'demos/python/basic_demo.py') return pythonReview(root, task);
+    const version = readJavaVersionEvidence(root, sourceFile);
+    if (version) return version;
   } catch {
     return { status: 'error', output: '', message: '容器示例与当前源码、命令、镜像来源或断言不一致。' };
   }
