@@ -1,7 +1,33 @@
 ---
-status: documented
+status: verified
+capturedAt: 2026-12-20T06:29:20.301Z
+dockerImage: docker.io/clfoundation/sbcl@sha256:a0df581bf5c492b56f1953d2d778e7d44b31d36c4ab2822bce99e3dc2a3993cd
+imageId: sha256:a114d2309d10ebb0c670b8968485b76ee672fa49211f2f78d889d768e1120fcb
+origin: {"engine":{"name":"podman","version":"5.7.0","rootless":true},"execution":"local-wsl","sourceRepository":"https://github.com/xy2401/hello-lang","sourceSha":"8d55aaa005aecc4b16163e1610722689faf0e30f","sourceDirty":false,"toolSha":"9ddf41300b29842a0a94bbb33f6f39c5befeb963","toolDirty":false,"workflowUrl":null}
 exitCode: 0
 ---
-The committed dialect outputs are deterministic snapshots, not Docker evidence.
-Run npm run collect:docker with Docker available to replace this record.
+## demos/lisp/common_lisp_demo.lisp · 2026-12-20T05:36:19.359Z · local-wsl
+sbcl --script /src/common_lisp_demo.lisp
+clos=Ada:42
+restart=7
+package=COMMON-LISP-USER
 
+## demos/lisp/scheme_demo.scm · 2026-12-20T06:27:55.662Z · local-wsl
+guile --no-auto-compile -s /src/scheme_demo.scm
+tail-sum=15
+macro=hygienic-macro
+lexical-scope=15
+
+## demos/lisp/clojure_demo.clj · 2026-12-20T05:36:24.351Z · local-wsl
+clojure -M /src/clojure_demo.clj
+persistent={:language "Clojure", :runtime "JVM"}
+atom=2
+sequence=[1 9 25]
+interop=JVM
+
+## demos/lisp/racket_demo.rkt · 2026-12-20T06:02:50.021Z · local-wsl
+racket /src/racket_demo.rkt
+lang=racket
+struct=#(struct:point 3 4)
+contract=25
+syntax-object=#t

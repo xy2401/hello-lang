@@ -1,6 +1,11 @@
 ---
-status: documented
+status: verified
+capturedAt: 2026-12-20T06:29:20.301Z
+dockerImage: docker.io/clfoundation/sbcl@sha256:a0df581bf5c492b56f1953d2d778e7d44b31d36c4ab2822bce99e3dc2a3993cd
+imageId: sha256:a114d2309d10ebb0c670b8968485b76ee672fa49211f2f78d889d768e1120fcb
+origin: {"engine":{"name":"podman","version":"5.7.0","rootless":true},"execution":"local-wsl","sourceRepository":"https://github.com/xy2401/hello-lang","sourceSha":"8d55aaa005aecc4b16163e1610722689faf0e30f","sourceDirty":false,"toolSha":"9ddf41300b29842a0a94bbb33f6f39c5befeb963","toolDirty":false,"workflowUrl":null}
 exitCode: 0
 ---
-PENDING: four Lisp runtime containers have not been executed on this host.
-
+PASS inventoryImages: 4
+PASS checkedSessions: 4
+RESULT: all assertions passed
