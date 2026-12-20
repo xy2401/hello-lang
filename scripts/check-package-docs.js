@@ -1,8 +1,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { reviewDate } from './review-date.mjs'
+import { products } from './language-products.js'
 
-const products = ['clojure', 'cpp', 'csharp', 'css', 'go', 'groovy', 'html', 'java', 'javascript', 'kotlin', 'php', 'python', 'ruby', 'rust', 'scala', 'typescript']
 const officialHosts = {
   clojure: ['clojure.org'],
   cpp: ['cmake.org', 'learn.microsoft.com', 'docs.conan.io'],
@@ -14,6 +14,8 @@ const officialHosts = {
   java: ['ant.apache.org', 'maven.apache.org', 'docs.gradle.org'],
   javascript: ['docs.npmjs.com', 'pnpm.io'],
   kotlin: ['kotlinlang.org', 'docs.gradle.org'],
+  lisp: ['asdf.common-lisp.dev', 'www.quicklisp.org', 'docs.racket-lang.org'],
+  lua: ['www.lua.org', 'luarocks.org'],
   php: ['getcomposer.org', 'packagist.org'],
   python: ['packaging.python.org', 'pip.pypa.io', 'docs.astral.sh'],
   ruby: ['guides.rubygems.org', 'bundler.io'],
@@ -32,6 +34,8 @@ const requiredTerms = {
   java: ['Ant', 'Ivy', 'Maven', 'Gradle', 'Wrapper', 'BOM'],
   javascript: ['npm', 'Yarn', 'pnpm', 'Bun', 'packageManager'],
   kotlin: ['Maven', 'Gradle Kotlin DSL', 'Multiplatform', 'Kotlin 插件'],
+  lisp: ['ASDF', 'Quicklisp', 'Guile', 'deps.edn', 'raco pkg'],
+  lua: ['LuaRocks', 'rockspec', 'require', 'package.path', 'package.cpath'],
   php: ['PEAR', 'Composer', 'Packagist', 'composer.lock', 'composer audit'],
   python: ['pip', 'venv', 'pip-tools', 'Poetry', 'uv', 'Conda'],
   ruby: ['RubyGems', 'Bundler', 'gemspec', 'Gemfile', 'Gemfile.lock'],

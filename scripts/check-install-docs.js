@@ -1,8 +1,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { reviewDate } from './review-date.mjs'
+import { products } from './language-products.js'
 
-const products = ['clojure', 'cpp', 'csharp', 'css', 'go', 'groovy', 'html', 'java', 'javascript', 'kotlin', 'php', 'python', 'ruby', 'rust', 'scala', 'typescript']
 const root = process.cwd()
 const sidebar = fs.readFileSync(path.join(root, 'docs/.vitepress/config.ts'), 'utf8')
 const failures = []

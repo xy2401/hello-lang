@@ -13,7 +13,7 @@
   - 深度 Matrix 选择代表语言横向比较；Lisp 四方言、Lua 与其他语言在各自产品分卷保留原生模型、工具链和版本结构。
 
 - 🧱 **逐语言数据结构与算法专题**
-  - 15 个分卷提供 `data-structures` 与 `algorithms` 两篇核心教程，突出标准库惯用法、复杂度与语言独有特性。Clojure、Groovy 和 Scala 尚未提供这两篇专题。
+  - 18 个分卷均提供 `data-structures` 与 `algorithms` 两篇核心教程，突出标准库惯用法、复杂度与语言独有特性。
   - 教程直接引用 `demos/` 中的源码。示例输出标注来源和核验状态，固定成功文案只显示待采集提示。HTML/CSS 提供浏览器 Live 预览。
 
 - **[⚖️ 对比矩阵](docs/matrix/index.md)**

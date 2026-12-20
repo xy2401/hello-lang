@@ -460,6 +460,8 @@ export default defineConfig({
           { text: '依赖与包管理', link: '/products/groovy/package' },
           { text: '常用第三方库', link: '/products/groovy/lib' },
           { text: '基础语法', link: '/products/groovy/basic' },
+          { text: '数据结构', link: '/products/groovy/data-structures' },
+          { text: '算法', link: '/products/groovy/algorithms' },
           { text: '版本演进', link: '/products/groovy/version/', collapsed: false, items: [
             { text: 'Groovy 5.1', link: '/products/groovy/version/groovy-5.1' },
             { text: 'Groovy 5.0', link: '/products/groovy/version/groovy-5.0' },
@@ -478,6 +480,8 @@ export default defineConfig({
           { text: '依赖与包管理', link: '/products/scala/package' },
           { text: '常用第三方库', link: '/products/scala/lib' },
           { text: '基础语法', link: '/products/scala/basic' },
+          { text: '数据结构', link: '/products/scala/data-structures' },
+          { text: '算法', link: '/products/scala/algorithms' },
           { text: '版本演进', link: '/products/scala/version/', collapsed: false, items: [
             { text: 'Scala 3.8', link: '/products/scala/version/scala-3.8' },
             { text: 'Scala 3.3 LTS', link: '/products/scala/version/scala-3.3' },
@@ -495,6 +499,8 @@ export default defineConfig({
           { text: '依赖与包管理', link: '/products/clojure/package' },
           { text: '常用第三方库', link: '/products/clojure/lib' },
           { text: '基础语法', link: '/products/clojure/basic' },
+          { text: '数据结构', link: '/products/clojure/data-structures' },
+          { text: '算法', link: '/products/clojure/algorithms' },
           { text: '版本演进', link: '/products/clojure/version/', collapsed: false, items: [
             { text: 'Clojure 1.12', link: '/products/clojure/version/clojure-1.12' },
             { text: 'Clojure 1.11', link: '/products/clojure/version/clojure-1.11' },
@@ -509,6 +515,9 @@ export default defineConfig({
           text: 'Lisp 家族',
           items: [
             { text: '家族总览', link: '/products/lisp/' },
+            { text: '安装与切换', link: '/products/lisp/install' },
+            { text: '编译与运行', link: '/products/lisp/cli' },
+            { text: '依赖与包管理', link: '/products/lisp/package' },
             { text: '常用第三方库', link: '/products/lisp/lib' },
             { text: '基础语法', link: '/products/lisp/basic' },
             { text: '数据结构', link: '/products/lisp/data-structures' },
@@ -529,6 +538,9 @@ export default defineConfig({
           text: 'Lua',
           items: [
             { text: '版本总览', link: '/products/lua/' },
+            { text: '安装与切换', link: '/products/lua/install' },
+            { text: '编译与运行', link: '/products/lua/cli' },
+            { text: '依赖与包管理', link: '/products/lua/package' },
             { text: '常用第三方库', link: '/products/lua/lib' },
             { text: '基础语法', link: '/products/lua/basic' },
             { text: '数据结构', link: '/products/lua/data-structures' },

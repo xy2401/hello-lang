@@ -19,7 +19,7 @@ Reader 先把文本读成列表和符号组成的数据，Evaluator 再按照当
 | [Clojure](./clojure) | 持久化集合、Sequence、并发引用、JVM | Clojure 1.12.5 |
 | [Racket](./racket) | `#lang`、Contract、Syntax Object、语言导向编程 | Racket 9.3 |
 
-先读[基础语法](./basic)，再通过[数据结构](./data-structures)与[算法](./algorithms)横向比较同一任务。标准、方言和实现版本的关系见[版本与方言路线](./version/)。
+选好方言后，先按[安装与切换](./install)和[编译与运行](./cli)执行一个脚本，再读[基础语法](./basic)，通过[数据结构](./data-structures)与[算法](./algorithms)横向比较同一任务。库的组织见[依赖与包管理](./package)，标准、方言和实现版本的关系见[版本与方言路线](./version/)。
 
 
 ## 适用边界

@@ -1,8 +1,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { reviewDate } from './review-date.mjs'
+import { products } from './language-products.js'
 
-const products = ['clojure', 'cpp', 'csharp', 'css', 'go', 'groovy', 'html', 'java', 'javascript', 'kotlin', 'php', 'python', 'ruby', 'rust', 'scala', 'typescript']
 const officialHosts = {
   clojure: ['clojure.org'],
   cpp: ['gcc.gnu.org', 'clang.llvm.org', 'learn.microsoft.com'], csharp: ['learn.microsoft.com'],
@@ -10,6 +10,7 @@ const officialHosts = {
   groovy: ['groovy-lang.org'],
   html: ['developer.mozilla.org', 'docs.python.org', 'html-validate.org'], java: ['docs.oracle.com'],
   javascript: ['nodejs.org'], kotlin: ['kotlinlang.org'], php: ['www.php.net'],
+  lisp: ['www.sbcl.org', 'www.gnu.org', 'clojure.org', 'docs.racket-lang.org'], lua: ['www.lua.org'],
   python: ['docs.python.org'], ruby: ['docs.ruby-lang.org'], rust: ['doc.rust-lang.org'], scala: ['docs.scala-lang.org'],
   typescript: ['www.typescriptlang.org', 'nodejs.org'],
 }
@@ -20,6 +21,7 @@ const requiredCommands = {
   groovy: ['groovy', 'groovyc', 'groovysh'],
   html: ['http.server', 'html-validate'], java: ['javac', 'java -jar', 'jshell'],
   javascript: ['node', 'process.argv'], kotlin: ['kotlinc', 'java -jar'],
+  lisp: ['sbcl --script', 'guile -s', 'clojure -M', 'racket '], lua: ['lua -e', 'luac -p', 'arg[1]'],
   php: ['php -a', 'php -S', 'php -l'], python: ['python -m', 'py_compile'],
   ruby: ['ruby -c', 'irb'], rust: ['rustc', '--edition 2024'], scala: ['scala', 'scalac', '@main'], typescript: ['tsc', 'node'],
 }

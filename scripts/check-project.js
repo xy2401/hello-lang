@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url';
 import { execFileSync } from 'child_process';
 import { demoCommand, demosBySource } from './docker-demo-configs.js';
 import { readDemoEvidence } from './demo-evidence.js';
+import { products as expectedProductIds } from './language-products.js';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(scriptDir, '..');
@@ -95,8 +96,6 @@ const productIds = fs.readdirSync(productsDir, { withFileTypes: true })
   .filter(entry => entry.isDirectory())
   .map(entry => entry.name)
   .sort();
-const expectedProductIds = ['clojure', 'cpp', 'csharp', 'css', 'go', 'groovy', 'html', 'java', 'javascript', 'kotlin', 'lisp', 'lua', 'php', 'python', 'ruby', 'rust', 'scala', 'typescript'];
-const topicProductIds = expectedProductIds.filter(productId => !['clojure', 'groovy', 'scala'].includes(productId));
 for (const productId of expectedProductIds) {
   if (!productIds.includes(productId)) errors.push(`缺少产品分卷: ${productId}`);
   const tooling = path.join(productsDir, productId, 'docker-tooling.md');
@@ -108,7 +107,7 @@ for (const productId of productIds) {
   if (!expectedProductIds.includes(productId)) errors.push(`未登记的产品分卷: ${productId}`);
 }
 const vitepressConfig = fs.readFileSync(path.join(docsDir, '.vitepress', 'config.ts'), 'utf8');
-for (const productId of topicProductIds) {
+for (const productId of expectedProductIds) {
   for (const topic of topicNames) {
     const topicDoc = path.join(productsDir, productId, `${topic}.md`);
     if (!fs.existsSync(topicDoc)) errors.push(`产品 ${productId} 缺少专题文档: ${topic}.md`);

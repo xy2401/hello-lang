@@ -53,6 +53,19 @@ public class SingleFileApp {
 
 ## 2. 🌐 现代网络通信与标准库 (Standard Library & Networking)
 
+### String 与 Files 处理文本
+
+怎样识别纯空白字符串、清理首尾空白和拆分多行文本？`isBlank()` 判断字符串是否为空或只含空白，`strip()` 按 `Character.isWhitespace` 规则处理两端，`lines()` 返回不带行分隔符的流。试把示例输入改为 `"A\n\nC\n"`，中间的空行会保留，末尾的换行符不会再生成一行。
+
+<<< ../../../../demos/java/jdk11/StringFilesDemo.java
+
+示例还用 `Files.writeString` 和 `Files.readString` 写入并读回临时文件。这两个重载默认使用 UTF-8，适合较短的文本。读取大文件时可改用 `Files.lines` 并在 try-with-resources 中关闭流。参见 [String 文档](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html)与 [Files 文档](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/nio/file/Files.html)。
+
+<DockerOutput
+  image="eclipse-temurin:11-jdk-alpine"
+  sourceFile="demos/java/jdk11/StringFilesDemo.java"
+/>
+
 ### JEP 321: HTTP Client (Standard)
 在 `java.net.http` 包中引入全新的标准化 HTTP Client，原生支持 HTTP/1.1、HTTP/2 以及 WebSocket，全面取代老旧阻塞的 `HttpURLConnection`。
 

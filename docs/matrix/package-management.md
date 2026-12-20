@@ -16,6 +16,8 @@
 | [Groovy](/products/groovy/package) | Gradle / Maven / Grape | `build.gradle` / `pom.xml` / `@Grab` | Gradle lock / Maven 固定版本 | Maven Central | 应用优先 Gradle Wrapper；一次性脚本才用 Grape |
 | [Scala](/products/scala/package) | sbt / Scala CLI / Mill | `build.sbt` / 源码指令 / `build.mill` | Coursier 解析与受控锁定 | Maven Central | 成熟项目用 sbt；单文件和小项目用 Scala CLI |
 | [Clojure](/products/clojure/package) | Clojure CLI / Leiningen | `deps.edn` / `project.clj` | 固定 Maven 版本与 Git SHA | Maven Central / Clojars | 新项目优先 tools.deps + tools.build；遗留项目保留 Leiningen |
+| [Lisp 家族](/products/lisp/package) | ASDF / Quicklisp、Guile 模块、raco pkg | `.asd` / `info.rkt` 等 | 固定实现、发行快照与来源校验值 | Quicklisp dist / Racket 包目录等 | 先选方言，区分系统构建与库分发 |
+| [Lua](/products/lua/package) | LuaRocks | `.rockspec` | 固定 rock 修订和源码摘要 | LuaRocks | 为每种 Lua 版本与平台分别维护安装树 |
 | [JavaScript](/products/javascript/package) | npm / pnpm / Yarn / Bun | `package.json` | 各工具自己的 lockfile | npm registry | pnpm 或 npm；固定包管理器版本且只留一个锁文件 |
 | [TypeScript](/products/typescript/package) | JavaScript 包管理器 + `tsc` | `package.json`、`tsconfig.json` | 同所选包管理器 | npm registry | 编译器放开发依赖，明确 `types` 与生成物边界 |
 | [Python](/products/python/package) | uv / pip-tools / Poetry / pip | `pyproject.toml`、`requirements.in` | `uv.lock` / `poetry.lock` / 固定 requirements | PyPI | 新应用优先 uv；保守项目用 venv + pip-tools |
