@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/lisp/racket_demo.rkt",
+    "language": "racket",
+    "version": "9.3",
+    "versionArgv": [
+      "racket",
+      "--version"
+    ],
+    "argv": [
+      "racket",
+      "/src/racket_demo.rkt"
+    ],
+    "files": [
+      {
+        "file": "demos/lisp/racket_demo.rkt",
+        "mount": "src/racket_demo.rkt",
+        "sha256": "ccdcb5b0a2e16ada4d05b92514275c5a3f156dad5dcead0e74091bc0c488d14e"
+      }
+    ],
+    "sourceSha256": "ccdcb5b0a2e16ada4d05b92514275c5a3f156dad5dcead0e74091bc0c488d14e"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "fa28d52c2b1c91b99b193c30605003ac7592bb4f",
+    "sourceDirty": false,
+    "toolSha": "846f8bfb6b427941847c520d91b03b5ecedb745d",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "docker.io/racket/racket@sha256:9e175f049faa155ca5137dcb6d56799a7511072495271c56d4778e0639e6e3af",
+  "imageId": "sha256:aa7c83998ee6e2ea3eea11b8089b71d22bcc51ba410154ad529f7a38983b2d94",
+  "capturedAt": "2026-12-20T06:02:50.021Z",
+  "versionResult": {
+    "stdout": "Welcome to Racket v9.3 [cs].\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1150
+  },
+  "programResult": {
+    "stdout": "lang=racket\nstruct=#(struct:point 3 4)\ncontract=25\nsyntax-object=#t\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1256
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "9fb4c5bfd02510e637e05eb0e0ee52b80795921d17bc7e8dd2259baf96617d62",
+  "recordSha256": "3a55b126a38a1caa92a02b32ee084012c5ca0754073c176347aaf9a9f9a6c6f6"
+}

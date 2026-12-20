@@ -1,3 +1,4 @@
+global print, table, collectgarbage, assert
 global release_line = "Lua 5.5"
 
 local function named_varargs(first, ... rest)

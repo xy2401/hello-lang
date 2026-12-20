@@ -4,6 +4,8 @@ Lua 5.5 系列加入全局变量声明、命名变参 Table、更紧凑的数组
 
 ## 5.5 语法示例
 
+显式声明全局变量后，后续使用的全局名称也需要声明。这里先列出 `print`、`table` 等标准库名称，再声明 `release_line`。切换垃圾回收模式时，程序核对上一次使用的模式。详见 [Lua 5.5 手册的变量说明](https://www.lua.org/manual/5.5/manual.html#2.2)。
+
 <<< ../../../demos/lua/lua55_demo.lua
 
 <DockerOutput image="nickblah/lua:5.5.1-bookworm" sourceFile="demos/lua/lua55_demo.lua" />
