@@ -1,15 +1,22 @@
 ---
 status: verified
-capturedAt: "2026-08-23T15:17:11.373Z"
-dockerImage: "node@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293"
+capturedAt: 2026-12-20T06:52:28.988Z
+dockerImage: localhost/hello-capture/typescript@sha256:6f9f6f9ea811640240057ae1731784b860f86fe2e55ffee14e5cef31262c5286
+imageId: sha256:2629b375d8f063722b91751b7ee0cc9ef7b584a57619b22a6a301098401b807c
+origin: {"engine":{"name":"podman","version":"5.7.0","rootless":true},"execution":"local-wsl","sourceRepository":"https://github.com/xy2401/hello-lang","sourceSha":"6cfad18c8ddac92ff27d0c8018fe621eb685b192","sourceDirty":false,"toolSha":"f0f74d3bf9f16691157e50d2dc3b8bdd6483d077","toolDirty":false,"workflowUrl":null}
 exitCode: 0
 ---
----
-status: verified
-capturedAt: "2026-08-23T15:17:11.373Z"
-dockerImage: "node@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293"
-timeMs: 3971
-exitCode: 0
----
+## demos/js/typescript_demo.ts · 2026-12-20T05:36:13.319Z · local-wsl
+sh -ec 'tsc --target ES2020 --module commonjs --outDir /tmp "$1" && exec node "$2"' example /src/typescript_demo.ts /tmp/typescript_demo.js
 TypeScript 5.x Type System Result:
 User: TypeScript Developer (Architect)
+
+## demos/typescript/dsa/linear/dynamic_array.ts · 2026-12-20T05:36:00.471Z · local-wsl
+sh -ec 'tsc --target ES2020 --module commonjs --outDir /tmp "$1" && exec node "$2"' example /src/dynamic_array.ts /tmp/dynamic_array.js
+=== TypeScript Generic Dynamic Array ===
+TypeScript Array elements: [10,20,30]
+
+## demos/typescript/dsa/sorting/quick_sort.ts · 2026-12-20T05:36:10.937Z · local-wsl
+sh -ec 'tsc --target ES2020 --module commonjs --outDir /tmp "$1" && exec node "$2"' example /src/quick_sort.ts /tmp/quick_sort.js
+=== TypeScript Generic QuickSort ===
+Sorted result: [11,12,22,25,64]
