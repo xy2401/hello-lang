@@ -77,7 +77,7 @@ export default defineConfig({
   base: docsBase,
   title: 'Hello Lang',
   titleTemplate: ':title | 编程语言手册',
-  description: '编程语言对比文档（统一语法骨架 · 版本演进矩阵 · Docker 验证） (Multi-Language Concept Explorer & Version Evolution Matrix)',
+  description: '编程语言对比文档（统一语法骨架 · 版本演进矩阵 · 容器实测） (Multi-Language Concept Explorer & Version Evolution Matrix)',
   cleanUrls: true,
   lastUpdated: true,
   head: [['link', { rel: 'icon', type: 'image/svg+xml', href: `${docsBase}favicon.svg` }]],

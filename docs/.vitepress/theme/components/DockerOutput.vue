@@ -25,7 +25,9 @@
       <div v-if="parsedData.reviewId">复核批次 <code>{{ parsedData.reviewId }}</code></div>
       <div>采集时间 {{ parsedData.capturedAt }}</div>
       <div>实际环境 <code>{{ parsedData.runtime }}</code></div>
+      <div>示例路径 <code>{{ sourceFile }}</code></div>
       <div v-if="parsedData.command">执行命令 <code>{{ parsedData.command }}</code></div>
+      <div v-if="parsedData.imageRef && parsedData.imageRef !== parsedData.imageId">锁定镜像 <code>{{ parsedData.imageRef }}</code></div>
       <div>镜像 ID <code>{{ parsedData.imageId }}</code></div>
       <div>项目提交 <code>{{ parsedData.sourceSha }}</code></div>
       <div>工具提交 <code>{{ parsedData.toolSha }}</code></div>

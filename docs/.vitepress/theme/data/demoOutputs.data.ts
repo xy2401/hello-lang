@@ -30,7 +30,8 @@ interface DemoOutput {
 export declare const data: Record<string, DemoOutput>;
 export default {
   watch: [
-    '../../../../demos/**/*', '../../../../.env.versions', '../../../../support/docker/python-basic.json',
+    '../../../../demos/**/*', '../../../../scripts/csharp-demo.csproj',
+    '../../../../.env.versions', '../../../../support/docker/python-basic.json',
     '../../../../support/capture/java/*.json', '../../../public/docker-data/java/{versions,import-lock}.json',
     '../../../public/docker-data/java/runs/*/{manifest,examples}.json',
   ],
