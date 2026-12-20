@@ -1,9 +1,11 @@
 ---
 status: verified
-capturedAt: "2026-08-23T15:17:11.373Z"
-dockerImage: "hello-lang-kotlin:2.0.10"
+capturedAt: 2026-12-20T06:23:36.254Z
+dockerImage: docker.io/library/gradle@sha256:4596bafca2c2854a94c6017e25922e64151cb788133e07307e7c8c41d02756b0
+imageId: sha256:9f026d2370223eefe73db3f3e8af9f366e89fd87187f9632804e86f629eff2aa
+origin: {"engine":{"name":"podman","version":"5.7.0","rootless":true},"execution":"local-wsl","sourceRepository":"https://github.com/xy2401/hello-lang","sourceSha":"eca0b04a5b43e57a41ddbbec0b1000727a47d763","sourceDirty":false,"toolSha":"9ddf41300b29842a0a94bbb33f6f39c5befeb963","toolDirty":false,"workflowUrl":null}
 exitCode: 0
 ---
-PASS exitCode: 0
-PASS evidenceSnapshot: present
+PASS inventoryImages: 1
+PASS checkedSessions: 1
 RESULT: all assertions passed

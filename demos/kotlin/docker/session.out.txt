@@ -1,15 +1,12 @@
 ---
 status: verified
-capturedAt: "2026-08-23T15:17:11.373Z"
-dockerImage: "hello-lang-kotlin:2.0.10"
+capturedAt: 2026-12-20T06:23:36.254Z
+dockerImage: docker.io/library/gradle@sha256:4596bafca2c2854a94c6017e25922e64151cb788133e07307e7c8c41d02756b0
+imageId: sha256:9f026d2370223eefe73db3f3e8af9f366e89fd87187f9632804e86f629eff2aa
+origin: {"engine":{"name":"podman","version":"5.7.0","rootless":true},"execution":"local-wsl","sourceRepository":"https://github.com/xy2401/hello-lang","sourceSha":"eca0b04a5b43e57a41ddbbec0b1000727a47d763","sourceDirty":false,"toolSha":"9ddf41300b29842a0a94bbb33f6f39c5befeb963","toolDirty":false,"workflowUrl":null}
 exitCode: 0
 ---
----
-status: verified
-capturedAt: "2026-08-23T15:17:11.373Z"
-dockerImage: "hello-lang-kotlin:2.0.10"
-timeMs: 4904
-exitCode: 0
----
+## demos/kotlin/kotlin2_demo.kt · 2026-12-20T06:22:31.319Z · local-wsl
+sh -ec 'stdlib=/opt/gradle/lib/kotlin-stdlib-2.0.20.jar && java -cp "/opt/gradle/lib/*" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler -no-stdlib -no-reflect -classpath "$stdlib" -d /tmp/classes "$1" && exec java -cp "/tmp/classes:$stdlib" "$2"' example /src/kotlin2_demo.kt Kotlin2_demoKt
 Kotlin 2.0 Runtime Output:
 User: Alice (ID: 101) -> Active since 2026-08-05
