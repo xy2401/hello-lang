@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/cpp/dsa/trees/bst.c",
+    "language": "c",
+    "version": "13",
+    "versionArgv": [
+      "gcc",
+      "--version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "gcc -std=c11 -Wall -Wextra -Wpedantic \"$1\" -o /tmp/demo && exec /tmp/demo",
+      "example",
+      "/src/bst.c"
+    ],
+    "files": [
+      {
+        "file": "demos/cpp/dsa/trees/bst.c",
+        "mount": "src/bst.c",
+        "sha256": "3517a45a4ae1667b537a8e3851e965ea68815a568ce4f556b67b20c1951d4e99"
+      }
+    ],
+    "sourceSha256": "3517a45a4ae1667b537a8e3851e965ea68815a568ce4f556b67b20c1951d4e99"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "0094fcca17d4b29fa54770b3ba2003778f881f73",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "gcc@sha256:056fa682471704249f619f65ccec87d671ad5f1b20878da54d60b0b863486621",
+  "imageId": "sha256:f855d3725b373b1bad5dc7098e62acd3cb5692e054d1f0f30658fd0624779d39",
+  "capturedAt": "2026-12-20T02:46:27.600Z",
+  "versionResult": {
+    "stdout": "gcc (GCC) 13.4.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1177
+  },
+  "programResult": {
+    "stdout": "=== C Binary Search Tree (BST) ===\nSearch 30: 1, 99: 0\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1161
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "1409d640defce3da848cda3e44a3392eb85987873606a2edff4397556fd8fea7",
+  "recordSha256": "affa51d31a852a565f696818644deb9a5817b70bca8399a674758bcb87a9d5d4"
+}

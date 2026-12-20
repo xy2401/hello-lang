@@ -35,7 +35,7 @@ C 与 C++ 都能精确控制内存布局与生命周期，但二者的抽象哲�
 
 ## 2. 链式结构：单向链表 (Linked List)
 
-### C 语言实现：显式所有权与递归/迭代析构
+### C 语言单链表与迭代释放节点
 <<< ../../../demos/cpp/dsa/linear/linked_list.c
 
 <DockerOutput image="gcc:13" sourceFile="demos/cpp/dsa/linear/linked_list.c" />
@@ -50,6 +50,8 @@ C 与 C++ 都能精确控制内存布局与生命周期，但二者的抽象哲�
 ## 3. 受限线性结构：栈与队列 (Stack & Queue)
 
 ### C 语言顺序栈实现 (Stack)
+
+先压入 100 和 200，再依次弹出两个元素。程序核对弹出顺序和最终空栈状态，`pop` 操作放在断言外，避免关闭断言后跳过出栈。
 <<< ../../../demos/cpp/dsa/linear/stack.c
 
 <DockerOutput image="gcc:13" sourceFile="demos/cpp/dsa/linear/stack.c" />
@@ -64,6 +66,8 @@ C 与 C++ 都能精确控制内存布局与生命周期，但二者的抽象哲�
 ## 4. 树与堆：BST、智能指针树与优先队列
 
 ### C 语言二叉搜索树 (BST)
+
+分别查找树中的 30 和不存在的 99，检查两个返回值。C 在输出中用 1 表示命中，用 0 表示未命中。
 <<< ../../../demos/cpp/dsa/trees/bst.c
 
 <DockerOutput image="gcc:13" sourceFile="demos/cpp/dsa/trees/bst.c" />

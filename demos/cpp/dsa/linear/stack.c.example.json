@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/cpp/dsa/linear/stack.c",
+    "language": "c",
+    "version": "13",
+    "versionArgv": [
+      "gcc",
+      "--version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "gcc -std=c11 -Wall -Wextra -Wpedantic \"$1\" -o /tmp/demo && exec /tmp/demo",
+      "example",
+      "/src/stack.c"
+    ],
+    "files": [
+      {
+        "file": "demos/cpp/dsa/linear/stack.c",
+        "mount": "src/stack.c",
+        "sha256": "1a77a795d11c07c6bdd4be025030a2ccb2a58a089569ebd2a0978c36bc97df46"
+      }
+    ],
+    "sourceSha256": "1a77a795d11c07c6bdd4be025030a2ccb2a58a089569ebd2a0978c36bc97df46"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "0094fcca17d4b29fa54770b3ba2003778f881f73",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "gcc@sha256:056fa682471704249f619f65ccec87d671ad5f1b20878da54d60b0b863486621",
+  "imageId": "sha256:f855d3725b373b1bad5dc7098e62acd3cb5692e054d1f0f30658fd0624779d39",
+  "capturedAt": "2026-12-20T02:46:26.407Z",
+  "versionResult": {
+    "stdout": "gcc (GCC) 13.4.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1177
+  },
+  "programResult": {
+    "stdout": "=== C LIFO Stack ===\nPopped: 200, 100, empty=1\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1170
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "fac776ffc613dfba8a927116e32d0e6c9c4eabd70ab6ab988dbfa46405912782",
+  "recordSha256": "7c5e06c50816d4790beb4a52b0204b72ed168ac71b62ef8fce399d4d69647209"
+}

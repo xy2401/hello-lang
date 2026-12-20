@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "demos/cpp/dsa/linear/linked_list.c",
+    "language": "c",
+    "version": "13",
+    "versionArgv": [
+      "gcc",
+      "--version"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "gcc -std=c11 -Wall -Wextra -Wpedantic \"$1\" -o /tmp/demo && exec /tmp/demo",
+      "example",
+      "/src/linked_list.c"
+    ],
+    "files": [
+      {
+        "file": "demos/cpp/dsa/linear/linked_list.c",
+        "mount": "src/linked_list.c",
+        "sha256": "5ab0c64799488d9970abba3edcb5784e27361e733e7c36bba8c577934e5a8836"
+      }
+    ],
+    "sourceSha256": "5ab0c64799488d9970abba3edcb5784e27361e733e7c36bba8c577934e5a8836"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-lang",
+    "sourceSha": "0094fcca17d4b29fa54770b3ba2003778f881f73",
+    "sourceDirty": false,
+    "toolSha": "dd55ef9c839f3e6fad871423b37e610a1af60924",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "gcc@sha256:056fa682471704249f619f65ccec87d671ad5f1b20878da54d60b0b863486621",
+  "imageId": "sha256:f855d3725b373b1bad5dc7098e62acd3cb5692e054d1f0f30658fd0624779d39",
+  "capturedAt": "2026-12-20T02:46:25.276Z",
+  "versionResult": {
+    "stdout": "gcc (GCC) 13.4.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1177
+  },
+  "programResult": {
+    "stdout": "=== C Singly Linked List ===\nList traversal: 10 -> 20 -> 30 -> NULL\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1111
+  },
+  "assertions": [
+    "runtime-version",
+    "expected-program-value"
+  ],
+  "outputSha256": "cff66cdfe6a30949b3393d3e508910d50e47b8dfea3e25f11d7174823503ffa8",
+  "recordSha256": "4a0f3544c8da3dcd676f46eff963681ab0a0e05c1bb6cb1940288e91b923d08b"
+}
