@@ -1,6 +1,6 @@
 # Java 分层镜像与完整文件采集
 
-在本机 WSL2 / Linux 中使用 Podman，Windows 负责编辑。WSL 本身的发行版与容器内的 Ubuntu 26.04 基线独立。
+正式采集支持 WSL 的 rootless Podman 和 GitHub Actions。两者都记录执行平台、引擎、版本和来源提交。WSL 本身的发行版与容器内的 Ubuntu 26.04 基线独立。
 
 ```text
 Hello Docker：Ubuntu 26.04 + 更新 + 通用采集工具
@@ -16,7 +16,7 @@ Hello Docker：Ubuntu 26.04 + 更新 + 通用采集工具
 
 ## 本地执行
 
-需要 Bash、Node.js 22.16+、rootless Podman 和 Compose provider。已验证的 provider 为 podman-compose 1.5.0。`ENGINE=docker` 可选；不会自动切换引擎或提升权限。
+需要 Bash、Node.js 22.16+、rootless Podman 和 Compose provider。已验证的 provider 为 podman-compose 1.5.0。首次构建会下载依赖，如需离线采集，使用已有构建目录和本地镜像，跳过两个构建步骤。
 
 下面命令在 WSL 中执行，三个路径都显式指定。`HELLO_DOCKER_HOME` 可以是本地共享工具检出，也可以是固定提交检出的 `.hello-docker`，脚本不猜测相邻仓库路径。
 
@@ -24,6 +24,7 @@ Hello Docker：Ubuntu 26.04 + 更新 + 通用采集工具
 export HELLO_DOCKER_HOME="$HOME/src/hello-docker"
 export LANG_HOME="$HOME/src/hello-lang"
 export EVIDENCE_DIR="$HOME/hello-captures/java/25.0.3-tem/$(date -u +%Y%m%dT%H%M%SZ)"
+export BUILD_DIR="$EVIDENCE_DIR/build" # 复用已有镜像时改为原构建目录
 export ENGINE=podman
 export PODMAN_COMPOSE_PROVIDER=podman-compose
 
@@ -33,12 +34,13 @@ BASE_IMAGE=localhost/hello-capture/ubuntu:26.04 \
 
 # 显式执行 Lang 自己的两个安装 Dockerfile。
 BASE_IMAGE=localhost/hello-capture/ubuntu:26.04 \
-  bash "$LANG_HOME/support/capture/java/build.sh" 25.0.3-tem "$EVIDENCE_DIR/build"
+  bash "$LANG_HOME/support/capture/java/build.sh" 25.0.3-tem "$BUILD_DIR"
 
 # 下面三个变量是镜像 ID，后续改动标签不会改变本次采集对象。
-source "$EVIDENCE_DIR/build/images.env"
+source "$BUILD_DIR/images.env"
 bash "$HELLO_DOCKER_HOME/scripts/capture/run.sh" \
-  --recipe "$EVIDENCE_DIR/build/recipe.json" \
+  --source-root "$LANG_HOME" \
+  --recipe "$BUILD_DIR/recipe.json" \
   --workspace "$EVIDENCE_DIR/capture" \
   --stage "ubuntu=$BASE_IMAGE" \
   --stage "sdkman=$SDKMAN_IMAGE" \

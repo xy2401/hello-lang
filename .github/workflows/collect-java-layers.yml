@@ -27,6 +27,7 @@ jobs:
     timeout-minutes: 60
     env:
       ENGINE: podman
+      HELLO_DOCKER_TOOL_SHA: ${{ inputs.tool_sha }}
       PODMAN_COMPOSE_PROVIDER: podman-compose
       CANDIDATE: ${{ inputs.candidate }}
       EVIDENCE_DIR: ${{ github.workspace }}/.artifacts/java-capture
@@ -70,6 +71,7 @@ jobs:
         run: |
           source "$EVIDENCE_DIR/build/images.env"
           bash .hello-docker/scripts/capture/run.sh \
+            --source-root "$GITHUB_WORKSPACE" \
             --recipe "$EVIDENCE_DIR/build/recipe.json" \
             --workspace "$EVIDENCE_DIR/capture" \
             --stage "ubuntu=$BASE_IMAGE" \
